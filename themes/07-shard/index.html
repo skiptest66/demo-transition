@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tolley &amp; Crane</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Grenze+Gotisch:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../shared/hud.css">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="transition.css">
+</head>
+<body>
+  <header class="masthead">
+    <a class="brand" href="#/home">
+      <svg class="emblem" viewBox="0 0 48 48" width="40" height="40" aria-hidden="true"><circle cx="24" cy="24" r="9"/><path class="p0" d="M24 3L29.4 3.7L34.5 5.8L38.8 9.2L30.4 17.6L28.5 16.2L26.3 15.3L24 15Z"/><path class="p1" d="M38.8 9.2L42.2 13.5L44.3 18.6L45 24L33 24L32.7 21.7L31.8 19.5L30.4 17.6Z"/><path class="p0" d="M45 24L44.3 29.4L42.2 34.5L38.8 38.8L30.4 30.4L31.8 28.5L32.7 26.3L33 24Z"/><path class="p1" d="M38.8 38.8L34.5 42.2L29.4 44.3L24 45L24 33L26.3 32.7L28.5 31.8L30.4 30.4Z"/><path class="p0" d="M24 45L18.6 44.3L13.5 42.2L9.2 38.8L17.6 30.4L19.5 31.8L21.7 32.7L24 33Z"/><path class="p1" d="M9.2 38.8L5.8 34.5L3.7 29.4L3 24L15 24L15.3 26.3L16.2 28.5L17.6 30.4Z"/><path class="p0" d="M3 24L3.7 18.6L5.8 13.5L9.2 9.2L17.6 17.6L16.2 19.5L15.3 21.7L15 24Z"/><path class="p1" d="M9.2 9.2L13.5 5.8L18.6 3.7L24 3L24 15L21.7 15.3L19.5 16.2L17.6 17.6Z"/></svg>
+      <span class="brand-name">Tolley &amp; Crane</span>
+      <span class="brand-sub">Glaziers of Marrowgate</span>
+    </a>
+    <nav aria-label="Main">
+      <a href="#/home">Home</a>
+      <a href="#/windows">Ledger</a>
+      <a href="#/notes">Notes</a>
+      <a href="#/commission">Commission</a>
+    </nav>
+  </header>
+
+  <svg class="came" aria-hidden="true"><g class="came-fine"></g><g class="came-bold"></g></svg>
+  <main class="stage" data-outlet></main>
+
+  <!-- 1. Landing -->
+  <template data-page="home" data-title="Home">
+    <article class="page">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="kicker">Glaziers and leadworkers &middot; Marrowgate</p>
+          <h1>We mend the light that passes through.</h1>
+          <p class="lede">Tolley &amp; Crane re-lead, repair and protect church, almshouse and guildhall windows. Every pane is cut from a cartoon, set in new came and returned to its opening, so the next hundred years of weather meet glass that was made to meet them.</p>
+          <div class="actions">
+            <a class="btn" href="#/windows">See the ledger</a>
+            <a class="btn alt" href="#/commission">Book an assessment</a>
+          </div>
+        </div>
+        <figure class="lancet">
+          <svg class="lancet-svg" viewBox="0 0 240 440" role="img" aria-label="A lancet window of about fourteen quarries in ruby, cerulean and opal glass, with a bullseye roundel in the head."><g class="glass"><path class="g1" d="M91.3 64.4L100 80L60 152L35.2 107.3L40.7 99.1L49.3 89.3L59.1 80.7L70 73.4L81.7 67.6Z"/><path class="g3" d="M35.2 107.3L60 152L20 224L20 224L20 160L20.9 146.9L23.4 134.1L27.6 121.7L33.4 110Z"/><path class="g5" d="M180 80.1L140 152L100 80L110.8 60.6L120 60L133.1 60.9L145.9 63.4L158.3 67.6L170 73.4Z"/><path class="g3" d="M219.4 150.9L180.1 80.1L180.9 80.7L190.7 89.3L199.3 99.1L206.6 110L212.4 121.7L216.6 134.1L219.1 146.9Z"/><path class="g5" d="M180.1 80.1L219.4 150.9L219.5 152.8L180 224L140 152L180 80.1Z"/><path class="g2" d="M60 152L100 224L60 296L20 224Z"/><path class="g5" d="M20 224L60 296L20 368L20 368L20 224Z"/><path class="g2" d="M140 152L180 224L140 296L100 224Z"/><path class="g4" d="M100 224L140 296L100 368L60 296Z"/><path class="g2" d="M220 296L220 296L180 224L219.5 152.8L220 160Z"/><path class="g4" d="M180 224L220 296L180 368L140 296Z"/><path class="g1" d="M60 296L100 368L71.1 420L48.9 420L20 368Z"/><path class="g4" d="M20 368L48.9 420L20 420L20 368Z"/><path class="g1" d="M140 296L180 368L151.1 420L128.9 420L100 368Z"/><path class="g3" d="M100 368L128.9 420L71.1 420Z"/><path class="g1" d="M220 296L220 296L220 420L208.9 420L180 368Z"/><path class="g3" d="M180 368L208.9 420L151.1 420Z"/></g><g class="glass"><path class="g2" d="M120 88L136 90.1L151 96.3L163.8 106.2L141.2 128.8L135 124L127.8 121L120 120Z"/><path class="g3" d="M163.8 106.2L173.7 119L179.9 134L182 150L150 150L149 142.2L146 135L141.2 128.8Z"/><path class="g1" d="M182 150L179.9 166L173.7 181L163.8 193.8L141.2 171.2L146 165L149 157.8L150 150Z"/><path class="g4" d="M163.8 193.8L151 203.7L136 209.9L120 212L120 180L127.8 179L135 176L141.2 171.2Z"/><path class="g2" d="M120 212L104 209.9L89 203.7L76.2 193.8L98.8 171.2L105 176L112.2 179L120 180Z"/><path class="g3" d="M76.2 193.8L66.3 181L60.1 166L58 150L90 150L91 157.8L94 165L98.8 171.2Z"/><path class="g1" d="M58 150L60.1 134L66.3 119L76.2 106.2L98.8 128.8L94 135L91 142.2L90 150Z"/><path class="g4" d="M76.2 106.2L89 96.3L104 90.1L120 88L120 120L112.2 121L105 124L98.8 128.8Z"/><circle class="g3" cx="120" cy="150" r="30"/></g><path class="lead" d="M91.3 64.4L100 80L60 152L35.2 107.3L40.7 99.1L49.3 89.3L59.1 80.7L70 73.4L81.7 67.6ZM35.2 107.3L60 152L20 224L20 224L20 160L20.9 146.9L23.4 134.1L27.6 121.7L33.4 110ZM180 80.1L140 152L100 80L110.8 60.6L120 60L133.1 60.9L145.9 63.4L158.3 67.6L170 73.4ZM219.4 150.9L180.1 80.1L180.9 80.7L190.7 89.3L199.3 99.1L206.6 110L212.4 121.7L216.6 134.1L219.1 146.9ZM180.1 80.1L219.4 150.9L219.5 152.8L180 224L140 152L180 80.1ZM60 152L100 224L60 296L20 224ZM20 224L60 296L20 368L20 368L20 224ZM140 152L180 224L140 296L100 224ZM100 224L140 296L100 368L60 296ZM220 296L220 296L180 224L219.5 152.8L220 160ZM180 224L220 296L180 368L140 296ZM60 296L100 368L71.1 420L48.9 420L20 368ZM20 368L48.9 420L20 420L20 368ZM140 296L180 368L151.1 420L128.9 420L100 368ZM100 368L128.9 420L71.1 420ZM220 296L220 296L220 420L208.9 420L180 368ZM180 368L208.9 420L151.1 420ZM120 88L136 90.1L151 96.3L163.8 106.2L141.2 128.8L135 124L127.8 121L120 120ZM163.8 106.2L173.7 119L179.9 134L182 150L150 150L149 142.2L146 135L141.2 128.8ZM182 150L179.9 166L173.7 181L163.8 193.8L141.2 171.2L146 165L149 157.8L150 150ZM163.8 193.8L151 203.7L136 209.9L120 212L120 180L127.8 179L135 176L141.2 171.2ZM120 212L104 209.9L89 203.7L76.2 193.8L98.8 171.2L105 176L112.2 179L120 180ZM76.2 193.8L66.3 181L60.1 166L58 150L90 150L91 157.8L94 165L98.8 171.2ZM58 150L60.1 134L66.3 119L76.2 106.2L98.8 128.8L94 135L91 142.2L90 150ZM76.2 106.2L89 96.3L104 90.1L120 88L120 120L112.2 121L105 124L98.8 128.8Z"/><circle class="lead" cx="120" cy="150" r="30"/><circle class="lead" cx="120" cy="150" r="62"/><path class="lead frame" d="M20 420V160A100 100 0 0 1 220 160V420Z"/><path class="sill" d="M8 420H232V434H8Z"/></svg>
+          <span class="sun" aria-hidden="true"></span>
+          <figcaption>The east light of St Olwen&rsquo;s, Marrowgate, after re-leading.</figcaption>
+        </figure>
+      </section>
+      <ul class="facts">
+        <li><b>1893</b><span>The year the studio first cut glass</span></li>
+        <li><b>212</b><span>Windows restored across three counties</span></li>
+        <li><b>1</b><span>Full-size cartoon drawn for every light</span></li>
+      </ul>
+      <details class="fold">
+        <summary>A glazier&rsquo;s vocabulary</summary>
+        <dl class="vocab">
+          <dt>Came</dt><dd>The grooved lead strip that holds two pieces of glass. Its section is an H.</dd>
+          <dt>Quarry</dt><dd>A diamond pane, usually leaning about thirty degrees from the upright.</dd>
+          <dt>Pot-metal</dt><dd>Glass coloured all the way through by metal oxides in the melt.</dd>
+          <dt>Cartoon</dt><dd>The full-size drawing of a light, with every came line and cut marked.</dd>
+          <dt>Putty</dt><dd>The oil bead pressed in last to seal the glass against the weather.</dd>
+        </dl>
+      </details>
+    </article>
+  </template>
+
+  <!-- 2. Collection -->
+  <template data-page="windows" data-title="The Ledger of Windows">
+    <article class="page">
+      <header class="head">
+        <p class="kicker">Ledger &middot; 8 of 212 entries</p>
+        <h1>The Ledger of Windows.</h1>
+        <p class="lede">Eight windows from the studio book, with their year, pane count and condition. Point at a window, or tab to it, to read the glazier&rsquo;s note.</p>
+      </header>
+      <ul class="ledger">
+          <li class="card" tabindex="0">
+            <span class="glass-thumb t1 lozenge" aria-hidden="true"></span>
+            <h2>St Olwen’s East Light</h2>
+            <p class="meta">1887 · restored 2024 · 61 panes</p>
+            <span class="chip">Restored</span>
+            <p class="peek"><b>Glazier’s note</b>The east light had slumped nine centimetres. We re-leaded it on the bench and reset it with new saddle bars.</p>
+          </li>
+          <li class="card" tabindex="0">
+            <span class="glass-thumb t2 arch" aria-hidden="true"></span>
+            <h2>Fish Hall Rose</h2>
+            <p class="meta">1904 · restored 2022 · 48 panes</p>
+            <span class="chip">Restored</span>
+            <p class="peek"><b>Glazier’s note</b>A guild window of herring and nets. Its blue is a pot-metal we could only match by melting a sample.</p>
+          </li>
+          <li class="card" tabindex="0">
+            <span class="glass-thumb t3 arch" aria-hidden="true"></span>
+            <h2>Corder Chapel Lancets</h2>
+            <p class="meta">1862 · on the bench · 36 panes</p>
+            <span class="chip">On the bench</span>
+            <p class="peek"><b>Glazier’s note</b>Three lancets, one cartoon. Two are on our trestles now and the third waits for its turn.</p>
+          </li>
+          <li class="card" tabindex="0">
+            <span class="glass-thumb t4 lozenge" aria-hidden="true"></span>
+            <h2>Brannoc Almshouse Oriel</h2>
+            <p class="meta">1791 · survey due · 24 panes</p>
+            <span class="chip">Survey due</span>
+            <p class="peek"><b>Glazier’s note</b>Crown glass in a stone oriel, with a ripple you can see from the lane. We will not flatten it.</p>
+          </li>
+          <li class="card" tabindex="0">
+            <span class="glass-thumb t2 lozenge" aria-hidden="true"></span>
+            <h2>Guildhall Tracery Light</h2>
+            <p class="meta">1911 · cartoon stage · 72 panes</p>
+            <span class="chip">In cartoon</span>
+            <p class="peek"><b>Glazier’s note</b>The tracery is drawn at full size on the studio floor before any glass is cut.</p>
+          </li>
+          <li class="card" tabindex="0">
+            <span class="glass-thumb t1 arch" aria-hidden="true"></span>
+            <h2>Harrow Lane Clerestory</h2>
+            <p class="meta">1873 · restored 2019 · 40 panes</p>
+            <span class="chip">Restored</span>
+            <p class="peek"><b>Glazier’s note</b>Fourteen narrow lights high in the nave. Every one is now fitted with a vented guard.</p>
+          </li>
+          <li class="card" tabindex="0">
+            <span class="glass-thumb t3 lozenge" aria-hidden="true"></span>
+            <h2>Stannard Memorial Roundel</h2>
+            <p class="meta">1925 · protected · 17 panes</p>
+            <span class="chip">Protected</span>
+            <p class="peek"><b>Glazier’s note</b>A bullseye roundel for a lifeboat crew. The lead was sound, so we only fitted a guard.</p>
+          </li>
+          <li class="card" tabindex="0">
+            <span class="glass-thumb t4 arch" aria-hidden="true"></span>
+            <h2>Ketterick Priory West Window</h2>
+            <p class="meta">1468 · survey due · 118 panes</p>
+            <span class="chip">Survey due</span>
+            <p class="peek"><b>Glazier’s note</b>The oldest glass we look after. Some quarries are older than the stone that holds them.</p>
+          </li>
+      </ul>
+    </article>
+  </template>
+
+  <!-- 3. Long-form -->
+  <template data-page="notes" data-title="Field notes">
+    <article class="page">
+      <header class="head">
+        <p class="kicker">Field notes &middot; St Olwen&rsquo;s</p>
+        <h1>Re-leading the East Light.</h1>
+      </header>
+      <div class="article">
+        <aside class="rail" aria-label="About this note">
+          <dl>
+            <dt>Author</dt><dd>Hester Crane</dd>
+            <dt>Date</dt><dd>14 October 2026</dd>
+            <dt>Window</dt><dd><a href="#/windows">St Olwen&rsquo;s East Light</a></dd>
+            <dt>Reading time</dt><dd>6 minutes</dd>
+          </dl>
+        </aside>
+        <div class="prose">
+          <p class="lede">When we first stood under the east light of St Olwen&rsquo;s it had slumped nine centimetres from its stone. Nothing was broken. The lead had simply grown tired, and the whole window was leaning on its own glass.</p>
+
+          <h2><span class="num">1</span>Reading the old lead</h2>
+          <p>We photograph every light against a bright sheet, then rub the came on a copy of the cartoon so that each line is tied to a number. The old lead tells us how the window was made: where a glazier ran out of strip, where a pane was replaced in 1911, where the church was bombed by a gale and not by war.</p>
+          <p>Tired lead has a grey, chalky skin. Under it the metal is soft and has stretched, and each stretched came pulls its neighbours out of true. That is why a window can look whole and still be failing.</p>
+
+          <blockquote class="pull">A window is not a picture on glass. It is a net of lead that happens to be holding light.</blockquote>
+
+          <h2><span class="num">2</span>Cutting new quarries</h2>
+          <p>Every pane is lifted, cleaned and numbered. Sound glass goes back. Where a quarry has cracked we cut a new one from matching glass and paint it to the old tracery, then fire it so that the paint is part of the glass.</p>
+          <figure class="detail">
+            <svg viewBox="0 0 640 280" role="img" aria-label="Cross-section of an H-section came. Two glass edges sit in the channels either side of a central web, held by two flanges. Cement fills the gap between glass and flange and a bead of putty seals the outer face.">
+              <rect class="glass-a" x="90" y="108" width="226" height="64"/>
+              <rect class="glass-b" x="328" y="108" width="226" height="64"/>
+              <path class="came-body" d="M300 70H356V98H334V182H356V210H300V182H322V98H300Z"/>
+              <rect class="cement" x="300" y="98" width="22" height="10"/>
+              <rect class="cement" x="300" y="172" width="22" height="10"/>
+              <rect class="cement" x="334" y="98" width="22" height="10"/>
+              <rect class="cement" x="334" y="172" width="22" height="10"/>
+              <path class="putty" d="M356 70L392 70L356 98Z"/>
+              <path class="leader" d="M200 108L200 52H262"/>
+              <text x="268" y="56">Glass edge, 3 mm</text>
+              <path class="leader" d="M316 70L316 28H262"/>
+              <text x="40" y="32">Flange of the came</text>
+              <path class="leader" d="M328 140L328 236H388"/>
+              <text x="394" y="240">Web, the heart of the came</text>
+              <path class="leader" d="M311 103L250 240H190"/>
+              <text x="40" y="244">Cement</text>
+              <path class="leader" d="M378 78L440 40H500"/>
+              <text x="506" y="44">Putty</text>
+            </svg>
+            <figcaption>Fig. 1 &mdash; H-section came with glass edge, cement and putty, not to scale.</figcaption>
+          </figure>
+
+          <h2><span class="num">3</span>Seating the lights</h2>
+          <p>New came is stretched, cut and opened with a lathekin, then each pane is slid into its channels and the joints are soldered on both faces. The finished panel is cemented, brushed, left to cure and only then lifted to the opening.</p>
+          <p>At St Olwen&rsquo;s the panels went back into the stone in November, one at a time from the bottom, each pane seated by hand before the next was lifted.</p>
+
+          <details class="fold">
+            <summary>Materials and quantities</summary>
+            <ul class="spec">
+              <li><b>Came</b> 212 m of 6 mm H-section lead, milled to our own profile.</li>
+              <li><b>Glass</b> 61 quarries kept, 9 new pot-metal, 4 new clear.</li>
+              <li><b>Cement</b> 14 kg of linseed and whiting cement, brushed in twice.</li>
+              <li><b>Putty</b> 3 kg of oil putty for the external bead.</li>
+              <li><b>Bars</b> 5 new stainless saddle bars, 6 mm, tied with copper wire.</li>
+            </ul>
+          </details>
+        </div>
+      </div>
+    </article>
+  </template>
+
+  <!-- 4. Form and table -->
+  <template data-page="commission" data-title="Commission">
+    <article class="page">
+      <header class="head">
+        <p class="kicker">Commissions &middot; Marrowgate studio</p>
+        <h1>Book an assessment.</h1>
+        <p class="lede">Tell us about the window and we will visit with a ladder, a lamp and a notebook. The first visit is a survey, not a sale.</p>
+      </header>
+      <div class="split">
+        <form class="enquiry" onsubmit="event.preventDefault()">
+          <div class="field">
+            <label for="c-name">Your name</label>
+            <input id="c-name" name="name" type="text" autocomplete="name">
+          </div>
+          <div class="field">
+            <label for="c-mail">Email</label>
+            <input id="c-mail" name="email" type="email" autocomplete="email">
+          </div>
+          <div class="field wide">
+            <label for="c-bldg">Building</label>
+            <input id="c-bldg" name="building" type="text" placeholder="St Olwen&rsquo;s Church, Marrowgate">
+          </div>
+          <div class="field wide">
+            <label for="c-type">Window type</label>
+            <select id="c-type" name="type">
+              <option>Lancet</option>
+              <option>Rose or roundel</option>
+              <option>Oriel or bay</option>
+              <option>Tracery light</option>
+              <option>Clerestory</option>
+              <option>Something else</option>
+            </select>
+          </div>
+          <fieldset class="field wide">
+            <legend>What have you noticed?</legend>
+            <label><input type="checkbox" name="c1"> Bowed or sagging panels</label>
+            <label><input type="checkbox" name="c2"> Cracked or missing glass</label>
+            <label><input type="checkbox" name="c3"> Failing putty or cement</label>
+            <label><input type="checkbox" name="c4"> Draughts or leaks</label>
+          </fieldset>
+          <div class="field wide">
+            <label for="c-msg">Message</label>
+            <textarea id="c-msg" name="message" rows="4"></textarea>
+          </div>
+          <button class="btn" type="submit">Send the enquiry</button>
+        </form>
+        <div class="rates">
+          <table class="rate-table">
+            <caption>Rates and timing</caption>
+            <thead><tr><th scope="col">Service</th><th scope="col">Timing</th><th scope="col">From</th></tr></thead>
+            <tbody>
+              <tr><th scope="row" data-label="Service">Survey</th><td data-label="Timing">1 day on site</td><td data-label="From">&pound;420</td></tr>
+              <tr><th scope="row" data-label="Service">Protective glazing</th><td data-label="Timing">2 to 3 days</td><td data-label="From">&pound;1,850</td></tr>
+              <tr><th scope="row" data-label="Service">Repair</th><td data-label="Timing">1 to 3 weeks</td><td data-label="From">&pound;2,400</td></tr>
+              <tr><th scope="row" data-label="Service">Full re-leading</th><td data-label="Timing">8 to 16 weeks</td><td data-label="From">&pound;14,000</td></tr>
+            </tbody>
+          </table>
+          <details class="fold">
+            <summary>What happens after you send this</summary>
+            <ol class="steps">
+              <li>We reply within two working days and agree a date for the survey.</li>
+              <li>We photograph and measure the window, inside and out.</li>
+              <li>You receive a written condition report and a priced recommendation.</li>
+              <li>If you proceed, we draw the cartoon before any glass is cut.</li>
+            </ol>
+          </details>
+        </div>
+      </div>
+    </article>
+  </template>
+
+  <script src="../registry.js"></script>
+  <script src="../../shared/transit.js"></script>
+  <script src="transition.js"></script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+/* Shard transition. Needs one <svg class="came"> after the header, a .masthead above the ghost (z-index 60),
+   an .emblem inside it, and these custom properties on :root: --shard-sky, --shard-paper, --shard-lead.
+   Everything below is rig: it exists only while a transition runs, except the lattice overlay. */
+:root {
+  --shard-hair: rgba(243, 238, 240, 0.22);
+}
+
+/* The lead lattice: hairline always, 4 px lead while the pane work happens. */
+.came {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 70;
+  pointer-events: none;
+}
+
+.came path {
+  fill: none;
+  stroke-linejoin: round;
+}
+
+.came-fine path {
+  stroke: var(--shard-hair);
+  stroke-width: 1;
+}
+
+.came-bold {
+  opacity: 0;
+}
+
+.came-bold path {
+  stroke: var(--shard-lead, #120709);
+  stroke-width: 4;
+}
+
+/* Pale sky behind the glass: wherever a pane has left, the light shows through. */
+[data-transit-ghost] {
+  background: var(--shard-sky, #bcd7e8);
+  overflow: hidden;
+}
+
+.shard-set {
+  position: absolute;
+  inset: 0;
+}
+
+.shard {
+  position: absolute;
+  overflow: hidden;
+  background: var(--shard-paper, #3b0b1a);
+}
+
+html[data-transit] .shard {
+  will-change: transform;
+}
+
+/* A pale glint crosses each new pane as it seats. */
+.glint {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 40%, color-mix(in srgb, var(--shard-sky, #bcd7e8) 35%, transparent) 50%, transparent 60%);
+  transform: translateX(-110%);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .came-bold {
+    display: none;
+  }
+}

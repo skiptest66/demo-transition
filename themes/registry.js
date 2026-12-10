@@ -78,7 +78,7 @@ window.THEMES = [
     axis: 'Fragmentation into polygons that move as rigid pieces',
     tagline: 'Every pane unseats and wheels away on a clockwise gyre.',
     palette: ['#3b0b1a', '#8a1d3d', '#5fb0e6', '#bcd7e8', '#e8a1b8'],
-    status: 'approved',
+    status: 'built',
   },
   {
     id: '08',
