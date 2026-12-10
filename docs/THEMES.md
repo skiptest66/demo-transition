@@ -39,7 +39,7 @@ The status values are:
 | 01 | Helicoid | built | Orrin & Vale Optical Works; dom, 9 annuli twist and fade outward from the click |
 | 02 | Concourse | built | Lowmarch Central terminus; dom, 10 x 6 split-flap cells, two leaves each, rippling from the click |
 | 03 | Valley Fold | built | Harrow & Vane map press; dom, 6 nested hinged leaves fold as an accordion, then pack and tuck left |
-| 04 | Gel-Git | approved | Tarn & Tine marbling atelier; dom, 3 noisy dye rings bloom from the click, then a comb shears them into feathers |
+| 04 | Gel-Git | built | Tarn & Tine marbling atelier; dom, 3 noisy dye rings bloom from the click, then a comb shears them into feathers |
 | 05 | Distribution | approved | Crowfoot & Ledger foundry; dom, shared title letters slide as metal sorts, the other letters' page columns drop into the case |
 | 06 | Third Pull | approved | Sallow Street riso co-op; dom, 3 ink-separated plates per page swing in around the click pin and snap into register |
 | 07 | Came | approved | Tolley & Crane glaziers; dom, about 30 panes cut along the lead travel as rigid bodies on a clockwise gyre; new panes wheel in and seat. Redone after B11 (first draft flipped panes in place, too close to 02) |

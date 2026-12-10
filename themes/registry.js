@@ -48,7 +48,7 @@ window.THEMES = [
     axis: 'Organic, noise-driven boundaries with no straight edges',
     tagline: 'A dye drop blooms where you click; a marbling comb drags the page in.',
     palette: ['#23306b', '#a82a5e', '#d39a2c', '#efe7d6', '#16130f'],
-    status: 'approved',
+    status: 'built',
   },
   {
     id: '05',

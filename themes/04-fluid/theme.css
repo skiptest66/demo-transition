@@ -1,0 +1,247 @@
+/* Tarn & Tine: a marbling atelier. Washi paper, sumi black, three bath dyes. The motion lives in transition.css. */
+:root {
+  --paper: #efe7d6;
+  --paper-2: #e2d6bb;
+  --sumi: #16130f;
+  --indigo: #23306b;
+  --safflower: #a82a5e;
+  --ochre: #d39a2c;
+  --f-display: "Shippori Mincho", "Yu Mincho", "Hiragino Mincho ProN", Georgia, serif;
+  --f-text: "Hanken Grotesk", "Segoe UI", Arial, sans-serif;
+
+  --hud-bg: var(--sumi);
+  --hud-fg: var(--paper);
+  --hud-accent: var(--ochre);
+  --hud-font: "Hanken Grotesk", "Segoe UI", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html { background: var(--paper); }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--sumi);
+  font: 400 17px/1.6 var(--f-text);
+}
+
+a { color: var(--safflower); text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--safflower); outline-offset: 3px; }
+.defs { position: absolute; }
+
+h1, h2 { font-family: var(--f-display); color: var(--sumi); margin: 0; }
+h1 { font-weight: 800; font-size: clamp(2.2rem, 7vw, 4.4rem); line-height: 1.05; letter-spacing: -0.01em; }
+h2 { font-weight: 600; font-size: clamp(1.35rem, 3.2vw, 1.8rem); line-height: 1.2; }
+p { margin: 0 0 1em; }
+
+/* ---------------------------------------------------------------- masthead */
+.masthead {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 24px;
+  padding: 10px clamp(14px, 3vw, 36px) 20px;
+  background: var(--paper-2);
+  /* torn paper, not a ruler line */
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 9px), 97% calc(100% - 4px), 94% calc(100% - 10px), 90% calc(100% - 3px), 86% calc(100% - 8px), 81% calc(100% - 2px), 77% calc(100% - 9px), 72% calc(100% - 4px), 67% calc(100% - 11px), 62% calc(100% - 3px), 57% calc(100% - 8px), 52% calc(100% - 1px), 47% calc(100% - 7px), 41% calc(100% - 3px), 36% calc(100% - 10px), 31% calc(100% - 4px), 26% calc(100% - 9px), 20% calc(100% - 2px), 15% calc(100% - 8px), 9% calc(100% - 3px), 4% calc(100% - 9px), 0 calc(100% - 5px));
+}
+
+.brand {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 12px;
+  align-items: center;
+  color: var(--sumi);
+  text-decoration: none;
+}
+.brand .seal { grid-row: span 2; }
+.brand-name { font: 800 1.35rem/1.1 var(--f-display); }
+.brand-sub { font-size: 0.8rem; letter-spacing: 0.04em; }
+
+.seal rect { fill: var(--safflower); }
+.seal-rings { fill: none; stroke: var(--paper); stroke-width: 1.2; opacity: 0.7; transform-box: fill-box; transform-origin: center; animation: settle 90s linear infinite; }
+.seal text { fill: var(--paper); font: 800 13px var(--f-display); }
+@keyframes settle { to { transform: rotate(360deg); } }
+
+.nav { display: flex; flex-wrap: wrap; gap: 0 4px; }
+.nav a {
+  position: relative;
+  padding: 6px 12px;
+  color: var(--sumi);
+  font-weight: 600;
+  text-decoration: none;
+}
+.nav a:hover { color: var(--safflower); }
+.nav a[aria-current="page"] { box-shadow: inset 0 -3px 0 var(--safflower); }
+
+/* a ring blooms behind a link on hover */
+.nav a::before,
+.btn::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 30px;
+  height: 30px;
+  margin: -15px 0 0 -15px;
+  border: 1.5px solid var(--safflower);
+  border-radius: 48% 52% 50% 50% / 52% 48% 52% 48%;
+  opacity: 0;
+  pointer-events: none;
+}
+.nav a:hover::before,
+.btn:hover::before { animation: bloom 400ms ease-out both; }
+@keyframes bloom {
+  from { opacity: 0.9; transform: scale(0.2); }
+  to { opacity: 0; transform: scale(3); }
+}
+
+/* ---------------------------------------------------------------- shared page parts */
+.page { max-width: 1120px; margin: 0 auto; padding: clamp(24px, 5vw, 56px) clamp(16px, 4vw, 40px) 72px; }
+.kicker { display: flex; align-items: center; gap: 12px; margin: 0 0 14px; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; }
+.lede { font-size: 1.15rem; max-width: 56ch; margin: 18px 0 22px; }
+
+/* the comb: seven tines with alternating arrows */
+.tines { display: inline-flex; gap: 6px; height: 16px; flex: none; }
+.tines i { position: relative; width: 2px; background: var(--sumi); animation: nudge 5s ease-in-out infinite alternate; }
+.tines i::after { content: ""; position: absolute; left: 2px; top: 0; border: 3px solid transparent; border-left: 5px solid var(--safflower); border-right: 0; }
+.tines i:nth-child(even) { animation-direction: alternate-reverse; }
+.tines i:nth-child(even)::after { left: auto; right: 2px; top: auto; bottom: 0; border-left: 0; border-right: 5px solid var(--safflower); }
+@keyframes nudge { from { transform: translateY(-2px); } to { transform: translateY(2px); } }
+
+.btn {
+  position: relative;
+  display: inline-block;
+  padding: 12px 24px;
+  border: 2px solid var(--sumi);
+  border-radius: 2px;
+  background: var(--sumi);
+  color: var(--paper);
+  font: 600 1rem var(--f-text);
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn:hover { background: var(--safflower); border-color: var(--safflower); }
+.btn.alt { background: transparent; color: var(--sumi); }
+.btn.alt:hover { color: var(--paper); }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 0; }
+
+.note-box { border-left: 4px solid var(--safflower); background: var(--paper-2); padding: 0; }
+.note-box summary { padding: 14px 18px; cursor: pointer; font: 600 1.05rem var(--f-display); list-style: none; display: flex; align-items: center; gap: 12px; }
+.note-box summary::-webkit-details-marker { display: none; }
+.note-box summary::before { content: ""; width: 16px; height: 16px; border: 2px solid var(--safflower); border-radius: 50%; box-shadow: inset 0 0 0 3px var(--paper-2), inset 0 0 0 5px var(--ochre); }
+.note-box[open] summary::before { background: var(--safflower); }
+.note-body { padding: 0 18px 12px 46px; }
+.note-body ul { margin: 0 0 8px; padding-left: 18px; }
+.note-body li { margin-bottom: 6px; }
+
+/* ---------------------------------------------------------------- 1. atelier */
+.landing { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 28px 32px; align-items: center; }
+.hero-text { grid-column: span 7; }
+.hero-fig { grid-column: span 5; margin: 0; }
+.disc { display: block; width: 100%; max-width: 400px; height: auto; margin: 0 auto; }
+.hero-fig figcaption { margin-top: 8px; font-size: 0.85rem; text-align: center; }
+.strip, .landing .note-box { grid-column: 1 / -1; }
+.strip { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 24px; margin: 0; padding: 16px 22px; background: var(--indigo); color: var(--paper); }
+.strip b { font: 600 1.1rem var(--f-display); }
+.strip a { color: var(--ochre); font-weight: 600; margin-left: auto; }
+.strip a:focus-visible { outline-color: var(--ochre); }
+.make { grid-column: span 4; position: relative; align-self: stretch; padding: 22px 20px 10px; border-top: 2px solid var(--sumi); }
+.make::after { content: ""; position: absolute; top: 14px; right: 6px; width: 48px; height: 48px; border-radius: 48% 52% 50% 50% / 52% 48% 52% 48%; background: radial-gradient(circle, transparent 0 7px, var(--indigo) 7px 9px, transparent 9px 15px, var(--safflower) 15px 17px, transparent 17px 22px, var(--ochre) 22px 24px, transparent 24px); }
+.make h2 { margin-bottom: 8px; }
+
+/* ---------------------------------------------------------------- 2. papers */
+.papers { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 26px 22px; }
+.papers .head { grid-column: 1 / -1; margin-bottom: 8px; }
+.card { background: var(--paper-2); padding: 12px 12px 6px; border: 1px solid var(--sumi); }
+.card h2 { margin: 12px 0 2px; }
+.meta { margin: 0 0 6px; font-size: 0.9rem; }
+.row { display: flex; justify-content: space-between; margin: 0 0 8px; font-weight: 600; }
+.row em { font-style: normal; color: var(--safflower); }
+.swatch { position: relative; }
+.sw { aspect-ratio: 5 / 4; border: 1px solid var(--sumi); background-color: var(--paper); }
+.peek { position: absolute; inset: 0; margin: 0; padding: 10px 12px; display: flex; flex-direction: column; justify-content: center; gap: 2px; background: rgba(22, 19, 15, 0.9); color: var(--paper); font-size: 0.9rem; line-height: 1.4; opacity: 0; transition: opacity 0.25s; pointer-events: none; }
+.peek b { color: var(--ochre); }
+.card:hover .peek, .card:focus-within .peek { opacity: 1; }
+@media (hover: none) {
+  .peek { position: static; opacity: 1; margin-top: 8px; padding: 0; background: none; color: var(--sumi); }
+  .peek b { color: var(--safflower); display: block; }
+}
+
+.p-gelgit { background-image: repeating-linear-gradient(65deg, rgba(239, 231, 214, 0.6) 0 7px, transparent 7px 14px), repeating-linear-gradient(115deg, var(--indigo) 0 5px, var(--safflower) 5px 9px, var(--ochre) 9px 12px, var(--paper) 12px 16px); }
+.p-stone { background-image: radial-gradient(circle at 18% 28%, var(--safflower) 0 9%, transparent 10%), radial-gradient(circle at 62% 20%, var(--ochre) 0 12%, transparent 13%), radial-gradient(circle at 80% 70%, var(--indigo) 0 14%, transparent 15%), radial-gradient(circle at 30% 78%, var(--ochre) 0 8%, transparent 9%), radial-gradient(circle at 48% 50%, var(--indigo) 0 7%, transparent 8%); }
+.p-nonpareil { background-image: repeating-linear-gradient(90deg, rgba(22, 19, 15, 0.22) 0 1px, transparent 1px 10px), repeating-linear-gradient(0deg, var(--indigo) 0 4px, var(--safflower) 4px 8px, var(--ochre) 8px 12px, var(--paper) 12px 14px); }
+.p-bulbul { background-color: var(--indigo); background-image: radial-gradient(circle at 25% 25%, var(--ochre) 0 4%, transparent 5%), radial-gradient(circle at 75% 75%, var(--paper) 0 3%, transparent 4%); background-size: 22px 22px; }
+.p-wave { background-image: repeating-radial-gradient(circle at 30% 140%, var(--indigo) 0 6px, var(--paper) 6px 9px, var(--safflower) 9px 14px, var(--paper) 14px 16px); }
+.p-tiger { background-color: var(--safflower); background-image: radial-gradient(ellipse, var(--ochre) 0 12%, var(--sumi) 13% 17%, transparent 18%), repeating-linear-gradient(90deg, rgba(22, 19, 15, 0.2) 0 2px, transparent 2px 12px); background-size: 52px 34px, auto; }
+.p-curl { background-image: repeating-conic-gradient(from 20deg at 30% 60%, var(--safflower) 0 12deg, var(--paper) 12deg 20deg, var(--indigo) 20deg 30deg); }
+.p-peacock { background-image: repeating-linear-gradient(80deg, transparent 0 14px, rgba(239, 231, 214, 0.7) 14px 16px), repeating-linear-gradient(180deg, var(--indigo) 0 6px, var(--ochre) 6px 10px, var(--safflower) 10px 16px, var(--paper) 16px 18px); }
+
+/* ---------------------------------------------------------------- 3. notes */
+.notes { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 0 48px; counter-reset: sec; }
+.notes .head { grid-column: 1 / -1; margin-bottom: 20px; }
+.rail { grid-column: 1; grid-row: 2 / span 6; align-self: start; position: sticky; top: 110px; padding: 14px 16px; border-top: 3px solid var(--sumi); background: var(--paper-2); }
+.rail dl { margin: 0; }
+.rail dt { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; }
+.rail dd { margin: 0 0 12px; }
+.notes section, .notes .note-box { grid-column: 2; }
+.notes section { counter-increment: sec; margin-bottom: 22px; }
+.notes section h2::before { content: counter(sec, decimal-leading-zero); display: block; color: var(--safflower); font-size: 0.9rem; letter-spacing: 0.15em; }
+.notes h2 { margin-bottom: 10px; }
+.pull { position: relative; margin: 26px 0; padding: 28px 28px 28px 34px; background: var(--indigo); color: var(--paper); font: 600 clamp(1.25rem, 3vw, 1.7rem)/1.4 var(--f-display); overflow: hidden; }
+.pull::after { content: ""; position: absolute; right: -40px; bottom: -40px; width: 140px; height: 140px; border-radius: 50%; background: radial-gradient(circle, transparent 0 22px, var(--safflower) 22px 30px, transparent 30px 44px, var(--ochre) 44px 52px, transparent 52px); }
+.fig { margin: 24px 0; }
+.fig svg { display: block; width: 100%; height: auto; background: var(--paper-2); border: 1px solid var(--sumi); }
+.fig figcaption { margin-top: 6px; font-size: 0.85rem; }
+.fig .r1 { fill: var(--indigo); } .fig .r2 { fill: var(--safflower); } .fig .r3 { fill: var(--ochre); } .fig .r4 { fill: var(--paper); stroke: var(--sumi); stroke-width: 1; }
+.fig .tine path { stroke: var(--sumi); stroke-width: 2; fill: none; }
+.fig .tine .arr { fill: var(--safflower); stroke: none; }
+.fig .scale { stroke: var(--sumi); stroke-width: 1.5; fill: none; }
+.fig .lab text { fill: var(--sumi); font: 600 13px var(--f-text); }
+
+/* ---------------------------------------------------------------- 4. book */
+.book .head { margin-bottom: 20px; }
+.timetable { width: 100%; border-collapse: collapse; margin-bottom: 36px; }
+.timetable caption { text-align: left; padding: 0 0 8px; font: 600 1.2rem var(--f-display); }
+.timetable th, .timetable td { padding: 11px 14px; text-align: left; border-bottom: 1px solid var(--sumi); }
+.timetable thead th { background: var(--indigo); color: var(--paper); font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; }
+.timetable tbody tr:nth-child(even) { background: var(--paper-2); }
+.booking { margin-bottom: 32px; padding: 24px; background: var(--paper-2); border-top: 3px solid var(--safflower); }
+.booking h2 { margin-bottom: 14px; }
+.fields { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 20px; margin-bottom: 18px; }
+.field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.field.wide { grid-column: 1 / -1; }
+.field label { font-weight: 600; font-size: 0.9rem; }
+.field input, .field select, .field textarea { width: 100%; padding: 10px 12px; border: 2px solid var(--sumi); border-radius: 2px; background: var(--paper); color: var(--sumi); font: 400 1rem var(--f-text); }
+.field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible { outline: 3px solid var(--safflower); outline-offset: 2px; }
+
+/* ---------------------------------------------------------------- narrow */
+@media (max-width: 860px) {
+  .hero-text, .hero-fig, .make { grid-column: 1 / -1; }
+  .notes { grid-template-columns: minmax(0, 1fr); }
+  .rail { grid-column: 1; grid-row: auto; position: static; margin-bottom: 22px; }
+  .notes section, .notes .note-box { grid-column: 1; }
+}
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  .fields { grid-template-columns: 1fr; }
+  .booking { padding: 18px 14px; }
+  .timetable thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .timetable, .timetable tbody, .timetable tr, .timetable th, .timetable td { display: block; width: 100%; }
+  .timetable tr { padding: 8px 0; border-bottom: 2px solid var(--sumi); }
+  .timetable th, .timetable td { border: 0; padding: 3px 4px; }
+  .timetable td::before, .timetable th::before { content: attr(data-label); display: inline-block; min-width: 5.5em; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--safflower); }
+  .strip a { margin-left: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .seal-rings, .tines i { animation: none; }
+  .nav a::before, .btn::before { display: none; }
+  .peek { transition: none; }
+}

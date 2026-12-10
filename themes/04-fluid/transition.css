@@ -1,0 +1,34 @@
+/* Gel-git transition. The script builds and removes the .ink layers; no extra markup is needed.
+   Colours come from the theme: --paper (ghost backdrop), --ink-1/2/3 (dye) and --vein-1/2/3 (onion-ring veins).
+   Persistent chrome: give the header class .masthead with position: relative (or sticky) and z-index: 60. */
+:root {
+  --ink-1: #23306b;
+  --vein-1: #3d4fa0;
+  --ink-2: #a82a5e;
+  --vein-2: #d9578a;
+  --ink-3: #d39a2c;
+  --vein-3: #f0c766;
+}
+
+/* The old page is clipped by the script, so the ghost must be opaque paper. */
+[data-transit-ghost] {
+  background: var(--paper);
+}
+
+/* A dye layer: the script clips it to one band between two noisy boundaries. */
+.ink {
+  position: fixed;
+  inset: 0;
+  z-index: 55; /* above the ghost (50), below the masthead (60) */
+  pointer-events: none;
+}
+
+/* ebru onion rings around the click: a lighter vein every 14 px */
+.ink-1 { background: repeating-radial-gradient(circle at var(--ox) var(--oy), var(--ink-1) 0 11px, var(--vein-1) 12px, var(--ink-1) 13px 14px); }
+.ink-2 { background: repeating-radial-gradient(circle at var(--ox) var(--oy), var(--ink-2) 0 11px, var(--vein-2) 12px, var(--ink-2) 13px 14px); }
+.ink-3 { background: repeating-radial-gradient(circle at var(--ox) var(--oy), var(--ink-3) 0 11px, var(--vein-3) 12px, var(--ink-3) 13px 14px); }
+
+html[data-transit] .ink,
+html[data-transit] [data-transit-ghost] {
+  will-change: clip-path;
+}

@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tarn &amp; Tine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;800&family=Hanken+Grotesk:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../shared/hud.css">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="transition.css">
+</head>
+<body>
+  <!-- shared SVG filters: ebru = ragged rings dragged sideways by a comb, comb = the drag alone -->
+  <svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="ebru" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.011" numOctaves="2" seed="7" result="n1"/>
+        <feDisplacementMap in="SourceGraphic" in2="n1" scale="70" xChannelSelector="R" yChannelSelector="G" result="d1"/>
+        <feTurbulence type="fractalNoise" baseFrequency="0.003 0.03" numOctaves="1" seed="3" result="n2"/>
+        <feColorMatrix in="n2" type="matrix" values="1 0 0 0 0  0 0 0 0 .5  0 0 1 0 0  0 0 0 0 1" result="n2x"/>
+        <feDisplacementMap in="d1" in2="n2x" scale="150" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <filter id="comb" x="-40%" y="-10%" width="180%" height="120%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.004 0.035" numOctaves="1" seed="5" result="n"/>
+        <feColorMatrix in="n" type="matrix" values="1 0 0 0 0  0 0 0 0 .5  0 0 1 0 0  0 0 0 0 1" result="nx"/>
+        <feDisplacementMap in="SourceGraphic" in2="nx" scale="80" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+    </defs>
+  </svg>
+
+  <header class="masthead">
+    <a class="brand" href="#/atelier">
+      <svg class="seal" viewBox="0 0 44 44" width="42" height="42" aria-hidden="true">
+        <rect x="2" y="2" width="40" height="40" rx="6"/>
+        <g class="seal-rings">
+          <ellipse cx="22" cy="22" rx="17" ry="15"/>
+          <ellipse cx="21" cy="23" rx="12" ry="13"/>
+          <ellipse cx="23" cy="21" rx="7" ry="6"/>
+        </g>
+        <text x="22" y="27" text-anchor="middle">T&amp;T</text>
+      </svg>
+      <span class="brand-name">Tarn &amp; Tine</span>
+      <span class="brand-sub">Marbling atelier &middot; Pellam Wharf</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#/atelier">Atelier</a>
+      <a href="#/papers">Papers</a>
+      <a href="#/notes">Notes</a>
+      <a href="#/book">Book a bath</a>
+    </nav>
+  </header>
+
+  <main data-outlet></main>
+
+  <!-- 1. Landing -->
+  <template data-page="atelier" data-title="Atelier">
+    <article class="page landing">
+      <div class="hero-text">
+        <p class="kicker"><span class="tines" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>Pellam Wharf &middot; Marbling atelier</p>
+        <h1>Paper that remembers water.</h1>
+        <p class="lede">Tarn &amp; Tine marbles endpaper, cover cloth and sheet stock by hand, one bath at a time. Every sheet is a single pull from a carrageenan bath, so no two ever match, and none will fade the way a print does.</p>
+        <p class="actions"><a class="btn" href="#/papers">See the papers</a> <a class="btn alt" href="#/book">Book a bath</a></p>
+      </div>
+      <figure class="hero-fig">
+        <svg class="disc" viewBox="0 0 320 320" role="img" aria-label="A marbled disc. Rings of indigo, crimson and ochre dye have been combed sideways into feathers.">
+          <g filter="url(#ebru)">
+            <circle cx="160" cy="160" r="128" fill="#23306b"/>
+            <circle cx="160" cy="160" r="102" fill="#a82a5e"/>
+            <circle cx="160" cy="160" r="76" fill="#d39a2c"/>
+            <circle cx="160" cy="160" r="50" fill="#efe7d6"/>
+            <circle cx="160" cy="160" r="26" fill="#23306b"/>
+            <circle cx="160" cy="160" r="10" fill="#d39a2c"/>
+          </g>
+        </svg>
+        <figcaption>Gel-git on a 20 L bath: three dyes, one comb stroke, about four minutes.</figcaption>
+      </figure>
+      <p class="strip"><b>Next open bath</b><span>Thursday 14:00 &middot; 3 seats</span><a href="#/book">Take a seat</a></p>
+      <section class="make">
+        <h2>Endpaper</h2>
+        <p>Sheets of 50 &times; 70 cm on acid-free cotton stock, sized and dried flat. Bookbinders order by the dozen and by pattern.</p>
+      </section>
+      <section class="make">
+        <h2>Sumi ink</h2>
+        <p>Pine-soot sticks and bottled ink for calligraphers, ground in small batches with animal glue and a little camphor.</p>
+      </section>
+      <section class="make">
+        <h2>Saturday baths</h2>
+        <p>Six people, one 20 L bath, a morning of dropping, combing and lifting. Aprons provided, sleeves not.</p>
+      </section>
+      <details class="note-box">
+        <summary>What is size?</summary>
+        <div class="note-body">
+          <p>Size is the bath itself: water thickened with carrageenan, a seaweed gel, until it is about as runny as single cream. Dye is a pigment that floats on the surface instead of sinking, and the thick water holds each drop where it lands.</p>
+          <p>That grip is what lets us comb. A stylus drags the floating colour into patterns, then a sheet of mordanted paper is laid on top and takes the whole surface in one touch.</p>
+        </div>
+      </details>
+    </article>
+  </template>
+
+  <!-- 2. Collection -->
+  <template data-page="papers" data-title="Papers">
+    <article class="page papers">
+      <div class="head">
+        <p class="kicker"><span class="tines" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>Collection &middot; Winter stock</p>
+        <h1>Eight papers, eight baths</h1>
+        <p class="lede">Each pattern is pulled the same way every time and never the same twice. Point at a swatch, or tab to it, to read what is in the bath.</p>
+      </div>
+      <section class="card" tabindex="0">
+        <div class="swatch"><div class="sw p-gelgit"></div><p class="peek"><b>Pigments</b> Indigo, safflower, ochre, bone white. <b>Bath</b> 1.8 % carrageenan, thin.</p></div>
+        <h2>Gel-git</h2>
+        <p class="meta">50 &times; 70 cm &middot; cotton rag</p>
+        <p class="row"><span>&pound;18</span><em>14 sheets</em></p>
+      </section>
+      <section class="card" tabindex="0">
+        <div class="swatch"><div class="sw p-stone"></div><p class="peek"><b>Pigments</b> Safflower, ochre, indigo spots on bone. <b>Bath</b> 2.0 %, medium.</p></div>
+        <h2>Stone</h2>
+        <p class="meta">50 &times; 70 cm &middot; cotton rag</p>
+        <p class="row"><span>&pound;16</span><em>22 sheets</em></p>
+      </section>
+      <section class="card" tabindex="0">
+        <div class="swatch"><div class="sw p-nonpareil"></div><p class="peek"><b>Pigments</b> Indigo, safflower, ochre in fine lines. <b>Bath</b> 2.4 %, thick, combed twice.</p></div>
+        <h2>Nonpareil</h2>
+        <p class="meta">50 &times; 70 cm &middot; cotton rag</p>
+        <p class="row"><span>&pound;24</span><em>Low: 3 sheets</em></p>
+      </section>
+      <section class="card" tabindex="0">
+        <div class="swatch"><div class="sw p-bulbul"></div><p class="peek"><b>Pigments</b> Ochre and bone flecks on indigo. <b>Bath</b> 2.0 %, medium, spattered.</p></div>
+        <h2>Bulbul</h2>
+        <p class="meta">35 &times; 50 cm &middot; mulberry</p>
+        <p class="row"><span>&pound;14</span><em>30 sheets</em></p>
+      </section>
+      <section class="card" tabindex="0">
+        <div class="swatch"><div class="sw p-wave"></div><p class="peek"><b>Pigments</b> Indigo, bone, safflower. <b>Bath</b> 1.6 %, thin, rocked while dropping.</p></div>
+        <h2>Wave</h2>
+        <p class="meta">50 &times; 70 cm &middot; cotton rag</p>
+        <p class="row"><span>&pound;18</span><em>9 sheets</em></p>
+      </section>
+      <section class="card" tabindex="0">
+        <div class="swatch"><div class="sw p-tiger"></div><p class="peek"><b>Pigments</b> Ochre eyes ringed in sumi on safflower. <b>Bath</b> 2.2 %, medium.</p></div>
+        <h2>Tiger's eye</h2>
+        <p class="meta">50 &times; 70 cm &middot; cotton rag</p>
+        <p class="row"><span>&pound;20</span><em>Made to order</em></p>
+      </section>
+      <section class="card" tabindex="0">
+        <div class="swatch"><div class="sw p-curl"></div><p class="peek"><b>Pigments</b> Safflower, bone, indigo. <b>Bath</b> 2.4 %, thick, curled with a stylus.</p></div>
+        <h2>French curl</h2>
+        <p class="meta">35 &times; 50 cm &middot; mulberry</p>
+        <p class="row"><span>&pound;15</span><em>18 sheets</em></p>
+      </section>
+      <section class="card" tabindex="0">
+        <div class="swatch"><div class="sw p-peacock"></div><p class="peek"><b>Pigments</b> Indigo, ochre, safflower, bone. <b>Bath</b> 2.4 %, thick, combed across the gel-git.</p></div>
+        <h2>Peacock</h2>
+        <p class="meta">50 &times; 70 cm &middot; cotton rag</p>
+        <p class="row"><span>&pound;26</span><em>6 sheets</em></p>
+      </section>
+    </article>
+  </template>
+
+  <!-- 3. Long-form -->
+  <template data-page="notes" data-title="Notes">
+    <article class="page notes">
+      <div class="head">
+        <p class="kicker"><span class="tines" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>Studio notes &middot; Bath diary</p>
+        <h1>Why the third drop always wins</h1>
+        <p class="lede">After eleven years of dropping dye on size, the bath master has a rule she cannot yet explain: whatever lands third sets the whole pattern.</p>
+      </div>
+      <aside class="rail" aria-label="About this note">
+        <dl>
+          <dt>Written by</dt><dd>Ines Marrow, bath master</dd>
+          <dt>Published</dt><dd>3 December 2026</dd>
+          <dt>Reading time</dt><dd>6 minutes</dd>
+          <dt>Pattern</dt><dd><a href="#/papers">Gel-git</a></dd>
+        </dl>
+      </aside>
+      <section>
+        <h2>Two drops make a spot</h2>
+        <p>The first drop spreads until the surface tension of the size stops it, and that is the end of it. It makes a round, honest spot. The second drop pushes against the first and squeezes it, so the spot becomes a ring with a slightly flattened side.</p>
+        <p>Neither drop has any idea where the comb will go. They are still just paint on water, and every apprentice pulls a sheet at this stage once, just to see how dull it looks.</p>
+      </section>
+      <section>
+        <h2>The third drop pushes back</h2>
+        <p>By the third drop there is no free surface left near the centre. The new dye cannot spread out, so it goes up in height, then slumps and shoves the older rings aside in a roughly even circle. This is the moment the pattern is decided: how hard the third drop lands sets how far the rings are pushed, and how thin they are when the comb arrives.</p>
+        <blockquote class="pull">The bath keeps what the first drop forgets. The third remembers both.</blockquote>
+        <p>We have tried dropping the third from higher and from lower, from a brush, a pipette and a straw. Height barely matters. What matters is that it comes third, not second, and not fourth.</p>
+      </section>
+      <section>
+        <h2>One stroke of the comb</h2>
+        <p>The comb is a row of seven pins, set 3 cm apart. Drawn across the bath, each pin drags the dye with it, and the next pin, travelling back, drags it the other way. The rings do not break. They stretch into feathers and stay nested inside one another, which is why a combed sheet looks wet even when it is dry.</p>
+        <figure class="fig">
+          <svg viewBox="0 0 640 270" role="img" aria-label="Two panels. On the left, concentric rings of dye, round and even. On the right, the same rings after one stroke of a seven-tine comb: each ring is dragged sideways into feathers, alternating right and left, with arrows beside the tines showing the direction.">
+            <g class="rings">
+              <circle class="r1" cx="160" cy="125" r="96"/><circle class="r2" cx="160" cy="125" r="72"/>
+              <circle class="r3" cx="160" cy="125" r="48"/><circle class="r4" cx="160" cy="125" r="24"/>
+            </g>
+            <g class="rings" filter="url(#comb)">
+              <circle class="r1" cx="480" cy="125" r="96"/><circle class="r2" cx="480" cy="125" r="72"/>
+              <circle class="r3" cx="480" cy="125" r="48"/><circle class="r4" cx="480" cy="125" r="24"/>
+            </g>
+            <g class="tine">
+              <path d="M338 35 H356 M338 65 H356 M338 95 H356 M338 125 H356 M338 155 H356 M338 185 H356 M338 215 H356"/>
+              <path class="arr" d="M356 31 l9 4 l-9 4 z M356 91 l9 4 l-9 4 z M356 151 l9 4 l-9 4 z M356 211 l9 4 l-9 4 z"/>
+              <path class="arr" d="M338 61 l-9 4 l9 4 z M338 121 l-9 4 l9 4 z M338 181 l-9 4 l9 4 z"/>
+            </g>
+            <path class="scale" d="M60 252 H160 M60 247 V257 M160 247 V257"/>
+            <g class="lab">
+              <text x="110" y="268" text-anchor="middle">10 cm</text>
+              <text x="160" y="16" text-anchor="middle">Before the comb</text>
+              <text x="480" y="16" text-anchor="middle">After one stroke</text>
+              <text x="347" y="248" text-anchor="middle">7 tines</text>
+            </g>
+          </svg>
+          <figcaption>Fig. 1 &mdash; The same four rings before and after one stroke. Alternate tines travel in opposite directions.</figcaption>
+        </figure>
+      </section>
+      <details class="note-box">
+        <summary>Recipe for a 20 L bath</summary>
+        <div class="note-body">
+          <ul>
+            <li>20 L of soft water at 20 degrees C, in a tray 60 &times; 80 cm and 6 cm deep.</li>
+            <li>36 g carrageenan (1.8 %), blended in a litre of warm water and left overnight.</li>
+            <li>Skim the bath with newsprint until no dust remains, then let it settle for ten minutes.</li>
+            <li>Dye: pigment ground with 3 drops of ox-gall per spoon, tested on the surface before use.</li>
+            <li>Paper: alum-mordanted, dried flat, laid on from one corner to push out air.</li>
+          </ul>
+        </div>
+      </details>
+    </article>
+  </template>
+
+  <!-- 4. Table and form -->
+  <template data-page="book" data-title="Book a bath">
+    <article class="page book">
+      <div class="head">
+        <p class="kicker"><span class="tines" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>Workshops &middot; Winter term</p>
+        <h1>Book a bath</h1>
+        <p class="lede">Six people share one 20 L bath for three hours. You will drop, comb and lift at least a dozen sheets, and take home everything you make.</p>
+      </div>
+      <table class="timetable">
+        <caption>Open baths, December to January</caption>
+        <thead><tr><th scope="col">Day</th><th scope="col">Bath</th><th scope="col">Level</th><th scope="col">Seats</th></tr></thead>
+        <tbody>
+          <tr><th scope="row" data-label="Day">Thu 17 Dec, 14:00</th><td data-label="Bath">Gel-git primer</td><td data-label="Level">First bath</td><td data-label="Seats">3 left</td></tr>
+          <tr><th scope="row" data-label="Day">Sat 19 Dec, 10:00</th><td data-label="Bath">Stone and nonpareil</td><td data-label="Level">Some experience</td><td data-label="Seats">5 left</td></tr>
+          <tr><th scope="row" data-label="Day">Sat 19 Dec, 14:30</th><td data-label="Bath">Endpaper for bookbinders</td><td data-label="Level">Binders</td><td data-label="Seats">2 left</td></tr>
+          <tr><th scope="row" data-label="Day">Thu 7 Jan, 14:00</th><td data-label="Bath">Sumi and size: the black bath</td><td data-label="Level">First bath</td><td data-label="Seats">6 left</td></tr>
+          <tr><th scope="row" data-label="Day">Sat 9 Jan, 10:00</th><td data-label="Bath">Peacock and wave</td><td data-label="Level">Confident</td><td data-label="Seats">4 left</td></tr>
+          <tr><th scope="row" data-label="Day">Sat 16 Jan, 10:00</th><td data-label="Bath">Marbling a cover</td><td data-label="Level">Binders</td><td data-label="Seats">Full</td></tr>
+        </tbody>
+      </table>
+      <form class="booking" onsubmit="event.preventDefault()">
+        <h2>Reserve your seats</h2>
+        <div class="fields">
+          <div class="field">
+            <label for="b-name">Your name</label>
+            <input id="b-name" name="name" type="text" autocomplete="name">
+          </div>
+          <div class="field">
+            <label for="b-mail">Email</label>
+            <input id="b-mail" name="email" type="email" autocomplete="email">
+          </div>
+          <div class="field">
+            <label for="b-bath">Workshop</label>
+            <select id="b-bath" name="workshop">
+              <option>Thu 17 Dec &middot; Gel-git primer</option>
+              <option>Sat 19 Dec, 10:00 &middot; Stone and nonpareil</option>
+              <option>Sat 19 Dec, 14:30 &middot; Endpaper for bookbinders</option>
+              <option>Thu 7 Jan &middot; Sumi and size</option>
+              <option>Sat 9 Jan &middot; Peacock and wave</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="b-seats">Seats</label>
+            <input id="b-seats" name="seats" type="number" min="1" max="4" value="1">
+          </div>
+          <div class="field wide">
+            <label for="b-note">Anything we should know?</label>
+            <textarea id="b-note" name="note" rows="4"></textarea>
+          </div>
+        </div>
+        <button class="btn" type="submit">Reserve my seats</button>
+      </form>
+      <details class="note-box">
+        <summary>Dye safety and cancellations</summary>
+        <div class="note-body">
+          <ul>
+            <li>Pigments are mineral and plant based. Wear the apron we give you, and tie back long hair near the comb.</li>
+            <li>Ox-gall and carrageenan are skin-safe. Tell us before the bath if you are allergic to seaweed or shellfish.</li>
+            <li>Cancel up to 72 hours before and your seat is refunded in full. After that it moves to another bath within the term.</li>
+            <li>Under 16s can join with an adult who is also booked.</li>
+          </ul>
+        </div>
+      </details>
+    </article>
+  </template>
+
+  <script src="../registry.js"></script>
+  <script src="../../shared/transit.js"></script>
+  <script src="transition.js"></script>
+</body>
+</html>
