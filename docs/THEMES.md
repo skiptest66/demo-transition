@@ -36,13 +36,13 @@ The status values are:
 | # | Name | Status | Notes |
 |---|---|---|---|
 | 00 | Scanner | built | Ported in session A; drawing office "Brackwater & Pyne" |
-| 01 | — | seed | |
-| 02 | — | seed | |
-| 03 | — | seed | |
-| 04 | — | seed | |
-| 05 | — | seed | |
-| 06 | — | seed | |
-| 07 | — | seed | |
-| 08 | — | seed | |
-| 09 | — | seed | |
-| 10 | — | seed | |
+| 01 | Helicoid | approved | Orrin & Vale Optical Works; dom, 9 annuli twist and fade outward from the click |
+| 02 | Concourse | approved | Lowmarch Central terminus; dom, 10 x 6 split-flap cells, two leaves each, rippling from the click |
+| 03 | Valley Fold | approved | Harrow & Vane map press; dom, 6 nested hinged leaves fold as an accordion, then pack and tuck left |
+| 04 | Gel-Git | approved | Tarn & Tine marbling atelier; dom, 3 noisy dye rings bloom from the click, then a comb shears them into feathers |
+| 05 | Distribution | approved | Crowfoot & Ledger foundry; dom, shared title letters slide as metal sorts, the other letters' page columns drop into the case |
+| 06 | Third Pull | approved | Sallow Street riso co-op; dom, 3 ink-separated plates per page swing in around the click pin and snap into register |
+| 07 | Came | brief | Tolley & Crane glaziers; dom, about 30 panes cut along the lead travel as rigid bodies on a clockwise gyre; new panes wheel in and seat. Redone after B11 (first draft flipped panes in place, too close to 02) |
+| 08 | Relock | approved | Tarnhill Signal Works; dom, 24 bands tear sideways in a beat order, collapse to decaying phosphor lines, new page relocks |
+| 09 | Selvedge | approved | Hollin Brae Loom House; dom, old page as 12 warp strips, new page shot through as 8 checker-masked weft rows |
+| 10 | Baukasten | approved | Lindner & Haas toy works; dom, 14 weighted blocks fall through a trapdoor, the new page is stacked bottom-first and settles by mass |

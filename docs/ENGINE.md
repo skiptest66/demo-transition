@@ -111,7 +111,7 @@ A theme that sets `view-transition-name` on its persistent chrome (masthead, nav
 Used when `mode: 'dom'`. Also used as the **fallback** in `vt` mode when the API is missing or `?vt=0` is set.
 
 1. Set the html attributes.
-2. Build the ghost: `<div data-transit-ghost aria-hidden="true" inert>`, a fixed full-viewport layer above the outlet. It holds a clone of the outlet's current content, placed at the outlet's on-screen position, so it looks identical to the old page.
+2. Build the ghost: `<div data-transit-ghost aria-hidden="true" inert>`, a fixed full-viewport layer above the outlet. It holds a clone of the outlet's current content, placed at the outlet's on-screen position, so it looks identical to the old page. That clone is the ghost's only child (`ctx.ghost.firstElementChild`): the outlet element itself, without `data-outlet` or `id`, absolutely positioned at the outlet's viewport `left`/`top` with an explicit `width`.
 3. Call `prepare(ctx)`. The ghost is available, so this is the place to cut it into pieces.
 4. Swap the page, then call `swapped(ctx)`.
 5. In `dom` mode, wait for `animate(ctx)`. In the `vt` fallback, wait for `fallback(ctx)`. If the hook is missing, the change is instant.

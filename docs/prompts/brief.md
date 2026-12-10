@@ -1,6 +1,6 @@
 # Prompt: concept round (one theme)
 
-The orchestrator sends the text below the line to a fresh `general-purpose` agent (model sonnet), one theme at a time. Before sending, it replaces every `{{…}}` with the values from [THEMES.md](../THEMES.md). Back to [AGENTS.md](../../AGENTS.md).
+The orchestrator sends the text below the line to a fresh `general-purpose` agent (model sonnet), one theme at a time. Before sending, it replaces every `{{…}}` with the values from [THEMES.md](../THEMES.md). `{{TAKEN}}` lists only the fonts, palette families and over-used motion patterns that earlier briefs already use, never their concepts, so the agent can stay clear of them without seeing sibling themes. Back to [AGENTS.md](../../AGENTS.md).
 
 ---
 
@@ -24,6 +24,8 @@ Everything else is yours to invent:
 - the exact choreography of the transition, including how it runs backwards.
 
 Aim for something nobody has seen on the web before, yet that feels inevitable for this world.
+
+Already used by other themes, so do not use them: {{TAKEN}}
 
 ## Read these, in this order, and nothing else
 

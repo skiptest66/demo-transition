@@ -30,6 +30,10 @@ In `vt` mode the fallback hook must still give a recognisable version of the sam
 
 To make a grid, strips or polygons, clone the ghost's inner element once per piece and give each clone a `clip-path` for its region. Then animate each clone's `transform` and `opacity`. Stagger with `delay` in the WAAPI options. Collect the animations' `.finished` promises and return `Promise.all(...)`. Keep within the piece budget in [DESIGN_PRINCIPLES.md](DESIGN_PRINCIPLES.md#5-performance).
 
+### Ghost backdrop
+
+The ghost covers the whole viewport, but the cloned page covers only the outlet's rectangle. Wherever the clone leaves a gap (margins, the space beside a centred sheet), the new page shows through the ghost. Give `[data-transit-ghost]` an opaque background that matches your paper, in `transition.css`. Theme 00 does this with `--scan-backdrop`. The exception: when your pieces tile the whole viewport and their gaps must show the new page, leave the ghost transparent and put the opaque paper on each piece instead.
+
 ### Sequencing
 
 Use `animation-delay` in CSS, `delay` in WAAPI, or `await anim.finished` between phases. Never `setTimeout`. To keep durations in one place, define them as custom properties (`--t-main: 700ms`) or as constants at the top of `transition.js`.

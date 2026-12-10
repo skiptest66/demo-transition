@@ -1,35 +1,23 @@
-# Progress — demo-transition
-
-The plan is in the owner's plan file and is summarised here. Work happens on branch `demo-transition`.
-
-| Session | Scope | State |
-|---|---|---|
-| A | Docs and rules, tooling (`check`, `frames`), engine, theme 00, review | done (2026-12-10) |
-| B | 10 briefs (one fresh agent each, run one at a time), then the owner reviews them | next |
-| C | Build themes 01–05 | not started |
-| D | Build themes 06–10 | not started |
-| E | Gallery hub, README theme list, preview regeneration, final review | not started |
-
-## Last stop
-
-Session A is complete.
-
-- **Docs:** `AGENTS.md`, `README.md`, and `docs/` with ENGINE, THEME_GUIDE, DESIGN_PRINCIPLES, THEMES and the two prompts.
-- **Root:** `scripts/check_docs.py` now skips `demo-transition`.
-- **Engine:** `shared/transit.js` and `hud.css`.
-- **Gate:** `scripts/check|frames|verify.mjs`. It covers a blank-frame guard, leftover detection, a fallback frame on the sheet, and lints for `[data-outlet]` selectors and `display=swap`.
-- **Theme 00 Scanner** is built. The drawing office is "Brackwater & Pyne", and `npm run verify -- 00` passes.
-- **Review:** the fresh review's blocking findings are fixed. These nits were left as they are:
-  - the ghost clone loses values typed into forms;
-  - Slow-mo is inert while `?rate` is in the URL;
-  - `preview.png` is rewritten on every frames run;
-  - a reduced-motion check that only watches the outlet.
-- **Not run:** a real theme in `mode: 'dom'` (traced by reading only) and Chrome (only Edge was used).
-
-## Next
-
-Session B:
-
-1. For each of themes 01–10, take `docs/prompts/brief.md`, fill in the seed from `docs/THEMES.md`, and send it to a fresh `general-purpose` agent (sonnet). One agent at a time.
-2. After each agent, add a registry entry with `status: 'brief'` and run `npm run check -- NN`.
-3. Review all 10 briefs for overlap and send the owner a Vietnamese summary table. Stop for approval.
+# Progress (updated 2026-12-10)
+Goal: a static gallery of page transitions in `demo-transition/`. Theme 00 is the Scanner port; themes 01–10 are original, each designed by its own fresh agent from a seed (motion axis + world).
+Plan: sessions A–E. Summary: AGENTS.md → "Workflow for a theme".
+Done (branch `demo-transition`):
+- Session A (e468a10): docs, engine `shared/transit.js` + `hud.css`, `scripts/check|frames|verify.mjs`, theme 00 Scanner.
+- Session B ("Add theme briefs"): 10 briefs, one sonnet agent each; registry + `docs/THEMES.md` filled; `npm run check` passes (11 themes).
+  - B11 cross-check with the owner's decisions applied:
+    - 07 redone as "Came" (panes travel on a gyre), because the first draft flipped panes in place like 02;
+    - 04 now uses Shippori Mincho and safflower #a82a5e instead of Fraunces and brick red;
+    - 05 body text is now Libre Caslon Text instead of Newsreader.
+  - `docs/prompts/brief.md` has a `{{TAKEN}}` slot (fonts, palette families, over-used motion; never concepts).
+  - ENGINE.md states the ghost's only child is the outlet clone; THEME_GUIDE allows a transparent ghost when pieces tile the viewport.
+- Status: 01–06 and 08–10 `approved`; 07 `brief` (the redo is waiting for the owner's look).
+In progress: none.
+Next step: owner approves 07 (set `status: 'approved'` in registry + THEMES.md). Then Session C: build themes 01–05 with `docs/prompts/build.md`, one fresh agent each. Build one `dom` theme first: no real theme has run in `dom` mode yet, so fix engine gaps before the rest.
+Waiting on: the owner's approval of brief 07.
+Verify: `cd demo-transition && npm run verify` (needs `npm install` once; uses installed Edge or Chrome).
+Notes:
+- All 10 briefs are `dom` mode. Watch at build time:
+  - clone count and frame time: 02 has 120 leaves, 07 about 60 clones;
+  - flash safety: 08 has blue-white flashes on 24 bands, 07 bright sky holes.
+- Nits left from Session A: ghost clone loses typed form values; Slow-mo is inert while `?rate` is in the URL; `preview.png` is rewritten on every frames run.
+- Chrome has not been tried (only Edge). Work one agent at a time (owner's subscription limit).
