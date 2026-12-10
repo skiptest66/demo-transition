@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crowfoot &amp; Ledger</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../shared/hud.css">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="transition.css">
+</head>
+<body>
+  <header class="masthead">
+    <a class="brand" href="#/foundry">
+      <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
+        <path d="M16 3 V29 M16 17 L5 7 M16 17 L27 7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="square"/>
+        <path d="M9 29 H23" stroke="#b8321f" stroke-width="3.2" stroke-linecap="square"/>
+      </svg>
+      <span class="brand-name">Crowfoot &amp; Ledger</span>
+      <span class="brand-sub">Letter founders since 1868</span>
+    </a>
+    <nav aria-label="Foundry">
+      <a href="#/foundry">Foundry</a>
+      <a href="#/founts">Founts</a>
+      <a href="#/notes">Notes</a>
+      <a href="#/order">Order</a>
+    </nav>
+  </header>
+
+  <main class="stage" data-outlet></main>
+
+  <!-- 1. Landing -->
+  <template data-page="foundry" data-title="Foundry">
+    <div class="band">
+      <h1><span class="vh">Foundry</span><span class="ch" aria-hidden="true" data-c="F">F</span><span class="ch" aria-hidden="true" data-c="O">O</span><span class="ch" aria-hidden="true" data-c="U">U</span><span class="ch" aria-hidden="true" data-c="N">N</span><span class="ch" aria-hidden="true" data-c="D">D</span><span class="ch" aria-hidden="true" data-c="R">R</span><span class="ch" aria-hidden="true" data-c="Y">Y</span></h1>
+      <div class="ruler" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+
+    <section class="blk hero">
+      <p class="kicker">Letter founders &middot; Tanner's Row, Halesworth</p>
+      <p class="hero-line">We cast the letters other people's words are made of.</p>
+      <p class="lede">Crowfoot &amp; Ledger has poured type metal in the same low brick shed since 1868. Small presses, printmaking students and book designers order a fount from us the way they might order flour from a mill: by weight, cast fresh, and sent wrapped in paper.</p>
+      <div class="cta">
+        <a class="btn" href="#/founts">See the founts</a>
+        <span class="stamp" style="--tilt:-4deg">In stock</span>
+        <span class="stamp" style="--tilt:3deg">Cast to order</span>
+      </div>
+    </section>
+
+    <section class="blk shop">
+      <div class="sort" aria-hidden="true">
+        <span class="face">R</span>
+        <span class="nick"></span><span class="nick"></span><span class="nick"></span>
+      </div>
+      <dl class="figs">
+        <div><dt>Sorts cast this week</dt><dd>41,260</dd></div>
+        <div><dt>Alloy, lead / antimony / tin</dt><dd>78 / 14 / 8</dd></div>
+        <div><dt>Mould temperature</dt><dd>332&nbsp;&deg;C</dd></div>
+      </dl>
+    </section>
+
+    <section class="blk">
+      <details class="more">
+        <summary>What is a fount?</summary>
+        <p>A fount is one size of one typeface, cast in the quantities a compositor needs: many more e's than z's. A fount of 10 pt Roman weighs about 30 lb and holds some 5,000 sorts. Every letter in it is a small block of metal with the letter raised, and reversed, on its face.</p>
+      </details>
+    </section>
+  </template>
+
+  <!-- 2. Collection -->
+  <template data-page="founts" data-title="Founts">
+    <div class="band">
+      <h1><span class="vh">Founts</span><span class="ch" aria-hidden="true" data-c="F">F</span><span class="ch" aria-hidden="true" data-c="O">O</span><span class="ch" aria-hidden="true" data-c="U">U</span><span class="ch" aria-hidden="true" data-c="N">N</span><span class="ch" aria-hidden="true" data-c="T">T</span><span class="ch" aria-hidden="true" data-c="S">S</span></h1>
+      <div class="ruler" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+
+    <section class="blk">
+      <p class="lede">Eight founts are on the shelves this season. The larger compartments hold the faces we cast most often. Point at a compartment, or tab to it, for the cutter's note and the sorts in the case.</p>
+    </section>
+
+    <section class="blk">
+      <ul class="case">
+        <li class="cell big" tabindex="0">
+          <span class="g" aria-hidden="true">R</span>
+          <h2>Crowfoot Roman</h2>
+          <p class="spec">12 pt &middot; 42 lb fount</p>
+          <p class="peek"><b>Cutter's note</b>Cut by Hester Dunmore on a 12-point body. The capitals run a hair wider than the old pattern, so a line sets a little looser. <em>2,140 sorts in the case.</em></p>
+        </li>
+        <li class="cell wide" tabindex="0">
+          <span class="g it" aria-hidden="true">g</span>
+          <h2>Ledger Italic</h2>
+          <p class="spec">10 pt &middot; 28 lb fount</p>
+          <p class="peek"><b>Cutter's note</b>Slanted at 11 degrees, with swash capitals kept in a separate case. <em>1,310 sorts.</em></p>
+        </li>
+        <li class="cell" tabindex="0">
+          <span class="g fat" aria-hidden="true">Q</span>
+          <h2>Tanner Fat Face</h2>
+          <p class="spec">36 pt &middot; 54 lb</p>
+          <p class="peek"><b>Cutter's note</b>Display only; the hairlines break below 24 pt. <em>420 sorts.</em></p>
+        </li>
+        <li class="cell" tabindex="0">
+          <span class="g bold" aria-hidden="true">H</span>
+          <h2>Halesworth Gothic</h2>
+          <p class="spec">14 pt &middot; 40 lb</p>
+          <p class="peek"><b>Cutter's note</b>Our plainest face, drawn for railway notices. <em>980 sorts.</em></p>
+        </li>
+        <li class="cell" tabindex="0">
+          <span class="g" aria-hidden="true">a</span>
+          <h2>Marsh Text</h2>
+          <p class="spec">9 pt &middot; 26 lb</p>
+          <p class="peek"><b>Cutter's note</b>The small book face; it prints well on damp paper. <em>2,600 sorts.</em></p>
+        </li>
+        <li class="cell" tabindex="0">
+          <span class="g bold" aria-hidden="true">e</span>
+          <h2>Quire Bold</h2>
+          <p class="spec">11 pt &middot; 34 lb</p>
+          <p class="peek"><b>Cutter's note</b>A sturdy companion to Marsh Text. <em>1,120 sorts.</em></p>
+        </li>
+        <li class="cell" tabindex="0">
+          <span class="g fat" aria-hidden="true">W</span>
+          <h2>Rowe Titling</h2>
+          <p class="spec">24 pt &middot; 38 lb</p>
+          <p class="peek"><b>Cutter's note</b>Capitals only, with a double-V for the W. <em>360 sorts.</em></p>
+        </li>
+        <li class="cell" tabindex="0">
+          <span class="g it" aria-hidden="true">&amp;</span>
+          <h2>Sexton Ampersands</h2>
+          <p class="spec">18 pt &middot; 16 lb</p>
+          <p class="peek"><b>Cutter's note</b>Fourteen ampersands in one fount, no two alike. <em>210 sorts.</em></p>
+        </li>
+      </ul>
+    </section>
+  </template>
+
+  <!-- 3. Long-form -->
+  <template data-page="notes" data-title="Notes">
+    <div class="band">
+      <h1><span class="vh">Notes</span><span class="ch" aria-hidden="true" data-c="N">N</span><span class="ch" aria-hidden="true" data-c="O">O</span><span class="ch" aria-hidden="true" data-c="T">T</span><span class="ch" aria-hidden="true" data-c="E">E</span><span class="ch" aria-hidden="true" data-c="S">S</span></h1>
+      <div class="ruler" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+
+    <section class="blk opener">
+      <aside class="rail" aria-label="About this note">
+        <p class="kicker">From the cutting room</p>
+        <dl>
+          <dt>Cutter</dt><dd>Hester Dunmore</dd>
+          <dt>Date</dt><dd>14 March 2026</dd>
+          <dt>Steel</dt><dd>Silver steel, tempered to straw</dd>
+        </dl>
+      </aside>
+      <div class="text">
+        <h2 class="note-title">Cutting a punch</h2>
+        <p class="first">Every letter we sell begins as a mirror image on the end of a steel bar no longer than a finger. This is how that bar becomes a punch, in the order we do it, with the mistakes we still make.</p>
+      </div>
+    </section>
+
+    <section class="blk prose">
+      <h2><span class="num">1</span>Drawing on the steel</h2>
+      <p>The face is drawn at ten times its size, reduced, and scribed backwards onto a polished end. Scribing in reverse is slow for the first year and natural after the tenth. We check each drawing against a printed proof held to a mirror.</p>
+      <blockquote class="pull">A punch is a letter drawn backwards in steel, and it has to be right the first time.</blockquote>
+    </section>
+
+    <section class="blk prose">
+      <h2><span class="num">2</span>Cutting the counter</h2>
+      <p>The hollows inside a letter, the counters, are struck first with a small counterpunch so the file never has to guess where the inner edge lies. Only then do we file the outside, cutting away everything that is not the letter. A day's work is one good capital.</p>
+      <figure class="fig">
+        <svg viewBox="0 0 640 230" role="img" aria-label="Three steps shown left to right: a steel punch with a reversed letter R on its end, a copper matrix with the letter sunk into it, and a cast sort with the letter raised. Leader lines name each part.">
+          <g fill="none" stroke="#17140f" stroke-width="2">
+            <rect x="40" y="30" width="56" height="130"/>
+            <rect x="250" y="70" width="100" height="100"/>
+            <rect x="500" y="30" width="56" height="130"/>
+          </g>
+          <g stroke="#7f878d" stroke-width="1.2">
+            <path d="M44 150 l14 -14 M44 130 l34 -34 M44 110 l50 -50 M44 90 l50 -50 M60 160 l36 -36 M80 160 l16 -16"/>
+            <path d="M254 164 l14 -14 M254 144 l34 -34 M254 124 l54 -54 M254 104 l56 -56 M274 166 l70 -70 M300 166 l46 -46"/>
+            <path d="M504 150 l14 -14 M504 130 l34 -34 M504 110 l50 -50 M504 90 l50 -50 M520 160 l36 -36 M540 160 l16 -16"/>
+          </g>
+          <g font-family="'Abril Fatface', Georgia, serif" font-size="46" fill="#17140f" text-anchor="middle">
+            <text x="68" y="68" transform="translate(136 0) scale(-1 1)">R</text>
+            <text x="300" y="132" font-size="58" fill="#7d5e14">R</text>
+            <text x="528" y="68">R</text>
+          </g>
+          <path d="M96 95 H250" stroke="#b8321f" stroke-width="2" stroke-dasharray="6 5" fill="none"/>
+          <path d="M350 120 H500" stroke="#b8321f" stroke-width="2" stroke-dasharray="6 5" fill="none"/>
+          <g font-family="'Libre Caslon Text', Georgia, serif" font-size="14" fill="#17140f">
+            <text x="30" y="190">Punch</text><text x="30" y="208" fill="#7d5e14">steel, reversed</text>
+            <text x="240" y="190">Matrix</text><text x="240" y="208" fill="#7d5e14">copper, sunk</text>
+            <text x="490" y="190">Cast sort</text><text x="490" y="208" fill="#7d5e14">lead alloy, raised</text>
+          </g>
+        </svg>
+        <figcaption>Fig. 1 &mdash; From punch to matrix to sort. The letter is reversed twice, so it reads true in the end.</figcaption>
+      </figure>
+    </section>
+
+    <section class="blk prose">
+      <h2><span class="num">3</span>Striking the matrix</h2>
+      <p>The finished punch is hardened, tempered and driven into a bar of soft copper with one blow. The copper keeps the letter sunk in it, and from that matrix the mould casts thousands of sorts, each as sharp as the day it was struck. A punch that survives the first strike usually survives a century.</p>
+    </section>
+
+    <section class="blk prose">
+      <details class="more">
+        <summary>Glossary: counterpunch, matrix, justify</summary>
+        <dl class="gloss">
+          <dt>Counterpunch</dt><dd>A small steel tool struck into the face of a punch to shape the inside of a letter.</dd>
+          <dt>Matrix</dt><dd>The copper block carrying the letter sunk in it; the mould for a sort.</dd>
+          <dt>Justify</dt><dd>To fit a sort's body so that every letter of one size sits on the same line and spaces evenly.</dd>
+        </dl>
+      </details>
+    </section>
+  </template>
+
+  <!-- 4. Table and form -->
+  <template data-page="order" data-title="Order">
+    <div class="band">
+      <h1><span class="vh">Order</span><span class="ch" aria-hidden="true" data-c="O">O</span><span class="ch" aria-hidden="true" data-c="R">R</span><span class="ch" aria-hidden="true" data-c="D">D</span><span class="ch" aria-hidden="true" data-c="E">E</span><span class="ch" aria-hidden="true" data-c="R">R</span></h1>
+      <div class="ruler" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+
+    <section class="blk">
+      <table class="stock">
+        <caption>Founts in stock, sold by weight</caption>
+        <thead><tr><th scope="col">Face</th><th scope="col">Size</th><th scope="col">Weight</th><th scope="col">Price</th></tr></thead>
+        <tbody>
+          <tr><th scope="row" data-label="Face">Crowfoot Roman</th><td data-label="Size">12 pt</td><td data-label="Weight">42 lb</td><td data-label="Price">&pound;186</td></tr>
+          <tr><th scope="row" data-label="Face">Ledger Italic</th><td data-label="Size">10 pt</td><td data-label="Weight">28 lb</td><td data-label="Price">&pound;124</td></tr>
+          <tr><th scope="row" data-label="Face">Halesworth Gothic</th><td data-label="Size">14 pt</td><td data-label="Weight">40 lb</td><td data-label="Price">&pound;172</td></tr>
+          <tr><th scope="row" data-label="Face">Marsh Text</th><td data-label="Size">9 pt</td><td data-label="Weight">26 lb</td><td data-label="Price">&pound;112</td></tr>
+          <tr><th scope="row" data-label="Face">Quire Bold</th><td data-label="Size">11 pt</td><td data-label="Weight">34 lb</td><td data-label="Price">&pound;146</td></tr>
+          <tr><th scope="row" data-label="Face">Tanner Fat Face</th><td data-label="Size">36 pt</td><td data-label="Weight">54 lb</td><td data-label="Price">&pound;238</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="blk">
+      <form class="slip" onsubmit="return false">
+        <h2>Order slip</h2>
+        <p>We cast to order within ten working days and send the fount by carrier, wrapped in paper and packed in a wooden tray.</p>
+        <div class="fields">
+          <label class="f"><span>Press name</span><input name="press" type="text" autocomplete="organization"></label>
+          <label class="f"><span>Face</span>
+            <select name="face">
+              <option>Crowfoot Roman</option><option>Ledger Italic</option><option>Halesworth Gothic</option>
+              <option>Marsh Text</option><option>Quire Bold</option><option>Tanner Fat Face</option>
+            </select>
+          </label>
+          <label class="f"><span>Size, in points</span><input name="size" type="number" min="6" max="72" value="12"></label>
+          <label class="f"><span>Quantity, in lb</span><input name="lb" type="number" min="1" max="200" value="30"></label>
+          <fieldset class="f wide">
+            <legend>Delivered</legend>
+            <label><input type="radio" name="how" value="cased" checked> Cased, in a job case</label>
+            <label><input type="radio" name="how" value="loose"> Loose, in paper</label>
+          </fieldset>
+          <label class="f wide"><span>Note for the foundry</span><textarea name="note" rows="3"></textarea></label>
+        </div>
+        <button class="btn" type="submit">Send the slip</button>
+      </form>
+    </section>
+
+    <section class="blk">
+      <details class="more">
+        <summary>How we weigh a fount</summary>
+        <p>We weigh the sorts after dressing, with the letters counted into the fount by the compositor's own bill: capitals, small capitals, lower case, figures and points. The weight on the slip is the weight of metal you receive, not the weight of the tray it travels in.</p>
+      </details>
+    </section>
+  </template>
+
+  <script src="../registry.js"></script>
+  <script src="../../shared/transit.js"></script>
+  <script src="transition.js"></script>
+</body>
+</html>

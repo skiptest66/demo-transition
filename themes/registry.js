@@ -58,7 +58,7 @@ window.THEMES = [
     axis: 'The letters themselves carry the change',
     tagline: 'Shared title letters turn to metal and travel; the rest is distributed.',
     palette: ['#efe6d2', '#17140f', '#c5cbcf', '#b8321f', '#7d5e14'],
-    status: 'approved',
+    status: 'built',
   },
   {
     id: '06',

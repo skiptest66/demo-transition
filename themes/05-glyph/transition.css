@@ -1,0 +1,76 @@
+/* Glyph transition: the old page is cut into columns that fall into a case tray.
+   Needs the colours --glyph-paper, --glyph-metal, --glyph-tray on :root (see BRIEF.md, Reuse). */
+
+/* one column per old letter; the paper is on the piece so the gaps show the new page */
+.glyph-col {
+  position: absolute;
+  overflow: hidden;
+  background: var(--glyph-paper, #efe6d2);
+  transform-origin: 50% 30%;
+}
+
+/* hairline edge, faded in during the anticipation so the page at rest shows no seams */
+.glyph-col::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--glyph-tray, #17140f) 40%, transparent);
+  animation: glyph-edge 150ms both;
+  pointer-events: none;
+}
+
+@keyframes glyph-edge {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* frozen clone inside a column: no ambient loops, no hover transitions */
+.glyph-clone,
+.glyph-clone *,
+.glyph-clone *::before,
+.glyph-clone *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* a lifted sort carrying a letter shared by the old and the new title */
+.glyph-tile {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--glyph-tray, #17140f);
+  background: var(--glyph-paper, #efe6d2);
+  line-height: 0.9;
+  text-align: center;
+}
+
+/* the case tray under the bottom edge */
+.glyph-tray {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 64px;
+  background: var(--glyph-tray, #17140f);
+  border-top: 3px solid var(--glyph-metal, #c5cbcf);
+  transform: translateY(100%);
+}
+
+.glyph-tray i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--glyph-metal, #c5cbcf);
+}
+
+html[data-transit] .glyph-col,
+html[data-transit] .glyph-tile,
+html[data-transit] .glyph-tray {
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glyph-col::after { animation: none; }
+}

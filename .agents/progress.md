@@ -14,9 +14,13 @@ Done this session (branch `demo-transition`):
 - Owner approved brief 07 on 2026-12-10 (3bc4eaa).
 - Session C: 01 Helicoid is `built` (verify PASS, sheet viewed). It was the first `dom` theme and found no engine gaps.
   - `scripts/frames.mjs` now picks sheet frames by elapsed time, not index: a screenshot takes ~450 ms while 60 layers animate and ~90 ms when static, so index-picked frames were skewed late (the "40%" frame was really at 73%).
-- Status: 00 and 01 `built`; 02–10 `approved`.
-In progress: Session C (01–05).
-Next step: build 02 Concourse with `docs/prompts/build.md` (one fresh implementer, effort high), then 03–05 the same way. After each, view `sheet.png` and set `status: 'built'` in the registry and `docs/THEMES.md`. Commit at the end of the session.
+- Session C done: 02 Concourse, 03 Valley Fold, 04 Gel-Git and 05 Distribution are `built` (one commit each, sheets viewed). No engine gaps found. Each agent used about 125–175k tokens and 8–18 min.
+  - 04's first sheet had a mobile frame showing the end state. A rerun was correct, so it was one slow screenshot, not a theme bug.
+- Owner said on 2026-12-10: build all remaining themes (06–10) in the same way.
+- Status: 00–05 `built`; 06–10 `approved`.
+In progress: Session D (06–10).
+Next step: build 06 Plates with `docs/prompts/build.md` (one fresh implementer, effort high), then 07–10 the same way. After each, view `sheet.png` and set `status: 'built'` in the registry and `docs/THEMES.md`. Commit after each theme. Then Session E (hub, polish).
+Review notes to append to each build prompt: brief self-contradictions follow the 50% poster frame; record engine gaps in NOTES; set `playbackRate = ctx.rate` on animations created paused; the sheet's mobile frame uses `Transit.go()` (default origin); prune heavy clones with `content-visibility: hidden` plus measured size.
 Waiting on: nothing.
 Verify: `cd demo-transition && npm run verify` (needs `npm install` once; uses installed Edge or Chrome). Briefs only: `npm run check`.
 Notes:
