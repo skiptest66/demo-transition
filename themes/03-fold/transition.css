@@ -1,0 +1,88 @@
+/* Fold transition: a rig of hinged leaves built by transition.js (see BRIEF.md, Reuse).
+   Needs --mast-h on :root, and the colours --fold-paper, --fold-verso, --fold-shade from the theme. */
+
+/* The rig sits between the ghost (50) and the masthead (60), from the masthead's bottom edge down. */
+.fold-rig {
+  position: fixed;
+  left: 0;
+  top: var(--mast-h, 56px);
+  z-index: 55;
+  overflow: hidden;
+  pointer-events: none;
+  perspective: 1600px;
+  perspective-origin: var(--ox, 50%) calc(var(--oy, 50%) - var(--mast-h, 56px));
+}
+
+/* One hinge: leaf i turns about its left edge and carries leaf i+1 at its right edge. */
+.fold-fp {
+  position: absolute;
+  top: 0;
+  left: var(--pw);
+  width: var(--pw);
+  height: 100%;
+  transform-style: preserve-3d;
+  transform-origin: 0 50%;
+}
+.fold-rig > .fold-fp { left: 0; }
+html[data-transit] .fold-fp { will-change: transform; }
+
+/* Faces and versos are leaves of the 3D tree, never parents of a hinge: overflow would flatten it. */
+.fold-face,
+.fold-verso {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: -0.5px; /* overscan hides sub-pixel seams between leaves */
+  bottom: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.fold-face {
+  overflow: hidden;
+  background: var(--fold-paper, #f2e8d2);
+  box-shadow: 0 0 16px rgba(20, 14, 4, 0.3);
+}
+/* highlight hairline on the left crease, a soft shadow line on the right */
+.fold-face::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.7) 0 1px, transparent 1px calc(100% - 2px), rgba(30, 20, 8, 0.28) calc(100% - 2px));
+  pointer-events: none;
+}
+.fold-clone { margin: 0; }
+.fold-clone, .fold-clone * { animation: none !important; transition: none !important; }
+
+.fold-shade { position: absolute; inset: 0; background: var(--fold-shade, #1c2a2b); opacity: 0; }
+
+/* The packet's kraft cover with a blind stamp: the verso of every leaf, and a cover plate on the last face. */
+.fold-verso,
+.fold-cover {
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.09) 0 1px, transparent 1px 7px),
+    var(--fold-verso, #a9825a);
+}
+.fold-verso { transform: rotateY(180deg); }
+.fold-cover { position: absolute; inset: 0; opacity: 0; }
+.fold-verso::after,
+.fold-cover::after {
+  content: "H & V";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(88px, 80%);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  border: 2px solid rgba(60, 36, 12, 0.35);
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 5px rgba(255, 255, 255, 0.12);
+  font: 900 17px var(--f-display, Georgia, serif);
+  color: rgba(60, 36, 12, 0.42);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+/* Forward: the rig carries the old page, so the ghost hides. Back: the ghost holds the old page under the rig. */
+html[data-dir="forward"] [data-transit-ghost] { visibility: hidden; }
+html[data-dir="back"] [data-transit-ghost] { background: var(--fold-paper, #f2e8d2); }

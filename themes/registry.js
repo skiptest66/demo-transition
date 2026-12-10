@@ -38,7 +38,7 @@ window.THEMES = [
     axis: '3D folding with real perspective: creases and hinges',
     tagline: 'A pocket map closes pleat by pleat onto the next sheet.',
     palette: ['#f2e8d2', '#1c2a2b', '#b23a1f', '#285f84', '#a9825a'],
-    status: 'approved',
+    status: 'built',
   },
   {
     id: '04',
