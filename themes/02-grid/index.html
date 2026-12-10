@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lowmarch Central</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=Newsreader:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../shared/hud.css">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="transition.css">
+</head>
+<body>
+  <header class="masthead">
+    <a class="brand" href="#/hall">
+      <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+        <path d="M3 28V17Q16 1 29 17V28" fill="none" stroke="currentColor" stroke-width="2.4"/>
+        <path d="M9 28V20Q16 11 23 20V28M16 11V28M3 28H29" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      </svg>
+      <span class="brand-name">Lowmarch Central</span>
+      <span class="brand-sub">Fenland &amp; Northern &middot; 1887</span>
+    </a>
+    <nav aria-label="Station">
+      <a href="#/hall"><b>1</b>Hall</a>
+      <a href="#/lines"><b>2</b>Lines</a>
+      <a href="#/notes"><b>3</b>Notes</a>
+      <a href="#/timetable"><b>4</b>Timetable</a>
+    </nav>
+    <div class="clock" role="img" aria-label="Station clock">
+      <svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true">
+        <circle cx="20" cy="20" r="18.5" fill="#eadfc2" stroke="#f3b629" stroke-width="2"/>
+        <path d="M20 3.5V7M20 33V36.5M3.5 20H7M33 20H36.5" stroke="#1d1a14" stroke-width="2"/>
+        <path class="h-hour" d="M20 20L14 14.5" stroke="#1d1a14" stroke-width="2.4" stroke-linecap="round"/>
+        <path class="h-min" d="M20 20L27 8.5" stroke="#1d1a14" stroke-width="1.8" stroke-linecap="round"/>
+        <path class="h-sec" d="M20 24V5" stroke="#c8412b" stroke-width="1"/>
+        <circle cx="20" cy="20" r="1.8" fill="#c8412b"/>
+      </svg>
+    </div>
+  </header>
+
+  <main class="stage" data-outlet></main>
+
+  <!-- 1. Landing: the departure board -->
+  <template data-page="hall" data-title="Hall">
+    <div class="page">
+      <p class="kicker">Lowmarch Central &middot; Saturday 12 December</p>
+      <h1>Everything leaves from Lowmarch</h1>
+      <div class="hall-grid">
+        <section class="board" aria-label="Departures">
+          <div class="board-head"><h2>Departures</h2><span>Platforms 1&ndash;14</span></div>
+          <ol class="rows">
+            <li class="row">
+              <span class="f time"><time>09:12</time></span>
+              <span class="f dest"><a href="#/lines">Saltreach</a></span>
+              <span class="f plat"><span class="vh">Platform </span>4</span>
+              <span class="f stat ok late"><span class="flip"><span class="fa">On time</span><span class="fb" aria-hidden="true">Boarding</span></span></span>
+              <span class="calls">Calls at Marsh Lode &middot; Cutter&rsquo;s Reach &middot; Saltreach</span>
+            </li>
+            <li class="row">
+              <span class="f time"><time>09:28</time></span>
+              <span class="f dest"><a href="#/lines">Wyvern Cross</a></span>
+              <span class="f plat"><span class="vh">Platform </span>7</span>
+              <span class="f stat ok late">On time</span>
+              <span class="calls">Calls at Ely Gate &middot; Thorney Dyke &middot; Wyvern Cross</span>
+            </li>
+            <li class="row">
+              <span class="f time"><time>09:41</time></span>
+              <span class="f dest"><a href="#/lines">Orrin Bridge</a></span>
+              <span class="f plat"><span class="vh">Platform </span>2</span>
+              <span class="f stat bad late">Late 8 min</span>
+              <span class="calls">Calls at Fenny Staithe &middot; Orrin Bridge</span>
+            </li>
+            <li class="row">
+              <span class="f time"><time>09:55</time></span>
+              <span class="f dest"><a href="#/lines">Haldane Sands</a></span>
+              <span class="f plat"><span class="vh">Platform </span>11</span>
+              <span class="f stat ok late">On time</span>
+              <span class="calls">Calls at Reedham Low &middot; Salt Pans &middot; Haldane Sands</span>
+            </li>
+            <li class="row">
+              <span class="f time"><time>10:07</time></span>
+              <span class="f dest"><a href="#/lines">Pellam Junction</a></span>
+              <span class="f plat"><span class="vh">Platform </span>9</span>
+              <span class="f stat ok late">On time</span>
+              <span class="calls">Calls at Carrow End &middot; Pellam Junction</span>
+            </li>
+            <li class="row">
+              <span class="f time"><time>10:20</time></span>
+              <span class="f dest"><a href="#/lines">Kettlewick</a></span>
+              <span class="f plat"><span class="vh">Platform </span>14</span>
+              <span class="f stat bad late">Late 3 min</span>
+              <span class="calls">Calls at Kettlewick only</span>
+            </li>
+          </ol>
+        </section>
+
+        <div class="hall-side">
+          <p class="lede">Lowmarch Central has sent trains across the Fens since 1887: fourteen platforms under one iron roof, and a board that still changes one flap at a time. Hover or focus a row to see where it calls.</p>
+          <article class="tk">
+            <div class="tk-main">
+              <p class="code">Next boarding &middot; Platform 4</p>
+              <h2>Saltreach</h2>
+              <dl class="meta">
+                <div><dt>Departs</dt><dd>09:12</dd></div>
+                <div><dt>Coach</dt><dd>C</dd></div>
+                <div><dt>Seats left</dt><dd>38</dd></div>
+              </dl>
+              <p class="tk-link"><a href="#/timetable">Reserve a seat</a></p>
+            </div>
+            <div class="stub late"><span class="sa">No. 004127</span><span class="sb">First 05:48 &middot; Last 23:12</span></div>
+          </article>
+          <dl class="facts">
+            <div><dt>Platforms</dt><dd>14</dd></div>
+            <div><dt>Opened</dt><dd>1887</dd></div>
+            <div><dt>Saturday trains</dt><dd>212</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </template>
+
+  <!-- 2. Collection: ticket cards -->
+  <template data-page="lines" data-title="Lines">
+    <div class="page">
+      <p class="kicker">Fenland &amp; Northern &middot; eight routes</p>
+      <h1>Lines and destinations</h1>
+      <p class="lede strip">Every route leaves under the iron roof and ends somewhere flatter. Each card is a ticket: tear the stub open, or focus it with the keyboard, for the first and last train of the day.</p>
+      <div class="tickets">
+        <article class="tk">
+          <div class="tk-main"><p class="code">FN-1 &middot; Express</p><h2><a href="#/timetable">Saltreach</a></h2>
+            <dl class="meta"><div><dt>Journey</dt><dd>1 h 12</dd></div><div><dt>Class</dt><dd>Std &amp; First</dd></div></dl></div>
+          <div class="stub late"><span class="sa">No. 004127</span><span class="sb">First 05:48 &middot; Last 23:12</span></div>
+        </article>
+        <article class="tk">
+          <div class="tk-main"><p class="code">FN-2 &middot; Fast</p><h2><a href="#/timetable">Wyvern Cross</a></h2>
+            <dl class="meta"><div><dt>Journey</dt><dd>2 h 05</dd></div><div><dt>Class</dt><dd>Std &amp; First</dd></div></dl></div>
+          <div class="stub late"><span class="sa">No. 004128</span><span class="sb">First 06:10 &middot; Last 22:40</span></div>
+        </article>
+        <article class="tk">
+          <div class="tk-main"><p class="code">FN-3 &middot; Stopping</p><h2><a href="#/timetable">Orrin Bridge</a></h2>
+            <dl class="meta"><div><dt>Journey</dt><dd>0 h 48</dd></div><div><dt>Class</dt><dd>Standard</dd></div></dl></div>
+          <div class="stub late"><span class="sa">No. 004129</span><span class="sb">First 05:32 &middot; Last 23:50</span></div>
+        </article>
+        <article class="tk">
+          <div class="tk-main"><p class="code">FN-4 &middot; Summer only</p><h2><a href="#/timetable">Haldane Sands</a></h2>
+            <dl class="meta"><div><dt>Journey</dt><dd>1 h 36</dd></div><div><dt>Class</dt><dd>Standard</dd></div></dl></div>
+          <div class="stub late"><span class="sa">No. 004130</span><span class="sb">First 07:20 &middot; Last 20:15</span></div>
+        </article>
+        <article class="tk">
+          <div class="tk-main"><p class="code">FN-5 &middot; Fast</p><h2><a href="#/timetable">Pellam Junction</a></h2>
+            <dl class="meta"><div><dt>Journey</dt><dd>1 h 22</dd></div><div><dt>Class</dt><dd>Std &amp; First</dd></div></dl></div>
+          <div class="stub late"><span class="sa">No. 004131</span><span class="sb">First 06:02 &middot; Last 22:58</span></div>
+        </article>
+        <article class="tk">
+          <div class="tk-main"><p class="code">FN-6 &middot; Stopping</p><h2><a href="#/timetable">Dunmere</a></h2>
+            <dl class="meta"><div><dt>Journey</dt><dd>0 h 39</dd></div><div><dt>Class</dt><dd>Standard</dd></div></dl></div>
+          <div class="stub late"><span class="sa">No. 004132</span><span class="sb">First 05:55 &middot; Last 23:35</span></div>
+        </article>
+        <article class="tk">
+          <div class="tk-main"><p class="code">FN-7 &middot; Branch</p><h2><a href="#/timetable">Kettlewick</a></h2>
+            <dl class="meta"><div><dt>Journey</dt><dd>0 h 27</dd></div><div><dt>Class</dt><dd>Standard</dd></div></dl></div>
+          <div class="stub late"><span class="sa">No. 004133</span><span class="sb">First 06:30 &middot; Last 22:05</span></div>
+        </article>
+        <article class="tk first">
+          <div class="tk-main"><p class="code">FN-8 &middot; Limited</p><h2><a href="#/timetable">Ashby Fen</a></h2>
+            <dl class="meta"><div><dt>Journey</dt><dd>2 h 24</dd></div><div><dt>Class</dt><dd>First only</dd></div></dl></div>
+          <div class="stub late"><span class="sa">No. 004134</span><span class="sb">First 08:05 &middot; Last 18:20</span></div>
+        </article>
+      </div>
+    </div>
+  </template>
+
+  <!-- 3. Long-form: the archivist's field note -->
+  <template data-page="notes" data-title="Field notes">
+    <div class="page">
+      <p class="kicker">Iron roof notes &middot; no. 9</p>
+      <h1>The board that would not stop clicking</h1>
+      <div class="note">
+        <aside class="rail" aria-label="About this note">
+          <dl>
+            <div><dt>By</dt><dd>Edda Marrable<br>Station Archivist</dd></div>
+            <div><dt>Filed</dt><dd>3 December 2026</dd></div>
+            <div><dt>Reading time</dt><dd>6 minutes</dd></div>
+            <div><dt>Subject</dt><dd>The 1962 flap indicator, Hall 1</dd></div>
+          </dl>
+        </aside>
+        <article class="prose">
+          <p class="lede">In 1962 Lowmarch Central bought a split-flap indicator from a foundry that no longer exists. Sixty-four years on it still turns, and this is how we keep it so.</p>
+          <h2>A noise before a name</h2>
+          <p>Ask a regular what the Hall sounds like and nobody mentions the trains. They describe the riffle: a ripple of small cards falling, starting somewhere near the clock and running outward until the whole board has changed its mind. It lasts under a second and it means a platform has just been decided.</p>
+          <h2>What a flap does in a quarter of a second</h2>
+          <p>Each character is a drum of flaps hung on one pin. To show a new letter the drum turns until the wanted card is at the top, and the old upper flap falls away to reveal it. A motor cam stops the drum at the right place; nothing is ever read from a screen.</p>
+          <blockquote class="pull">A board that clicks is a board that is telling the truth.</blockquote>
+          <figure class="fig">
+            <svg viewBox="0 0 640 280" role="img" aria-label="Cross-section of one flap module. An alphabet drum of 52 flaps hangs on a hinge pin at the left. At the right a display window shows the lower half of a letter R while the upper flap falls forward. A motor cam below the window stops the drum at the chosen letter.">
+              <circle cx="170" cy="140" r="84" fill="none" stroke="#1d1a14" stroke-width="40" stroke-dasharray="2 8.15"/>
+              <circle cx="170" cy="140" r="64" fill="#f6efdb" stroke="#1d1a14" stroke-width="2"/>
+              <circle cx="170" cy="140" r="104" fill="none" stroke="#1d1a14" stroke-width="1.5"/>
+              <circle cx="170" cy="140" r="7" fill="#f3b629" stroke="#1d1a14" stroke-width="2"/>
+              <rect x="360" y="62" width="170" height="150" fill="#17150f"/>
+              <rect x="370" y="137" width="150" height="65" fill="#26231b"/>
+              <path d="M360 137H530" stroke="#000" stroke-width="2"/>
+              <text x="445" y="192" text-anchor="middle" font-family="Barlow Condensed, Arial Narrow, sans-serif" font-weight="700" font-size="72" fill="#f3b629">R</text>
+              <path d="M370 137H520L506 104H384Z" fill="#f3b629" fill-opacity=".85" stroke="#17150f" stroke-width="1.5"/>
+              <circle cx="300" cy="246" r="18" fill="#f6efdb" stroke="#1d1a14" stroke-width="2"/>
+              <circle cx="310" cy="246" r="7" fill="#1d1a14"/>
+              <path d="M300 228L232 190" stroke="#1d1a14" stroke-width="1.5" stroke-dasharray="3 3"/>
+              <g class="ld" fill="none" stroke="#1d1a14" stroke-width="1" stroke-dasharray="2 2">
+                <path d="M120 24L134 56"/><path d="M60 258L164 146"/><path d="M506 112H536"/><path d="M326 250H344"/>
+              </g>
+              <g class="tx" font-family="Barlow Condensed, Arial Narrow, sans-serif" font-weight="700" font-size="15" fill="#1d1a14" letter-spacing="1">
+                <text x="14" y="18">ALPHABET DRUM, 52 FLAPS</text>
+                <text x="14" y="272">HINGE PIN</text>
+                <text x="360" y="54">DISPLAY WINDOW</text>
+                <text x="540" y="116">FALLING FLAP</text>
+                <text x="348" y="254">MOTOR CAM</text>
+              </g>
+            </svg>
+            <figcaption>Fig. 1 &mdash; One module in section. The drum turns on its pin; the motor cam stops it when the chosen card is uppermost, and the old flap drops.</figcaption>
+          </figure>
+          <h2>Keeping it honest</h2>
+          <p>Every Tuesday before dawn I walk the board with a torch and a list of cards that have begun to stick. Warped flaps are replaced from a cabinet of spares, each cut from the same card stock by the same family firm in Dunmere. Once a year the whole drum set is lifted out, cleaned and re-lettered where the paint has worn thin.</p>
+          <details class="drum">
+            <summary>What is on the alphabet drum</summary>
+            <p>Fifty-two flaps: the twenty-six letters, the ten numerals, a blank, and fifteen cards the archive calls furniture. Those carry the hyphen, the ampersand, a full stop, and the words Plat, Late, On and Cncld that the 1962 board spells out in one move.</p>
+          </details>
+        </article>
+      </div>
+    </div>
+  </template>
+
+  <!-- 4. Table and form: Saturday timetable, seat reservations -->
+  <template data-page="timetable" data-title="Timetable">
+    <div class="page">
+      <p class="kicker">Saturday service &middot; valid to 31 March</p>
+      <h1>Saturday timetable and seat reservations</h1>
+      <h2 class="sec">Saturday departures</h2>
+      <table class="tt">
+        <caption class="vh">Saturday departures from Lowmarch Central</caption>
+        <thead><tr><th scope="col">Dep</th><th scope="col">Destination</th><th scope="col">Plat</th><th scope="col">Calls at</th><th scope="col">Class</th></tr></thead>
+        <tbody>
+          <tr><td data-label="Departs">09:12</td><td data-label="To">Saltreach</td><td data-label="Platform">4</td><td data-label="Calls at">Marsh Lode, Cutter&rsquo;s Reach</td><td data-label="Class">Std &amp; First</td></tr>
+          <tr><td data-label="Departs">09:28</td><td data-label="To">Wyvern Cross</td><td data-label="Platform">7</td><td data-label="Calls at">Ely Gate, Thorney Dyke</td><td data-label="Class">Std &amp; First</td></tr>
+          <tr><td data-label="Departs">09:41</td><td data-label="To">Orrin Bridge</td><td data-label="Platform">2</td><td data-label="Calls at">Fenny Staithe</td><td data-label="Class">Standard</td></tr>
+          <tr><td data-label="Departs">09:55</td><td data-label="To">Haldane Sands</td><td data-label="Platform">11</td><td data-label="Calls at">Reedham Low, Salt Pans</td><td data-label="Class">Standard</td></tr>
+          <tr><td data-label="Departs">10:07</td><td data-label="To">Pellam Junction</td><td data-label="Platform">9</td><td data-label="Calls at">Carrow End</td><td data-label="Class">Std &amp; First</td></tr>
+          <tr><td data-label="Departs">10:20</td><td data-label="To">Kettlewick</td><td data-label="Platform">14</td><td data-label="Calls at">Non-stop</td><td data-label="Class">Standard</td></tr>
+          <tr><td data-label="Departs">10:34</td><td data-label="To">Dunmere</td><td data-label="Platform">6</td><td data-label="Calls at">Lode Mill, Westry</td><td data-label="Class">Standard</td></tr>
+          <tr><td data-label="Departs">10:48</td><td data-label="To">Ashby Fen</td><td data-label="Platform">1</td><td data-label="Calls at">Non-stop</td><td data-label="Class">First only</td></tr>
+        </tbody>
+      </table>
+
+      <section class="reserve" aria-label="Seat reservation">
+        <div class="reserve-head">
+          <h2 class="sec">Reserve a seat</h2>
+          <button type="button" class="btn alt" data-dialog>Fare and seat rules</button>
+          <dialog class="rules" aria-label="Fare and seat rules">
+            <h2>Fare and seat rules</h2>
+            <ol>
+              <li>A reservation holds one seat for the service and date named, up to 20 minutes before departure.</li>
+              <li>First class is on Wyvern Cross, Saltreach and Pellam Junction services, and on all of Ashby Fen.</li>
+              <li>Bicycles travel free on stopping services and need a booking on the fast ones.</li>
+              <li>Children under 5 travel free and do not need a seat of their own.</li>
+            </ol>
+            <form method="dialog"><button class="btn">Close</button></form>
+          </dialog>
+        </div>
+        <form class="rsv">
+          <label class="fld">Full name<input name="name" autocomplete="name" required></label>
+          <label class="fld">Email<input name="email" type="email" autocomplete="email" required></label>
+          <label class="fld">Service
+            <select name="service" required>
+              <option value="">Choose a departure</option>
+              <option>09:12 Saltreach</option><option>09:28 Wyvern Cross</option><option>09:41 Orrin Bridge</option><option>09:55 Haldane Sands</option>
+              <option>10:07 Pellam Junction</option><option>10:20 Kettlewick</option><option>10:34 Dunmere</option><option>10:48 Ashby Fen</option>
+            </select>
+          </label>
+          <label class="fld">Date<input name="date" type="date" required></label>
+          <fieldset class="fld cls">
+            <legend>Class</legend>
+            <label><input type="radio" name="class" value="standard" checked> Standard</label>
+            <label><input type="radio" name="class" value="first"> First</label>
+          </fieldset>
+          <label class="fld wide">Notes for the guard<textarea name="notes" rows="3"></textarea></label>
+          <div class="wide"><button class="btn">Hold my seat</button></div>
+          <p class="sent wide" role="status" hidden>Seat held for 20 minutes. This is a demo, so nothing was sent.</p>
+        </form>
+      </section>
+    </div>
+  </template>
+
+  <script>
+    /* One flap tile per letter in every page h1. --i is the letter index, --n the letter count. */
+    document.querySelectorAll('template[data-page]').forEach((t) => {
+      const h1 = t.content.querySelector('h1');
+      const text = h1.textContent;
+      let i = 0;
+      h1.setAttribute('aria-label', text);
+      h1.style.setProperty('--n', text.replace(/ /g, '').length);
+      h1.innerHTML = text.split(' ').map((w) => '<span class="w" aria-hidden="true">' + [...w].map((c) => `<span class="t" style="--i:${i++}">${c}</span>`).join('') + '</span>').join(' ');
+    });
+    document.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-dialog]');
+      if (b) b.nextElementSibling.showModal();
+    });
+    document.addEventListener('submit', (e) => {
+      if (!e.target.matches('.rsv')) return;
+      e.preventDefault();
+      e.target.querySelector('.sent').hidden = false;
+    });
+  </script>
+  <script src="../registry.js"></script>
+  <script src="../../shared/transit.js"></script>
+  <script src="transition.js"></script>
+</body>
+</html>

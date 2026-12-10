@@ -28,7 +28,7 @@ window.THEMES = [
     axis: 'A grid of discrete cells, each changing on its own in a staggered wave',
     tagline: 'The station board updates itself, one flap at a time.',
     palette: ['#17150f', '#f3b629', '#eadfc2', '#1f5a46', '#c8412b'],
-    status: 'approved',
+    status: 'built',
   },
   {
     id: '03',

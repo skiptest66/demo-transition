@@ -37,7 +37,7 @@ The status values are:
 |---|---|---|---|
 | 00 | Scanner | built | Ported in session A; drawing office "Brackwater & Pyne" |
 | 01 | Helicoid | built | Orrin & Vale Optical Works; dom, 9 annuli twist and fade outward from the click |
-| 02 | Concourse | approved | Lowmarch Central terminus; dom, 10 x 6 split-flap cells, two leaves each, rippling from the click |
+| 02 | Concourse | built | Lowmarch Central terminus; dom, 10 x 6 split-flap cells, two leaves each, rippling from the click |
 | 03 | Valley Fold | approved | Harrow & Vane map press; dom, 6 nested hinged leaves fold as an accordion, then pack and tuck left |
 | 04 | Gel-Git | approved | Tarn & Tine marbling atelier; dom, 3 noisy dye rings bloom from the click, then a comb shears them into feathers |
 | 05 | Distribution | approved | Crowfoot & Ledger foundry; dom, shared title letters slide as metal sorts, the other letters' page columns drop into the case |

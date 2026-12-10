@@ -1,0 +1,53 @@
+/* Concourse transition: the old page is cut into split-flap modules (see transition.js).
+   Needs from the host: a sticky .masthead above z-index 50, and --paper, --board, --amber on :root.
+   Optional --cols and --rows set the grid size. */
+:root {
+  --ease-fall: cubic-bezier(0.6, 0.04, 0.98, 0.34);
+  --fl-line: color-mix(in srgb, var(--board) 35%, transparent);
+}
+
+/* The clone of the old page must not replay ambient or landing animations. */
+[data-transit-ghost] * {
+  animation: none !important;
+}
+
+/* Each leaf is half a cell of the old page on its own paper backing, so a gone leaf shows the new page. */
+.fl-leaf {
+  position: absolute;
+  overflow: hidden;
+  contain: strict;
+  background: var(--paper);
+  backface-visibility: hidden;
+}
+
+.fl-top { transform-origin: 50% 100%; }
+.fl-bottom { transform-origin: 50% 0; }
+
+/* The shade darkens a leaf as it tips; its amber edge is the glint along the hinge. */
+.fl-shade {
+  position: absolute;
+  inset: 0;
+  background: var(--board);
+  opacity: 0;
+}
+
+.fl-top .fl-shade { box-shadow: inset 0 -2px 0 var(--amber); }
+.fl-bottom .fl-shade { box-shadow: inset 0 2px 0 var(--amber); }
+
+/* Cell outlines and each cell's mid seam, drawn over the old page. */
+.fl-seams {
+  position: absolute;
+  left: 0;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    linear-gradient(90deg, var(--fl-line) 1px, transparent 1px) 0 0 / var(--fl-cw) 100%,
+    linear-gradient(var(--fl-line) 1px, transparent 1px) 0 0 / 100% var(--fl-ch),
+    linear-gradient(var(--fl-line) 1px, transparent 1px) 0 calc(var(--fl-ch) / 2) / 100% var(--fl-ch);
+}
+
+html[data-transit] .fl-leaf { will-change: transform; }
+
+@media (prefers-reduced-motion: reduce) {
+  .fl-seams { display: none; }
+}
