@@ -1,0 +1,81 @@
+/* Demo HUD and engine base styles. Themes skin the HUD through --hud-* on :root. */
+
+.transit-hud {
+  position: fixed;
+  right: 12px;
+  bottom: 12px;
+  z-index: 9999;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  max-width: calc(100vw - 24px);
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: var(--hud-bg, #111);
+  color: var(--hud-fg, #eee);
+  font: 12px/1.4 var(--hud-font, ui-monospace, monospace);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+  view-transition-name: transit-hud;
+}
+
+.transit-hud a,
+.transit-hud button {
+  color: inherit;
+  font: inherit;
+  text-decoration: none;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  padding: 2px 6px;
+  cursor: pointer;
+}
+
+.transit-hud a:hover,
+.transit-hud button:hover {
+  border-color: var(--hud-accent, #5ee1ff);
+}
+
+.transit-hud a:focus-visible,
+.transit-hud button:focus-visible {
+  outline: 2px solid var(--hud-accent, #5ee1ff);
+  outline-offset: 2px;
+}
+
+.transit-hud button[aria-pressed="true"] {
+  background: var(--hud-accent, #5ee1ff);
+  color: var(--hud-bg, #111);
+}
+
+.transit-hud-name {
+  max-width: 22ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Old page frozen by the engine in dom mode and the vt fallback. */
+[data-transit-ghost] {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 50;
+}
+
+@keyframes transit-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+html[data-transit="reduced"] [data-outlet] {
+  animation: transit-fade 120ms linear both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .transit-hud,
+  .transit-hud * {
+    animation: none;
+    transition: none;
+  }
+}

@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Brackwater &amp; Pyne</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Display:wght@500;700;800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../shared/hud.css">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="transition.css">
+</head>
+<body>
+  <header class="masthead">
+    <a class="brand" href="#/cover">
+      <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+        <path class="ln" d="M4 28 L4 4 L28 28 Z"/>
+        <circle class="ln" cx="11" cy="21" r="4"/>
+        <path class="cl" d="M2 16 H30 M16 2 V30"/>
+      </svg>
+      <span class="brand-name">Brackwater &amp; Pyne</span>
+      <span class="brand-sub">Drafting Office &middot; Set BP-2207</span>
+    </a>
+    <nav aria-label="Drawing set">
+      <a href="#/cover"><b>S-000</b> Cover</a>
+      <a href="#/register"><b>S-001</b> Register</a>
+      <a href="#/note"><b>DN-07</b> Note</a>
+      <a href="#/revisions"><b>REV</b> RFI</a>
+    </nav>
+  </header>
+
+  <div class="scan-bar" aria-hidden="true"></div>
+  <main class="stage" data-outlet></main>
+
+  <!-- 1. Landing: the cover sheet -->
+  <template data-page="cover" data-title="Cover">
+    <article class="sheet">
+      <div class="zones" aria-hidden="true"><i></i></div>
+      <div class="sheet-in">
+        <div class="dimline" aria-hidden="true"><span>Set BP-2207 &middot; Issue C &middot; 14 November 2026</span></div>
+        <p class="kicker">Brackwater &amp; Pyne &middot; Structural &amp; Marine Drafting</p>
+        <h1>Pier 4 Ferry Terminal<span class="sub">Drawing set for construction</span></h1>
+        <p class="lede">Pier 4 replaces the 1964 timber landing with a covered terminal, a tidal pontoon and a 36 m gangway that stays walkable from the lowest tide to the highest storm surge. This set carries the structural, marine and drainage sheets issued for construction.</p>
+        <div class="stamps">
+          <span class="stamp red" style="--tilt:-7deg">Issued for construction<small>Rev C &middot; 14.11.2026</small></span>
+          <span class="stamp brass" style="--tilt:4deg">Checked<small>M.V. &middot; 12.11.2026</small></span>
+        </div>
+
+        <figure class="elevation">
+          <svg viewBox="0 0 960 270" role="img" aria-label="North elevation of the ferry terminal on its pier, with the gangway running down to the pontoon and the main dimensions marked.">
+            <path class="cl" d="M460 52 V252"/>
+            <g class="bubble"><circle cx="220" cy="18" r="11"/><circle cx="460" cy="18" r="11"/><circle cx="700" cy="18" r="11"/></g>
+            <g class="tx mid"><text x="220" y="22">A</text><text x="460" y="22">B</text><text x="700" y="22">C</text></g>
+            <path class="dm" d="M220 44 H700 M220 38 V50 M700 38 V50"/>
+            <path class="dm arrow" d="M220 44 l10 -4 v8 z M700 44 l-10 -4 v8 z"/>
+            <text class="tx mid" x="460" y="38">48 000</text>
+            <path class="dm" d="M170 70 V190 M164 70 H176 M164 190 H176"/>
+            <text class="tx" x="156" y="135" transform="rotate(-90 156 135)" text-anchor="middle">9 500</text>
+            <path class="ln draw" pathLength="1" d="M200 190 V100 L460 66 L720 100 V190"/>
+            <path class="ln2" d="M200 100 H720 M200 190 H720"/>
+            <g class="ln2"><path d="M250 124 h40 v44 h-40 z M330 124 h40 v44 h-40 z M410 124 h100 v66 h-100 z M550 124 h40 v44 h-40 z M630 124 h40 v44 h-40 z"/></g>
+            <path class="ln draw" pathLength="1" d="M60 190 H900 V204 H60 Z"/>
+            <path class="ln draw" pathLength="1" d="M720 176 L880 204"/>
+            <path class="hatch" d="M60 204 V246 M120 204 V246 M180 204 V246 M240 204 V246 M300 204 V246 M360 204 V246 M420 204 V246 M480 204 V246 M540 204 V246 M600 204 V246 M660 204 V246 M720 204 V246 M780 204 V246 M840 204 V246 M900 204 V246"/>
+            <path class="wave" d="M20 226 q20 -8 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0"/>
+            <path class="leader" d="M300 118 L330 84 H420"/>
+            <text class="tx" x="424" y="88">Roof, standing seam</text>
+            <path class="leader" d="M860 200 L900 168 H936"/>
+            <text class="tx" x="826" y="162">Gangway</text>
+          </svg>
+          <figcaption>Fig. 1 &mdash; North elevation, grid A to C. Pile bents at 6 m centres carry the deck; the gangway drops to the pontoon on the right.</figcaption>
+        </figure>
+
+        <div class="cover-grid">
+          <section aria-labelledby="idx-h">
+            <h2 id="idx-h">Sheet index</h2>
+            <ol class="index">
+              <li><b>S-101</b> Site and pier plan <em>C</em></li>
+              <li><b>S-102</b> Terminal ground floor plan <em>C</em></li>
+              <li><b>S-201</b> North elevation <em>B</em></li>
+              <li><b>S-202</b> Section A-A, concourse <em>C</em></li>
+              <li><b>S-301</b> Pile cap reinforcement <em>B</em></li>
+              <li><b>S-302</b> Fender and bollard layout <em>A</em></li>
+              <li><b>S-303</b> Gangway hinge detail <em>D</em></li>
+              <li><b>S-401</b> Drainage and tide gates <em>C</em></li>
+            </ol>
+            <a class="btn" href="#/register">Open the sheet register</a>
+          </section>
+
+          <dl class="titleblock" aria-label="Title block">
+            <div class="wide"><dt>Project</dt><dd class="big">Pier 4 Ferry Terminal</dd></div>
+            <div class="wide"><dt>Client</dt><dd>Harrowgate Port Authority</dd></div>
+            <div><dt>Drawn</dt><dd>T.A.</dd></div>
+            <div><dt>Checked</dt><dd>M.V.</dd></div>
+            <div><dt>Approved</dt><dd>J.P.</dd></div>
+            <div><dt>Scale</dt><dd>As shown</dd></div>
+            <div class="half"><dt>Sheet</dt><dd class="big">S-000 / 08</dd></div>
+            <div><dt>Rev</dt><dd class="big red">C</dd></div>
+            <div><dt>Size</dt><dd>A1</dd></div>
+          </dl>
+        </div>
+
+        <details class="note-box">
+          <summary>How to read this set</summary>
+          <div class="note-body">
+            <p>Every sheet uses the same line language, so a reviewer can scan a drawing without reading it.</p>
+            <ul class="legend">
+              <li><i class="sw heavy"></i> Heavy line: cut section and pile outlines</li>
+              <li><i class="sw medium"></i> Medium line: visible edges</li>
+              <li><i class="sw centre"></i> Cyan dash-dot: centre lines and grid</li>
+              <li><i class="sw red"></i> Redline: changed since the previous issue</li>
+              <li><i class="sw brass"></i> Brass: hold point, do not build until released</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </article>
+  </template>
+
+  <!-- 2. Collection: the sheet register -->
+  <template data-page="register" data-title="Register">
+    <article class="sheet">
+      <div class="zones" aria-hidden="true"><i></i></div>
+      <div class="sheet-in">
+        <div class="dimline" aria-hidden="true"><span>8 sheets &middot; A1 and A2</span></div>
+        <p class="kicker">S-001 &middot; Issue C</p>
+        <h1>Sheet register<span class="sub">Eight drawings, one set</span></h1>
+        <p class="lede">Every sheet in the set with its scale, size, current revision and status. Point at a card, or tab to it, for the note the checker left on that sheet.</p>
+        <ul class="cards">
+          <li class="card" tabindex="0">
+            <span class="no">S-101</span>
+            <h2>Site and pier plan</h2>
+            <p class="meta">1:500 &middot; A1 &middot; Rev C</p>
+            <span class="chip issued">Issued</span>
+            <p class="peek"><b>Checker's note</b>Pier 4 sits 38 m north of the old landing. All levels follow Chart Datum.</p>
+          </li>
+          <li class="card" tabindex="0">
+            <span class="no">S-102</span>
+            <h2>Terminal ground floor plan</h2>
+            <p class="meta">1:100 &middot; A1 &middot; Rev C</p>
+            <span class="chip issued">Issued</span>
+            <p class="peek"><b>Checker's note</b>Door swings are drawn open. Check them against the escape routes on S-202.</p>
+          </li>
+          <li class="card" tabindex="0">
+            <span class="no">S-201</span>
+            <h2>North elevation</h2>
+            <p class="meta">1:100 &middot; A1 &middot; Rev B</p>
+            <span class="chip review">In review</span>
+            <p class="peek"><b>Checker's note</b>Roof pitch was lowered 2 degrees after the wind review. Rev B stands until RFI 019 closes.</p>
+          </li>
+          <li class="card" tabindex="0">
+            <span class="no">S-202</span>
+            <h2>Section A-A, concourse</h2>
+            <p class="meta">1:50 &middot; A1 &middot; Rev C</p>
+            <span class="chip issued">Issued</span>
+            <p class="peek"><b>Checker's note</b>Cuts through the ticket hall and the stair to the gallery. Steel marks match the schedule on S-301.</p>
+          </li>
+          <li class="card" tabindex="0">
+            <span class="no">S-301</span>
+            <h2>Pile cap reinforcement</h2>
+            <p class="meta">1:25 &middot; A1 &middot; Rev B</p>
+            <span class="chip issued">Issued</span>
+            <p class="peek"><b>Checker's note</b>Twelve caps share one bar schedule. Bottom cover is 75 mm because of the splash zone.</p>
+          </li>
+          <li class="card" tabindex="0">
+            <span class="no">S-302</span>
+            <h2>Fender and bollard layout</h2>
+            <p class="meta">1:50 &middot; A2 &middot; Rev A</p>
+            <span class="chip hold">Hold</span>
+            <p class="peek"><b>Checker's note</b>Held until the harbour master confirms the design vessel. Do not order fenders from this sheet.</p>
+          </li>
+          <li class="card" tabindex="0">
+            <span class="no">S-303</span>
+            <h2>Gangway hinge detail</h2>
+            <p class="meta">1:10 &middot; A2 &middot; Rev D</p>
+            <span class="chip issued">Issued</span>
+            <p class="peek"><b>Checker's note</b>The pin is oversized on purpose. <a href="#/note">Design note DN-07</a> explains why.</p>
+          </li>
+          <li class="card" tabindex="0">
+            <span class="no">S-401</span>
+            <h2>Drainage and tide gates</h2>
+            <p class="meta">1:200 &middot; A1 &middot; Rev C</p>
+            <span class="chip review">In review</span>
+            <p class="peek"><b>Checker's note</b>Three flap gates stop the high tide backing up the terminal drains. Inverts are on the key plan.</p>
+          </li>
+        </ul>
+      </div>
+    </article>
+  </template>
+
+  <!-- 3. Long-form: design note -->
+  <template data-page="note" data-title="Design note">
+    <article class="sheet">
+      <div class="zones" aria-hidden="true"><i></i></div>
+      <div class="sheet-in">
+        <div class="dimline" aria-hidden="true"><span>Design note DN-07 &middot; Marine works</span></div>
+        <p class="kicker">DN-07 &middot; Marine works</p>
+        <h1>Keeping the gangway under 1 in 12<span class="sub">At every tide, with one hinge</span></h1>
+        <div class="article">
+          <aside class="rail" aria-label="Note details">
+            <dl>
+              <dt>Prepared</dt><dd>T. Arkwright</dd>
+              <dt>Checked</dt><dd>M. Vance</dd>
+              <dt>Date</dt><dd>21 October 2026</dd>
+              <dt>Sheets</dt><dd><a href="#/register">S-302, S-303</a></dd>
+            </dl>
+          </aside>
+          <div class="prose">
+            <p class="lede">A ferry gangway has to be walkable at dead low water and survivable in a storm surge. This note records how the Pier 4 gangway manages both with one hinge, one slide plate and a deliberately long span.</p>
+
+            <h2>A ramp that cannot keep still</h2>
+            <p>At Pier 4 the water moves 5.8 m between the lowest and highest astronomical tide, twice a day. The pier does not move at all. The ferry pontoon rides the water, so everything between the fixed deck and the floating one has to give.</p>
+            <p>A short ramp would be unusable. At 12 m, the same tide range would put the slope past 1 in 4 at the extremes, and no wheelchair, pushchair or luggage trolley would manage it.</p>
+
+            <blockquote class="pull">The pier does not move. The water does. The hinge is where we admit it.</blockquote>
+
+            <h2>A 36 m span and a 4.6 degree limit</h2>
+            <p>The gangway pivots at the pier and rides on the pontoon. Measured from mid-tide, the pontoon rises or falls by 2.9 m, so the slope never exceeds the arctangent of 2.9 over 36. That is 4.6 degrees, just inside the 1 in 12 limit for a step-free route.</p>
+
+            <figure class="detail">
+              <svg viewBox="0 0 640 270" role="img" aria-label="Section through the gangway hinge at lowest tide. A hatched pier deck on the left carries a pin of 60 millimetre diameter. The gangway beam falls to the right at 4.6 degrees and rests on a slide plate on the pontoon. Tide lines HAT and LAT are marked.">
+                <defs>
+                  <pattern id="hatch-note" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V9" stroke="#6b9bcc" stroke-width="1"/></pattern>
+                </defs>
+                <path class="cl" d="M120 40 V262"/>
+                <path class="fill ln" d="M20 110 H200 V262 H20 Z"/>
+                <path class="fill ln" d="M480 134 H620 V214 H480 Z"/>
+                <path class="ln draw" pathLength="1" d="M200 112 L480 134 L480 144 L200 122 Z"/>
+                <circle class="ln" cx="200" cy="117" r="13"/>
+                <circle class="ln2" cx="200" cy="117" r="5"/>
+                <path class="ln" d="M468 144 H500"/>
+                <path class="dm tide" d="M300 117 H470"/>
+                <path class="dm tide" d="M300 162 H640"/>
+                <text class="tx" x="304" y="111">HAT</text>
+                <text class="tx" x="304" y="178">LAT</text>
+                <text class="tx" x="344" y="150">max 4.6&deg;</text>
+                <text class="tx" x="28" y="100">Pier deck</text>
+                <path class="leader" d="M210 108 L240 66 H330"/>
+                <text class="tx" x="336" y="70">Pin &Oslash;60, oversize bush</text>
+                <path class="leader" d="M490 144 L520 100 H600"/>
+                <text class="tx" x="520" y="92">Slide plate</text>
+              </svg>
+              <figcaption>Fig. 2 &mdash; Detail 4 on S-303, 1:10. Section through the hinge, with the tide range that sets the gangway slope.</figcaption>
+            </figure>
+
+            <h2>What the hinge has to forgive</h2>
+            <p>The slope is the easy part. Over its life the gangway will meet three movements that the drawings must absorb without anyone touching a spanner: up to 6 mm of settlement at the pier, about 14 mm of thermal growth along the beam, and sideways surge when a ferry berths badly.</p>
+            <p>The pin therefore sits in an oversize bush, the pontoon end slides on a stainless plate instead of being bolted, and the beam carries a pair of lateral stops that take a berthing knock without transmitting it to the pier. Each of these is one component on S-303, and each can be changed without cutting steel.</p>
+
+            <details class="note-box">
+              <summary>Calculation basis</summary>
+              <div class="note-body">
+                <ul>
+                  <li>Tide range, LAT to HAT: 5.8 m, so +/-2.9 m about mid-tide.</li>
+                  <li>Gangway span: 36 m between pin and slide plate.</li>
+                  <li>Maximum slope: atan(2.9 / 36) = 4.6 degrees, against 4.8 degrees for 1 in 12.</li>
+                  <li>Settlement allowance: 6 mm at the pier hinge.</li>
+                  <li>Thermal allowance: +/-14 mm for a 30 K swing on a 36 m steel beam.</li>
+                  <li>Method: office Marine Standard MS-12, clauses 4 to 6.</li>
+                </ul>
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </article>
+  </template>
+
+  <!-- 4. Table and form: revisions and RFI -->
+  <template data-page="revisions" data-title="Revisions and RFI">
+    <article class="sheet">
+      <div class="zones" aria-hidden="true"><i></i></div>
+      <div class="sheet-in">
+        <div class="dimline" aria-hidden="true"><span>Revision schedule &middot; RFI log</span></div>
+        <p class="kicker">REV &middot; Set BP-2207</p>
+        <h1>Revisions and RFI<span class="sub">What changed, and how to ask</span></h1>
+
+        <table class="rev-table">
+          <caption>Revision schedule, newest last</caption>
+          <thead><tr><th scope="col">Rev</th><th scope="col">Date</th><th scope="col">Description</th><th scope="col">Sheets</th><th scope="col">By</th></tr></thead>
+          <tbody>
+            <tr><th scope="row" data-label="Rev"><span class="tri">P1</span></th><td data-label="Date">12 May 2026</td><td data-label="Description">Preliminary issue for client comment, not for construction</td><td data-label="Sheets">S-101</td><td data-label="By">T.A.</td></tr>
+            <tr><th scope="row" data-label="Rev"><span class="tri">A</span></th><td data-label="Date">02 Jun 2026</td><td data-label="Description">First full issue for approval</td><td data-label="Sheets">All</td><td data-label="By">T.A.</td></tr>
+            <tr><th scope="row" data-label="Rev"><span class="tri">B</span></th><td data-label="Date">18 Aug 2026</td><td data-label="Description">Pile cap bars updated after ground investigation; roof pitch noted</td><td data-label="Sheets">S-201, S-301</td><td data-label="By">M.V.</td></tr>
+            <tr><th scope="row" data-label="Rev"><span class="tri">C</span></th><td data-label="Date">14 Nov 2026</td><td data-label="Description">Issued for construction; tide gates added to the drainage layout</td><td data-label="Sheets">S-101, S-102, S-202, S-401</td><td data-label="By">J.P.</td></tr>
+            <tr><th scope="row" data-label="Rev"><span class="tri">C1</span></th><td data-label="Date">20 Nov 2026</td><td data-label="Description">Door swing corrected on the ground floor plan</td><td data-label="Sheets">S-102</td><td data-label="By">R.N.</td></tr>
+            <tr><th scope="row" data-label="Rev"><span class="tri">D</span></th><td data-label="Date">02 Dec 2026</td><td data-label="Description">Hinge pin enlarged to Ø60 following design note DN-07</td><td data-label="Sheets">S-303</td><td data-label="By">T.A.</td></tr>
+          </tbody>
+        </table>
+
+        <form class="rfi" onsubmit="event.preventDefault()">
+          <h2>Request for information</h2>
+          <p>An RFI is logged against one sheet. Routine questions are answered within three working days, urgent ones within one.</p>
+          <div class="fields">
+            <div class="field">
+              <label for="rfi-sheet">Sheet</label>
+              <select id="rfi-sheet" name="sheet">
+                <option>S-101 Site and pier plan</option>
+                <option>S-102 Terminal ground floor plan</option>
+                <option>S-201 North elevation</option>
+                <option>S-202 Section A-A, concourse</option>
+                <option>S-301 Pile cap reinforcement</option>
+                <option>S-302 Fender and bollard layout</option>
+                <option>S-303 Gangway hinge detail</option>
+                <option>S-401 Drainage and tide gates</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="rfi-date">Reply needed by</label>
+              <input id="rfi-date" name="needed" type="date" value="2026-12-17">
+            </div>
+            <div class="field">
+              <label for="rfi-name">Your name</label>
+              <input id="rfi-name" name="name" type="text" autocomplete="name">
+            </div>
+            <div class="field">
+              <label for="rfi-mail">Email</label>
+              <input id="rfi-mail" name="email" type="email" autocomplete="email">
+            </div>
+            <fieldset class="field wide">
+              <legend>Priority</legend>
+              <label><input type="radio" name="priority" value="routine" checked> Routine</label>
+              <label><input type="radio" name="priority" value="urgent"> Urgent</label>
+              <label><input type="radio" name="priority" value="stop"> Work stopped</label>
+            </fieldset>
+            <div class="field wide">
+              <label for="rfi-q">Your question</label>
+              <textarea id="rfi-q" name="question" rows="4"></textarea>
+            </div>
+          </div>
+          <button class="btn" type="submit">Log the RFI</button>
+        </form>
+      </div>
+    </article>
+  </template>
+
+  <script src="../registry.js"></script>
+  <script src="../../shared/transit.js"></script>
+  <script src="transition.js"></script>
+</body>
+</html>

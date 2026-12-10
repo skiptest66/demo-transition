@@ -1,0 +1,84 @@
+/* Scanner transition. Needs a .scan-bar element outside the outlet (see BRIEF.md, Reuse).
+   Colours come from the theme: --scan-color, --scan-glow, --scan-backdrop. */
+:root {
+  --t-scan: 650ms;
+  --ease-scan: cubic-bezier(0.65, 0.05, 0.36, 1);
+  --scan-color: #5ee1ff;
+  --scan-glow: rgba(94, 225, 255, 0.55);
+  --scan-backdrop: #04111f;
+}
+
+/* Persistent chrome keeps its own group, so only the page is swept. */
+.masthead {
+  view-transition-name: masthead;
+}
+
+.scan-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 300;
+  background: var(--scan-color);
+  /* tight halo + a 60px soft tail trailing behind the line (above it going down) */
+  box-shadow:
+    0 0 14px 2px var(--scan-glow),
+    0 -60px 90px 14px color-mix(in srgb, var(--scan-color) 14%, transparent);
+  opacity: 0;
+  pointer-events: none;
+}
+
+html[data-dir="back"] .scan-bar {
+  box-shadow:
+    0 0 14px 2px var(--scan-glow),
+    0 60px 90px 14px color-mix(in srgb, var(--scan-color) 14%, transparent);
+}
+
+/* View Transitions path: the old page stays whole underneath, the new one is clipped open. */
+::view-transition-old(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  mix-blend-mode: normal;
+  animation: scan-reveal var(--t-scan) var(--ease-scan) both;
+}
+
+html[data-dir="back"]::view-transition-new(root) {
+  animation-name: scan-reveal-back;
+}
+
+::view-transition-group(scanbar) {
+  animation-duration: var(--t-scan);
+  animation-timing-function: var(--ease-scan);
+  z-index: 10;
+}
+
+::view-transition-old(scanbar),
+::view-transition-new(scanbar) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+@keyframes scan-reveal {
+  from { clip-path: inset(0 0 100% 0); }
+  to { clip-path: inset(0); }
+}
+
+@keyframes scan-reveal-back {
+  from { clip-path: inset(100% 0 0 0); }
+  to { clip-path: inset(0); }
+}
+
+/* Fallback path: the ghost must be opaque like the VT root snapshot. */
+[data-transit-ghost] {
+  background: var(--scan-backdrop);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scan-bar {
+    display: none;
+  }
+}
