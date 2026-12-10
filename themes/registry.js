@@ -18,7 +18,7 @@ window.THEMES = [
     axis: 'Radial, from the exact point the reader clicked',
     tagline: 'Orrin & Vale optical works; a click becomes the lens axis.',
     palette: ['#0d1114', '#c8a04a', '#ece4d2', '#3fa7a0', '#ff8a3d'],
-    status: 'approved',
+    status: 'built',
   },
   {
     id: '02',

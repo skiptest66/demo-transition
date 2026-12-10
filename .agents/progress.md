@@ -11,9 +11,12 @@ Done this session (branch `demo-transition`):
   - `docs/prompts/brief.md` has a `{{TAKEN}}` slot (fonts, palette families, over-used motion; never concepts);
   - ENGINE.md says the ghost's only child is the outlet clone;
   - THEME_GUIDE allows a transparent ghost when pieces tile the viewport.
-- Owner approved brief 07 on 2026-12-10. Status: 01–10 `approved`.
-In progress: Session C, starting with 01 Helicoid. It is the simplest `dom` mechanism (9 masked ring clones), so it shakes out engine gaps first.
-Next step: build 01–05 with `docs/prompts/build.md`, one fresh implementer each. View each `sheet.png`, then set `status: 'built'`. Fix engine gaps found in 01 before 02.
+- Owner approved brief 07 on 2026-12-10 (3bc4eaa).
+- Session C: 01 Helicoid is `built` (verify PASS, sheet viewed). It was the first `dom` theme and found no engine gaps.
+  - `scripts/frames.mjs` now picks sheet frames by elapsed time, not index: a screenshot takes ~450 ms while 60 layers animate and ~90 ms when static, so index-picked frames were skewed late (the "40%" frame was really at 73%).
+- Status: 00 and 01 `built`; 02–10 `approved`.
+In progress: Session C (01–05).
+Next step: build 02 Concourse with `docs/prompts/build.md` (one fresh implementer, effort high), then 03–05 the same way. After each, view `sheet.png` and set `status: 'built'` in the registry and `docs/THEMES.md`. Commit at the end of the session.
 Waiting on: nothing.
 Verify: `cd demo-transition && npm run verify` (needs `npm install` once; uses installed Edge or Chrome). Briefs only: `npm run check`.
 Notes:

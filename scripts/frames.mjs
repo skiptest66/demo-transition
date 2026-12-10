@@ -95,11 +95,19 @@ async function play(page, slug, byClick) {
   const t0 = Date.now();
   while (await page.evaluate(() => document.documentElement.hasAttribute('data-transit'))) {
     if (Date.now() - t0 > 60000) throw new Error('transition did not end within 60 s');
-    frames.push(await page.screenshot());
+    const start = Date.now();
+    const png = await page.screenshot();
+    frames.push({ png, t: (start + Date.now()) / 2 - t0 });
   }
-  frames.push(await page.screenshot());
+  frames.push({ png: await page.screenshot(), t: Date.now() - t0 });
   return frames;
 }
+
+// Screenshots take ~5x longer while many layers animate, so pick frames by elapsed time, not by index.
+const at = (frames, f) => {
+  const want = f * frames.at(-1).t;
+  return frames.reduce((a, b) => (Math.abs(b.t - want) < Math.abs(a.t - want) ? b : a)).png;
+};
 
 const noGhost = async (page) => (await page.locator('[data-transit-ghost]').count()) === 0;
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
@@ -141,7 +149,7 @@ for (const t of themes) {
         await ready(page);
         const base = await snapshot(page);
         const frames = await play(page, target, true);
-        desktop = [0, 1, 2, 3, 4, 5].map((i) => frames[Math.round((i * (frames.length - 1)) / 5)]);
+        desktop = [0, 1, 2, 3, 4, 5].map((i) => at(frames, i / 5));
         desktop.forEach((png, i) => writeFileSync(join(out, `f${i}.png`), png));
         if (!(await noGhost(page))) fails.add('desktop: ghost remains after the transition');
         if ((await page.evaluate(() => document.querySelector('[data-outlet]').dataset.page)) !== target) fails.add(`desktop: outlet is not on "${target}"`);
@@ -152,7 +160,7 @@ for (const t of themes) {
         const page = await open(url('rate=0.1'), fails, { viewport: { width: 390, height: 844 }, init: watch });
         await ready(page);
         const frames = await play(page, target, false);
-        mobile = frames[Math.floor(frames.length / 2)];
+        mobile = at(frames, 0.5);
         writeFileSync(join(out, 'm.png'), mobile);
       });
 
@@ -162,7 +170,7 @@ for (const t of themes) {
         await ready(page);
         const base = await snapshot(page);
         const frames = await play(page, target, true);
-        fallback = frames[Math.floor(frames.length / 2)];
+        fallback = at(frames, 0.5);
         writeFileSync(join(out, 'fb.png'), fallback);
         await settled(page, target, 5000);
         if (!(await noGhost(page))) fails.add('no view transitions: ghost remains');

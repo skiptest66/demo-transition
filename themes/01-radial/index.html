@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Orrin &amp; Vale Optical Works</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../shared/hud.css">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="transition.css">
+</head>
+<body>
+  <header class="masthead">
+    <a class="brand" href="#/home">
+      <svg class="iris" viewBox="0 0 32 32" width="34" height="34" aria-hidden="true">
+        <circle cx="16" cy="16" r="14.5"/>
+        <path d="M16 2.5 22 13 16 16Z"/><path d="M16 2.5 22 13 16 16Z" transform="rotate(40 16 16)"/><path d="M16 2.5 22 13 16 16Z" transform="rotate(80 16 16)"/>
+        <path d="M16 2.5 22 13 16 16Z" transform="rotate(120 16 16)"/><path d="M16 2.5 22 13 16 16Z" transform="rotate(160 16 16)"/><path d="M16 2.5 22 13 16 16Z" transform="rotate(200 16 16)"/>
+        <path d="M16 2.5 22 13 16 16Z" transform="rotate(240 16 16)"/><path d="M16 2.5 22 13 16 16Z" transform="rotate(280 16 16)"/><path d="M16 2.5 22 13 16 16Z" transform="rotate(320 16 16)"/>
+      </svg>
+      <span class="brand-name">Orrin &amp; Vale<small>Optical Works &middot; Dunmore &middot; est. 1884</small></span>
+    </a>
+    <nav aria-label="Main">
+      <a href="#/home">Home</a>
+      <a href="#/catalogue">Catalogue</a>
+      <a href="#/fieldnote">Field note</a>
+      <a href="#/bench">Test bench</a>
+    </nav>
+  </header>
+
+  <main class="stage" data-outlet></main>
+
+  <!-- 1. Landing -->
+  <template data-page="home" data-title="Home">
+    <article class="page home" style="--gx:76%;--gy:42%">
+      <div class="hero">
+        <div class="copy">
+          <div class="folio-row">
+            <svg class="folio" viewBox="0 0 80 80" aria-hidden="true"><g class="dial"><circle cx="40" cy="40" r="37"/><circle class="ticks" cx="40" cy="40" r="34"/></g><text x="40" y="45">01</text></svg>
+            <p class="kicker">Refractor objectives &middot; Aperture stops &middot; Eyepieces</p>
+          </div>
+          <h1>We grind the glass that watches the sky.</h1>
+          <p class="lede">Orrin &amp; Vale figures objectives for observatories. Each lens is worked by hand on the Dunmore bench, then tested against a star before it leaves the building.</p>
+          <p class="hint"><span class="reticle-glyph" aria-hidden="true"></span>Point anywhere. The glass opens where you point.</p>
+          <p class="actions"><a class="btn" href="#/catalogue">Catalogue</a><a class="btn alt" href="#/bench">Test bench</a></p>
+          <dl class="facts">
+            <div><dt>objectives figured</dt><dd>3,412</dd></div>
+            <div><dt>rejected at the bench</dt><dd>1 in 40</dd></div>
+            <div><dt>domes, 4 continents</dt><dd>6</dd></div>
+          </dl>
+        </div>
+        <figure class="hero-art">
+          <svg viewBox="0 0 600 600" role="img" aria-label="Cross-section of a refractor objective: a two-element lens in its cell, rays converging to a focus on the optical axis, inside a graduated setting circle.">
+            <g class="dial">
+              <circle class="rim" cx="300" cy="300" r="292"/>
+              <circle class="ticks fine" cx="300" cy="300" r="280"/>
+              <circle class="ticks major" cx="300" cy="300" r="280"/>
+              <g class="numerals"><text x="300" y="50">0</text><text x="425" y="83.5">30</text><text x="516.5" y="175">60</text><text x="550" y="300">90</text><text x="516.5" y="425">120</text><text x="425" y="516.5">150</text><text x="300" y="550">180</text><text x="175" y="516.5">210</text><text x="83.5" y="425">240</text><text x="50" y="300">270</text><text x="83.5" y="175">300</text><text x="175" y="83.5">330</text></g>
+            </g>
+            <path class="axis" d="M30 300H570"/>
+            <path class="ray" d="M60 214H236L500 300M60 257H236L500 300M60 343H236L500 300M60 386H236L500 300"/>
+            <rect class="cell" x="170" y="170" width="190" height="22"/><rect class="cell" x="170" y="408" width="190" height="22"/>
+            <path class="glass" d="M250 194C296 250 296 350 250 406C214 350 214 250 250 194Z"/>
+            <path class="glass" d="M310 194C282 250 282 350 310 406L340 406C322 350 322 250 340 194Z"/>
+            <circle class="spot" cx="500" cy="300" r="4"/>
+            <g class="label"><text x="214" y="156">crown</text><text x="304" y="156">flint</text><text x="466" y="326">focus</text></g>
+          </svg>
+        </figure>
+      </div>
+      <details class="more">
+        <summary>How an objective is figured</summary>
+        <ol class="steps">
+          <li><b>Blank.</b> A disc of crown glass is ground to a rough curve and polished flat enough to hold a reflection. It takes about nine days.</li>
+          <li><b>Figuring.</b> A pitch lap and a fine slurry remove a few millionths of a millimetre at a time. We change the stroke, not the pressure.</li>
+          <li><b>Foucault test.</b> A knife edge cuts the focused light. The shadow on the lens shows every high and low zone, so we know where to polish next.</li>
+        </ol>
+      </details>
+    </article>
+  </template>
+
+  <!-- 2. Collection -->
+  <template data-page="catalogue" data-title="Catalogue">
+    <article class="page catalogue" style="--gx:10%;--gy:18%">
+      <header class="head">
+        <svg class="folio" viewBox="0 0 80 80" aria-hidden="true"><g class="dial"><circle cx="40" cy="40" r="37"/><circle class="ticks" cx="40" cy="40" r="34"/></g><text x="40" y="45">02</text></svg>
+        <div>
+          <p class="kicker">Eight objectives in stock</p>
+          <h1>The Objective Catalogue</h1>
+          <p class="lede">Each disc is drawn to its true aperture. Point at a plate, or tab to it, for the figures from its last bench test.</p>
+        </div>
+      </header>
+      <ul class="plates">
+        <li class="plate" tabindex="0">
+          <div class="disc-wrap">
+            <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="edge" cx="60" cy="60" r="56"/><circle class="lens" cx="60" cy="60" r="54"/><path class="shine" d="M24 42A40 40 0 0 1 48 22"/></svg>
+            <p class="peek"><b>Strehl 0.96 &middot; &lambda;/31 RMS</b>Re-figured this autumn. The edge now falls away smoothly.</p>
+          </div>
+          <h2>Harrowgate 305</h2>
+          <dl class="spec"><div><dt>Aperture</dt><dd>305 mm</dd></div><div><dt>Focal</dt><dd>3,660 mm</dd></div><div><dt>Ratio</dt><dd>f/12</dd></div></dl>
+          <a href="#/fieldnote" aria-label="Field note for Harrowgate 305">Field note</a>
+        </li>
+        <li class="plate" tabindex="0">
+          <div class="disc-wrap">
+            <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="edge" cx="60" cy="60" r="29"/><circle class="lens" cx="60" cy="60" r="27"/><path class="shine" d="M40 50A22 22 0 0 1 52 38"/></svg>
+            <p class="peek"><b>Strehl 0.93 &middot; &lambda;/24 RMS</b>Light and quick. Ships with a two-inch dew shield.</p>
+          </div>
+          <h2>Kestrel 150</h2>
+          <dl class="spec"><div><dt>Aperture</dt><dd>150 mm</dd></div><div><dt>Focal</dt><dd>1,200 mm</dd></div><div><dt>Ratio</dt><dd>f/8</dd></div></dl>
+          <a href="#/fieldnote" aria-label="Field note for Kestrel 150">Field note</a>
+        </li>
+        <li class="plate" tabindex="0">
+          <div class="disc-wrap">
+            <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="edge" cx="60" cy="60" r="47"/><circle class="lens" cx="60" cy="60" r="45"/><path class="shine" d="M30 46A34 34 0 0 1 50 28"/></svg>
+            <p class="peek"><b>Strehl 0.95 &middot; &lambda;/28 RMS</b>The slowest curves we cut. Both glasses came from a single melt.</p>
+          </div>
+          <h2>Marlowe 254</h2>
+          <dl class="spec"><div><dt>Aperture</dt><dd>254 mm</dd></div><div><dt>Focal</dt><dd>3,810 mm</dd></div><div><dt>Ratio</dt><dd>f/15</dd></div></dl>
+          <a href="#/fieldnote" aria-label="Field note for Marlowe 254">Field note</a>
+        </li>
+        <li class="plate" tabindex="0">
+          <div class="disc-wrap">
+            <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="edge" cx="60" cy="60" r="37"/><circle class="lens" cx="60" cy="60" r="35"/><path class="shine" d="M34 48A28 28 0 0 1 50 32"/></svg>
+            <p class="peek"><b>Strehl 0.94 &middot; &lambda;/26 RMS</b>Chosen for planets. Colour error sits below what the bench can read.</p>
+          </div>
+          <h2>Tarn 200</h2>
+          <dl class="spec"><div><dt>Aperture</dt><dd>200 mm</dd></div><div><dt>Focal</dt><dd>2,000 mm</dd></div><div><dt>Ratio</dt><dd>f/10</dd></div></dl>
+          <a href="#/fieldnote" aria-label="Field note for Tarn 200">Field note</a>
+        </li>
+        <li class="plate" tabindex="0">
+          <div class="disc-wrap">
+            <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="edge" cx="60" cy="60" r="24"/><circle class="lens" cx="60" cy="60" r="22"/><path class="shine" d="M44 52A18 18 0 0 1 54 43"/></svg>
+            <p class="peek"><b>Strehl 0.92 &middot; &lambda;/22 RMS</b>Our teaching objective. Two are kept as loaners for outreach nights.</p>
+          </div>
+          <h2>Pellam 125</h2>
+          <dl class="spec"><div><dt>Aperture</dt><dd>125 mm</dd></div><div><dt>Focal</dt><dd>875 mm</dd></div><div><dt>Ratio</dt><dd>f/7</dd></div></dl>
+          <a href="#/fieldnote" aria-label="Field note for Pellam 125">Field note</a>
+        </li>
+        <li class="plate" tabindex="0">
+          <div class="disc-wrap">
+            <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="edge" cx="60" cy="60" r="34"/><circle class="lens" cx="60" cy="60" r="32"/><path class="shine" d="M36 49A26 26 0 0 1 50 34"/></svg>
+            <p class="peek"><b>Strehl 0.95 &middot; &lambda;/29 RMS</b>Two-layer coating that survives the winter swing inside a dome.</p>
+          </div>
+          <h2>Ostrander 180</h2>
+          <dl class="spec"><div><dt>Aperture</dt><dd>180 mm</dd></div><div><dt>Focal</dt><dd>1,620 mm</dd></div><div><dt>Ratio</dt><dd>f/9</dd></div></dl>
+          <a href="#/fieldnote" aria-label="Field note for Ostrander 180">Field note</a>
+        </li>
+        <li class="plate" tabindex="0">
+          <div class="disc-wrap">
+            <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="edge" cx="60" cy="60" r="20"/><circle class="lens" cx="60" cy="60" r="18"/><path class="shine" d="M47 54A14 14 0 0 1 55 47"/></svg>
+            <p class="peek"><b>Strehl 0.91 &middot; &lambda;/20 RMS</b>A wide field. Stars stay round to the edge of two degrees.</p>
+          </div>
+          <h2>Sedge 100</h2>
+          <dl class="spec"><div><dt>Aperture</dt><dd>100 mm</dd></div><div><dt>Focal</dt><dd>650 mm</dd></div><div><dt>Ratio</dt><dd>f/6.5</dd></div></dl>
+          <a href="#/fieldnote" aria-label="Field note for Sedge 100">Field note</a>
+        </li>
+        <li class="plate" tabindex="0">
+          <div class="disc-wrap">
+            <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="edge" cx="60" cy="60" r="16"/><circle class="lens" cx="60" cy="60" r="14"/><path class="shine" d="M50 56A11 11 0 0 1 56 50"/></svg>
+            <p class="peek"><b>Strehl 0.90 &middot; &lambda;/18 RMS</b>The smallest we figure. Often ordered as a finder for the large tubes.</p>
+          </div>
+          <h2>Wyncote 80</h2>
+          <dl class="spec"><div><dt>Aperture</dt><dd>80 mm</dd></div><div><dt>Focal</dt><dd>400 mm</dd></div><div><dt>Ratio</dt><dd>f/5</dd></div></dl>
+          <a href="#/fieldnote" aria-label="Field note for Wyncote 80">Field note</a>
+        </li>
+      </ul>
+    </article>
+  </template>
+
+  <!-- 3. Long-form -->
+  <template data-page="fieldnote" data-title="Field note">
+    <article class="page fieldnote" style="--gx:88%;--gy:58%">
+      <header class="head">
+        <svg class="folio" viewBox="0 0 80 80" aria-hidden="true"><g class="dial"><circle cx="40" cy="40" r="37"/><circle class="ticks" cx="40" cy="40" r="34"/></g><text x="40" y="45">03</text></svg>
+        <div>
+          <p class="kicker">Field note &middot; Bench log</p>
+          <h1>Re-figuring the Harrowgate 305</h1>
+        </div>
+      </header>
+      <div class="article">
+        <aside class="rail" aria-label="Note details">
+          <dl>
+            <dt>Date</dt><dd>14 October 2026</dd>
+            <dt>Dome</dt><dd>Harrowgate Observatory</dd>
+            <dt>Engineer</dt><dd>Ilse Thornquist</dd>
+            <dt>Objective</dt><dd><a href="#/catalogue">Harrowgate 305</a></dd>
+          </dl>
+        </aside>
+        <div class="prose">
+          <p class="lede">The Harrowgate refractor has watched from the same dome since 1931. In September it came back to us with a complaint every observer knows: stars that would not come to a clean point.</p>
+          <h2>A shadow with a rim</h2>
+          <p>On the first Foucault run the lens did not show a smooth gradient. It showed a bright, narrow rim about 4 mm wide. The glass was turned down at the edge, and the cause was not the glass. The retaining ring in the old cell had been tightened every winter for ninety years, and it had pinched the crown element into a slight bowl.</p>
+          <blockquote class="pull">A lens remembers every spanner that ever touched its cell.</blockquote>
+          <h2>Forty hours of small strokes</h2>
+          <p>We removed the ring and let the crown element relax for a week on a bed of felt. Then we went back to the pitch lap, with a half-size tool and a wet, slow stroke that works the outer zone and leaves the centre alone. Every two hours we paused for the knife edge and drew what we saw.</p>
+          <figure class="figure">
+            <svg viewBox="0 0 640 300" role="img" aria-label="Diagram of the Foucault knife-edge test. Light from the left passes the aperture stop and converges to a focus. A knife edge cuts half the focused light. On the right, a disc shows the resulting shadow pattern across the lens.">
+              <path class="axis" d="M10 150H630"/>
+              <path class="stop" d="M118 40V92M118 208V260"/>
+              <path class="ray" d="M20 100H118L400 150M20 130H118L400 150M20 170H118L400 150M20 200H118L400 150"/>
+              <path class="ray fan" d="M400 150L520 100M400 150L520 200"/>
+              <path class="knife" d="M400 40V150"/>
+              <circle class="spot" cx="400" cy="150" r="4"/>
+              <circle class="plate-edge" cx="565" cy="150" r="58"/>
+              <path class="shadow" d="M565 92A58 58 0 0 1 565 208Z"/>
+              <circle class="ring-pat" cx="565" cy="150" r="34"/>
+              <g class="label"><text x="118" y="30" text-anchor="middle">aperture stop</text><text x="400" y="30" text-anchor="middle">knife edge</text><text x="415" y="176">focus</text><text x="565" y="236" text-anchor="middle">shadow pattern</text></g>
+            </svg>
+            <figcaption>Fig. 1 &mdash; The Foucault test. The knife edge cuts the focus; the shadow across the lens maps its high and low zones.</figcaption>
+          </figure>
+          <h2>What the light said afterwards</h2>
+          <p>By the tenth session the rim had gone. The shadow crossed the disc as one even band, with no ring, no dark zone and no doughnut. The final interferometer run put the Strehl ratio at 0.96, up from 0.71. The dome engineers refitted the lens in a new cell with three soft pads in place of a ring, and a torque limit written on the cell itself.</p>
+          <details class="more">
+            <summary>Wavefront data</summary>
+            <table class="data">
+              <caption>Wavefront error across the aperture, before and after</caption>
+              <thead><tr><th scope="col">Zone</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Centre</th><td data-label="Before">&lambda;/14</td><td data-label="After">&lambda;/40</td></tr>
+                <tr><th scope="row">0.7 radius</th><td data-label="Before">&lambda;/9</td><td data-label="After">&lambda;/33</td></tr>
+                <tr><th scope="row">Edge zone</th><td data-label="Before">&lambda;/4</td><td data-label="After">&lambda;/26</td></tr>
+                <tr><th scope="row">RMS, all</th><td data-label="Before">&lambda;/9</td><td data-label="After">&lambda;/31</td></tr>
+              </tbody>
+            </table>
+          </details>
+        </div>
+      </div>
+    </article>
+  </template>
+
+  <!-- 4. Table and form -->
+  <template data-page="bench" data-title="Test bench">
+    <article class="page bench" style="--gx:26%;--gy:86%">
+      <header class="head">
+        <svg class="folio" viewBox="0 0 80 80" aria-hidden="true"><g class="dial"><circle cx="40" cy="40" r="37"/><circle class="ticks" cx="40" cy="40" r="34"/></g><text x="40" y="45">04</text></svg>
+        <div>
+          <p class="kicker">Next eight slots</p>
+          <h1>Book the Test Bench</h1>
+          <p class="lede">Bring an objective, a mirror cell or an eyepiece. Every run ends with a signed report and the raw interferogram.</p>
+        </div>
+      </header>
+      <div class="bench-grid">
+        <table class="slots">
+          <caption>Bench timetable</caption>
+          <thead><tr><th scope="col">Date</th><th scope="col">Instrument</th><th scope="col">Stage</th><th scope="col">Status</th></tr></thead>
+          <tbody>
+            <tr><th scope="row" data-label="Date">Mon 14 Dec</th><td data-label="Instrument">Harrowgate 305</td><td data-label="Stage">Foucault test</td><td data-label="Status"><span class="chip booked">Booked</span></td></tr>
+            <tr><th scope="row" data-label="Date">Tue 15 Dec</th><td data-label="Instrument">Kestrel 150</td><td data-label="Stage">Interferometer run</td><td data-label="Status"><span class="chip open">Open</span></td></tr>
+            <tr><th scope="row" data-label="Date">Thu 17 Dec</th><td data-label="Instrument">Marlowe 254</td><td data-label="Stage">Zonal figuring</td><td data-label="Status"><span class="chip booked">Booked</span></td></tr>
+            <tr><th scope="row" data-label="Date">Fri 18 Dec</th><td data-label="Instrument">Tarn 200</td><td data-label="Stage">Foucault test</td><td data-label="Status"><span class="chip open">Open</span></td></tr>
+            <tr><th scope="row" data-label="Date">Mon 21 Dec</th><td data-label="Instrument">Pellam 125</td><td data-label="Stage">Strehl check</td><td data-label="Status"><span class="chip open">Open</span></td></tr>
+            <tr><th scope="row" data-label="Date">Tue 5 Jan</th><td data-label="Instrument">Ostrander 180</td><td data-label="Stage">Coating inspection</td><td data-label="Status"><span class="chip held">Held</span></td></tr>
+            <tr><th scope="row" data-label="Date">Wed 6 Jan</th><td data-label="Instrument">Sedge 100</td><td data-label="Stage">Interferometer run</td><td data-label="Status"><span class="chip open">Open</span></td></tr>
+            <tr><th scope="row" data-label="Date">Fri 8 Jan</th><td data-label="Instrument">Wyncote 80</td><td data-label="Stage">Strehl check</td><td data-label="Status"><span class="chip open">Open</span></td></tr>
+          </tbody>
+        </table>
+        <form class="booking" onsubmit="event.preventDefault()">
+          <h2>Request a slot</h2>
+          <div class="field"><label for="b-name">Your name</label><input id="b-name" name="name" type="text" autocomplete="name"></div>
+          <div class="field"><label for="b-obs">Observatory</label><input id="b-obs" name="observatory" type="text" autocomplete="organization"></div>
+          <div class="field"><label for="b-inst">Instrument</label>
+            <select id="b-inst" name="instrument"><option>Harrowgate 305</option><option>Kestrel 150</option><option>Marlowe 254</option><option>Tarn 200</option><option>Pellam 125</option><option>Ostrander 180</option><option>Sedge 100</option><option>Wyncote 80</option></select></div>
+          <div class="row2">
+            <div class="field"><label for="b-ap">Aperture (mm)</label><input id="b-ap" name="aperture" type="number" min="50" max="400" value="150"></div>
+            <div class="field"><label for="b-slot">Preferred slot</label>
+              <select id="b-slot" name="slot"><option>Tue 15 Dec</option><option>Fri 18 Dec</option><option>Mon 21 Dec</option><option>Wed 6 Jan</option><option>Fri 8 Jan</option></select></div>
+          </div>
+          <div class="field"><label for="b-notes">Notes</label><textarea id="b-notes" name="notes" rows="3"></textarea></div>
+          <button class="btn" type="submit">Send the request</button>
+        </form>
+      </div>
+      <details class="more">
+        <summary>What the bench measures</summary>
+        <ul class="steps">
+          <li><b>Wavefront.</b> A phase-shifting interferometer maps the surface to a few nanometres and reports RMS and peak-to-valley.</li>
+          <li><b>Strehl ratio.</b> The share of light that reaches the ideal point, worked out from the wavefront and confirmed on an artificial star.</li>
+          <li><b>Zones and edge.</b> The knife edge shows rings and turned edges that a single number would hide.</li>
+        </ul>
+      </details>
+    </article>
+  </template>
+
+  <script src="../registry.js"></script>
+  <script src="../../shared/transit.js"></script>
+  <script src="transition.js"></script>
+</body>
+</html>

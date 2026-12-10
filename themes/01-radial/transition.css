@@ -1,0 +1,89 @@
+/* Focus pull: the old page is cut into concentric barrels that turn about the click point.
+   Reads --night (barrel backdrop), --brass (bezels, reticle), --flare (streak) from the theme.
+   Needs the persistent header to stay above the ghost: .masthead { position: sticky; z-index: 60 }. */
+html[data-transit] {
+  overflow: hidden;
+}
+
+/* One annulus of the old page. The mask is static; only the content turns. */
+.ring {
+  position: absolute;
+  inset: 0;
+  background: var(--night);
+  -webkit-mask-image: radial-gradient(circle at var(--ox) var(--oy), transparent var(--r0), #000 var(--r0), #000 calc(var(--r1) + 1px), transparent calc(var(--r1) + 1.5px));
+  mask-image: radial-gradient(circle at var(--ox) var(--oy), transparent var(--r0), #000 var(--r0), #000 calc(var(--r1) + 1px), transparent calc(var(--r1) + 1.5px));
+}
+
+.ring-in {
+  position: absolute;
+  inset: 0;
+  transform-origin: var(--ox) var(--oy);
+}
+
+.rig-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.rig-svg g {
+  transform-box: view-box;
+  transform-origin: var(--ox) var(--oy);
+}
+
+.rig-svg circle {
+  fill: none;
+  stroke: var(--brass);
+}
+
+.rig-svg .bezel-ticks {
+  stroke-width: 8;
+  stroke-dasharray: 1.5 14;
+}
+
+.reticle {
+  position: absolute;
+  left: calc(var(--ox) - 32px);
+  top: calc(var(--oy) - 32px);
+  width: 64px;
+  height: 64px;
+  background:
+    linear-gradient(var(--brass), var(--brass)) center / 1px 100% no-repeat,
+    linear-gradient(var(--brass), var(--brass)) center / 100% 1px no-repeat;
+}
+
+.reticle::after {
+  content: "";
+  position: absolute;
+  inset: 20px;
+  border: 1.5px solid var(--brass);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--night) 70%, transparent);
+}
+
+.flare {
+  position: absolute;
+  left: calc(var(--ox) - 30vw);
+  top: calc(var(--oy) - 1px);
+  width: 60vw;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--flare) 25%, var(--flare) 75%, transparent);
+  box-shadow: 0 0 10px 1px color-mix(in srgb, var(--flare) 35%, transparent);
+}
+
+html[data-transit] .ring,
+html[data-transit] .ring-in,
+html[data-transit] .rig-svg g,
+html[data-transit] .reticle,
+html[data-transit] .flare,
+html[data-transit] [data-outlet] {
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reticle,
+  .flare {
+    display: none;
+  }
+}
