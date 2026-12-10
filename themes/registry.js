@@ -68,7 +68,7 @@ window.THEMES = [
     axis: 'The page arrives as separate colour plates that converge into registration',
     tagline: 'A riso co-op page arrives as three ink plates locking into register.',
     palette: ['#f0338f', '#1f5fe0', '#ffd60a', '#eceeed', '#f02b06'],
-    status: 'approved',
+    status: 'built',
   },
   {
     id: '07',

@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Third Pull</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,700..800&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../shared/hud.css">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="transition.css">
+</head>
+<body>
+  <header class="masthead">
+    <a class="brand" href="#/home">
+      <span class="reg-ring" aria-hidden="true"><i class="pulse"></i></span>
+      <span class="brand-name">Third Pull</span>
+      <span class="brand-sub">Risograph co-op &amp; zine library</span>
+    </a>
+    <nav aria-label="Main">
+      <a href="#/home">Home</a>
+      <a href="#/rack">Zine Rack</a>
+      <a href="#/essay">Field Note</a>
+      <a href="#/book">Book the Drum</a>
+    </nav>
+  </header>
+
+  <main class="stage" data-outlet></main>
+
+  <!-- 1. Landing -->
+  <template data-page="home" data-title="Home">
+    <article class="pg k-b">
+      <div class="regs" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <header class="hd">
+        <p class="kicker">Risograph co-op &amp; zine library &middot; Sallow Street, basement door</p>
+        <div class="ttl"><span class="slab k-y" aria-hidden="true"></span><h1 class="k-p">Print it in three passes.</h1></div>
+        <div class="cbar" aria-hidden="true"><span><i class="k-y"></i></span><span><i class="k-p"></i></span><span><i class="k-b"></i></span><span><i class="k-y"></i><i class="k-p"></i></span><span><i class="k-p"></i><i class="k-b"></i></span></div>
+      </header>
+
+      <section class="hero" aria-label="Welcome">
+        <div class="hero-copy">
+          <p class="lede">Third Pull is a member-run risograph studio in a basement under a launderette on Sallow Street. Book a drum hour, run your zine off in yellow, pink and blue, and leave a copy on the rack by the door.</p>
+          <p>Two drums, one noisy fan and forty members. Most weeks someone is folding, someone is stapling and someone is arguing kindly about registration.</p>
+          <span class="cta"><i class="k-y" aria-hidden="true"></i><a class="btn k-b" href="#/book">Book a drum hour</a></span>
+        </div>
+        <div class="venn" role="img" aria-label="Three overprinting circles in yellow, pink and blue. Pink over yellow makes poppy red, pink over blue makes violet.">
+          <i class="c c1 k-y"></i><i class="c c2 k-p"></i><i class="c c3 k-b"></i>
+          <span class="stamp k-p"><span class="k-b">Edition of 120<b>No. 047</b></span></span>
+        </div>
+      </section>
+
+      <section class="jobs-sec" aria-labelledby="jobs-h">
+        <h2 id="jobs-h">Currently on the drum</h2>
+        <ol class="jobs">
+          <li>
+            <i class="corner k-y" aria-hidden="true"></i>
+            <span class="no k-p" aria-hidden="true">1</span>
+            <h3>Tide Tables for Bad Swimmers</h3>
+            <p>Edition of 120 &middot; 24 pp &middot; Maren Oduya's third zine.</p>
+            <p class="passes"><span class="dots" aria-hidden="true"><i class="k-y on"></i><i class="k-p on"></i><i class="k-b on"></i></span> Pass 3 of 3, blue</p>
+          </li>
+          <li>
+            <i class="corner k-y" aria-hidden="true"></i>
+            <span class="no k-p" aria-hidden="true">2</span>
+            <h3>Allotment Almanac No. 4</h3>
+            <p>Edition of 200 &middot; 32 pp &middot; Plot 9 growers' circle.</p>
+            <p class="passes"><span class="dots" aria-hidden="true"><i class="k-y on"></i><i class="k-p on"></i><i class="k-b"></i></span> Pass 2 of 3, pink</p>
+          </li>
+          <li>
+            <i class="corner k-y" aria-hidden="true"></i>
+            <span class="no k-p" aria-hidden="true">3</span>
+            <h3>Moths of the Car Park</h3>
+            <p>Edition of 60 &middot; 16 pp &middot; Night walk notes, Level 2.</p>
+            <p class="passes"><span class="dots" aria-hidden="true"><i class="k-y on"></i><i class="k-p"></i><i class="k-b"></i></span> Pass 1 of 3, yellow</p>
+          </li>
+        </ol>
+      </section>
+
+      <details class="more">
+        <summary>How a three-pass print works</summary>
+        <div class="more-body">
+          <ol>
+            <li><b>Yellow first.</b> It is the lightest ink and the most forgiving, so it takes the paper's first shove and any drift shows least.</li>
+            <li><b>Pink second.</b> It lands over the yellow and makes poppy red where they cross. The stack rests an hour before it is fed again.</li>
+            <li><b>Blue last.</b> The text plate. A line of type a millimetre off is obvious at once, so it goes on when the sheet has stopped moving.</li>
+          </ol>
+          <p>Riso ink is oil-based and soaks into uncoated stock instead of drying on top. Overprints are never painted: where two inks cross, you simply see both.</p>
+        </div>
+      </details>
+
+      <footer class="pgfoot">Third Pull Print Co-op &middot; 14 Sallow Street, basement door &middot; Tuesday to Saturday, 10 to 21</footer>
+    </article>
+  </template>
+
+  <!-- 2. Collection: the zine rack -->
+  <template data-page="rack" data-title="Zine Rack">
+    <article class="pg k-b">
+      <div class="regs" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <header class="hd">
+        <p class="kicker">The rack by the door &middot; 8 titles</p>
+        <div class="ttl"><span class="slab k-y" aria-hidden="true"></span><h1 class="k-p">The Zine Rack</h1></div>
+        <div class="cbar" aria-hidden="true"><span><i class="k-y"></i></span><span><i class="k-p"></i></span><span><i class="k-b"></i></span><span><i class="k-y"></i><i class="k-p"></i></span><span><i class="k-p"></i><i class="k-b"></i></span></div>
+      </header>
+      <p class="lede">Every zine here was run off on our drum. Take one, leave one, or leave a stamp in the visitors' book. Point at a cover, or tab to it, to pull its three plates apart.</p>
+
+      <ul class="rack">
+        <li class="zine" tabindex="0">
+          <div class="cover"><i class="k-y"></i><i class="k-p sun"></i><i class="k-b waves"></i></div>
+          <h2>Tide Tables for Bad Swimmers</h2>
+          <p class="peek"><b>24 pp</b> &middot; edition of 120<br>Inks: yellow, pink, blue</p>
+        </li>
+        <li class="zine" tabindex="0">
+          <div class="cover"><i class="k-y half-b"></i><i class="k-p moon"></i><i class="k-b stripes half-t"></i></div>
+          <h2>Allotment Almanac No. 4</h2>
+          <p class="peek"><b>32 pp</b> &middot; edition of 200<br>Inks: yellow, pink, blue</p>
+        </li>
+        <li class="zine" tabindex="0">
+          <div class="cover"><i class="k-y bars"></i><i class="k-p ring"></i><i class="k-b diag"></i></div>
+          <h2>Bus Route 31 Annotated</h2>
+          <p class="peek"><b>20 pp</b> &middot; edition of 80<br>Inks: yellow, pink, blue</p>
+        </li>
+        <li class="zine" tabindex="0">
+          <div class="cover"><i class="k-y moon"></i><i class="k-p tri"></i><i class="k-b dots"></i></div>
+          <h2>Moths of the Car Park</h2>
+          <p class="peek"><b>16 pp</b> &middot; edition of 60<br>Inks: yellow, pink, blue</p>
+        </li>
+        <li class="zine" tabindex="0">
+          <div class="cover"><i class="k-y half-t"></i><i class="k-p sq"></i><i class="k-b bars half-b"></i></div>
+          <h2>A Field Guide to Municipal Benches</h2>
+          <p class="peek"><b>40 pp</b> &middot; edition of 150<br>Inks: yellow, pink, blue</p>
+        </li>
+        <li class="zine" tabindex="0">
+          <div class="cover"><i class="k-y"></i><i class="k-p waves"></i><i class="k-b dots half-t"></i></div>
+          <h2>Tenants' Handbook (Damp Edition)</h2>
+          <p class="peek"><b>28 pp</b> &middot; edition of 300<br>Inks: yellow, pink, blue</p>
+        </li>
+        <li class="zine" tabindex="0">
+          <div class="cover"><i class="k-y sun"></i><i class="k-p dots"></i><i class="k-b moon"></i></div>
+          <h2>Soft Hours: a Nap Atlas</h2>
+          <p class="peek"><b>36 pp</b> &middot; edition of 100<br>Inks: yellow, pink, blue</p>
+        </li>
+        <li class="zine" tabindex="0">
+          <div class="cover"><i class="k-y ring"></i><i class="k-p stripes"></i><i class="k-b sq"></i></div>
+          <h2>Sourdough Liability Waiver</h2>
+          <p class="peek"><b>12 pp</b> &middot; edition of 90<br>Inks: yellow, pink, blue</p>
+        </li>
+      </ul>
+
+      <footer class="pgfoot">Rack rules: one copy each, please &middot; new titles go on the shelf on Saturdays</footer>
+    </article>
+  </template>
+
+  <!-- 3. Long-form: field note -->
+  <template data-page="essay" data-title="Field note">
+    <article class="pg k-b">
+      <div class="regs" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <header class="hd">
+        <p class="kicker">Field note &middot; Printing</p>
+        <div class="ttl"><span class="slab k-y" aria-hidden="true"></span><h1 class="k-p">In Praise of the Third Pull</h1></div>
+        <div class="cbar" aria-hidden="true"><span><i class="k-y"></i></span><span><i class="k-p"></i></span><span><i class="k-b"></i></span><span><i class="k-y"></i><i class="k-p"></i></span><span><i class="k-p"></i><i class="k-b"></i></span></div>
+      </header>
+
+      <div class="art">
+        <aside class="rail" aria-label="Note details">
+          <dl>
+            <dt>Author</dt><dd>Maren Oduya</dd>
+            <dt>Filed</dt><dd>8 November 2026</dd>
+            <dt>Reading time</dt><dd>4 minutes</dd>
+            <dt>Inks</dt><dd>Yellow, pink, blue</dd>
+          </dl>
+        </aside>
+
+        <div class="prose">
+          <p class="lede">Every zine I have made has been decided by its last pass. The first two are rehearsal. The third is the one that has to be right, and it is the one that reads.</p>
+
+          <h2>The pass nobody remembers</h2>
+          <p>Yellow goes down first and nobody ever mentions it afterwards. It is a wash behind a headline, a sun over a bus shelter. If it lands a little left of where you meant, the picture simply looks warmer, and you carry on.</p>
+          <p>That generosity is why it goes first. The paper arrives flat and a little damp from the shelf, and it will shift slightly on the drum no matter how carefully you square the stack.</p>
+
+          <blockquote class="pull k-p">Yellow gets you in the room. Pink makes the noise. Blue has to be right.</blockquote>
+
+          <h2>Where two inks meet</h2>
+          <p>Pink is the loud one. Over yellow it burns to poppy red, and over blue it sinks into a deep violet that no tube of paint will give you, because nothing is mixed. Each ink stays itself and the sheet does the arithmetic.</p>
+
+          <figure class="fig">
+            <svg viewBox="0 0 560 300" role="img" aria-label="Three printing plates exploded diagonally around a registration pin. A yellow plate sits at the lower left, a pink plate in the middle and a blue plate at the upper right. Where they overlap the colours deepen to poppy red and violet.">
+              <g class="k-y"><rect class="f" x="40" y="110" width="260" height="150"/></g>
+              <g class="k-p"><rect class="f" x="150" y="60" width="260" height="150"/></g>
+              <g class="k-b">
+                <rect class="f" x="260" y="10" width="260" height="150"/>
+                <path class="s dash" d="M20 135 H540 M280 4 V296"/>
+                <circle class="s" cx="280" cy="135" r="13"/>
+                <text x="40" y="284">1 &middot; YELLOW</text>
+                <text x="314" y="244">2 &middot; PINK</text>
+                <text x="430" y="188">3 &middot; BLUE</text>
+              </g>
+            </svg>
+            <figcaption>Fig. 1 &mdash; Three plates, one pin. Every other point on the sheet drifts a little each pass.</figcaption>
+          </figure>
+
+          <h2>The pin is the only honest point</h2>
+          <p>On a duplicator the paper is held against two small guides, and every plate is lined up on them. Anywhere else on the page, a tiny error becomes a visible ghost, and the further you are from the guides the larger it grows. That is why a doubled line of type looks worse near the corners than near the staple.</p>
+          <p>The blue pass carries the words, so it carries the blame. I run it last on purpose: by then the sheet has settled, the stack has rested, and I know exactly how far the earlier colours wandered. If the blue lands where I meant, the others are forgiven.</p>
+
+          <details class="more">
+            <summary>Press notes</summary>
+            <div class="more-body">
+              <ul>
+                <li>Drum: one A3 drum per ink, changed between passes.</li>
+                <li>Paper: 100 gsm recycled uncoated, grey-white.</li>
+                <li>Coverage: yellow 60%, pink 35%, blue 18% of the sheet.</li>
+                <li>Speed: about 80 sheets a minute. Heavy solids slow it down.</li>
+                <li>Rest: one hour between passes, a day before folding.</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <footer class="pgfoot">Field notes are written by members and printed in the same three inks as everything else</footer>
+    </article>
+  </template>
+
+  <!-- 4. Table and form: book the drum -->
+  <template data-page="book" data-title="Book the Drum">
+    <article class="pg k-b">
+      <div class="regs" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <header class="hd">
+        <p class="kicker">Drum hours &middot; This week</p>
+        <div class="ttl"><span class="slab k-y" aria-hidden="true"></span><h1 class="k-p">Book the Drum</h1></div>
+        <div class="cbar" aria-hidden="true"><span><i class="k-y"></i></span><span><i class="k-p"></i></span><span><i class="k-b"></i></span><span><i class="k-y"></i><i class="k-p"></i></span><span><i class="k-p"></i><i class="k-b"></i></span></div>
+      </header>
+      <p class="lede">One drum hour covers one ink for a run of up to 300 sheets. A three-colour zine needs three hours, ideally on three separate days so the stack can rest.</p>
+
+      <div class="tbl">
+        <i class="band k-y" aria-hidden="true"></i>
+        <table class="slots">
+          <caption>Drum hours this week, with the price per 100 sheets</caption>
+          <thead><tr><th scope="col">Day</th><th scope="col">Morning 10&ndash;13</th><th scope="col">Afternoon 14&ndash;17</th><th scope="col">Evening 18&ndash;21</th><th scope="col">Per 100 sheets</th></tr></thead>
+          <tbody>
+            <tr><th scope="row" data-label="Day">Mon</th><td data-label="Morning">Free</td><td data-label="Afternoon" class="gone">Booked</td><td data-label="Evening">1 left</td><td data-label="Per 100 sheets">&pound;5</td></tr>
+            <tr><th scope="row" data-label="Day">Tue</th><td data-label="Morning" class="gone">Booked</td><td data-label="Afternoon">Free</td><td data-label="Evening">Free</td><td data-label="Per 100 sheets">&pound;5</td></tr>
+            <tr><th scope="row" data-label="Day">Wed</th><td data-label="Morning">Free</td><td data-label="Afternoon">Free</td><td data-label="Evening" class="gone">Booked</td><td data-label="Per 100 sheets">&pound;5</td></tr>
+            <tr><th scope="row" data-label="Day">Thu</th><td data-label="Morning">1 left</td><td data-label="Afternoon" class="gone">Booked</td><td data-label="Evening">Free</td><td data-label="Per 100 sheets">&pound;6</td></tr>
+            <tr><th scope="row" data-label="Day">Fri</th><td data-label="Morning" class="gone">Booked</td><td data-label="Afternoon" class="gone">Booked</td><td data-label="Evening">1 left</td><td data-label="Per 100 sheets">&pound;6</td></tr>
+            <tr><th scope="row" data-label="Day">Sat</th><td data-label="Morning">Free</td><td data-label="Afternoon">Free</td><td data-label="Evening">Closed</td><td data-label="Per 100 sheets">&pound;8</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <form class="booking" onsubmit="event.preventDefault()">
+        <h2>Request an hour</h2>
+        <div class="fields">
+          <div class="field">
+            <label for="bk-name">Your name</label>
+            <input id="bk-name" name="name" type="text" autocomplete="name">
+          </div>
+          <div class="field">
+            <label for="bk-mail">Email</label>
+            <input id="bk-mail" name="email" type="email" autocomplete="email">
+          </div>
+          <div class="field">
+            <label for="bk-title">Zine title</label>
+            <input id="bk-title" name="title" type="text">
+          </div>
+          <div class="field">
+            <label for="bk-pages">Page count</label>
+            <input id="bk-pages" name="pages" type="number" min="4" step="4" value="24">
+          </div>
+          <div class="field wide">
+            <label for="bk-stock">Stock</label>
+            <select id="bk-stock" name="stock">
+              <option>100 gsm recycled grey-white (house stock)</option>
+              <option>120 gsm uncoated cream</option>
+              <option>160 gsm card, covers only</option>
+            </select>
+          </div>
+          <fieldset class="field wide inks">
+            <legend>Inks</legend>
+            <label><input type="checkbox" name="ink" value="yellow" checked><i class="sw k-y"></i>Yellow</label>
+            <label><input type="checkbox" name="ink" value="pink" checked><i class="sw k-p"></i>Pink</label>
+            <label><input type="checkbox" name="ink" value="blue" checked><i class="sw k-b"></i>Blue</label>
+          </fieldset>
+          <div class="field wide">
+            <label for="bk-notes">Notes</label>
+            <textarea id="bk-notes" name="notes" rows="4"></textarea>
+          </div>
+        </div>
+        <span class="cta"><i class="k-y" aria-hidden="true"></i><button class="btn k-b" type="submit">Request the hour</button></span>
+      </form>
+
+      <details class="more">
+        <summary>File prep rules</summary>
+        <div class="more-body">
+          <ul>
+            <li>One grey-scale file per ink, named for the ink: title-yellow.pdf, title-pink.pdf, title-blue.pdf.</li>
+            <li>300 dpi at final size. Black means full ink, white means none.</li>
+            <li>Keep 5 mm clear at every edge. The drum cannot print to the paper's edge.</li>
+            <li>Put a registration cross in each corner of every file, outside the trim.</li>
+          </ul>
+        </div>
+      </details>
+
+      <footer class="pgfoot">Bookings are confirmed by email within a day &middot; cancel up to 24 hours ahead</footer>
+    </article>
+  </template>
+
+  <script src="../registry.js"></script>
+  <script src="../../shared/transit.js"></script>
+  <script src="transition.js"></script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+/* Third Pull transition: the page cut into yellow, pink and blue plates.
+   Needs ink classes (k-y, k-p, k-b) on the page and --stock/--yellow/--pink/--blue on :root. */
+
+/* The live page waits (opacity, so the h1 can still take focus) while plates stand in for it. */
+html[data-transit="run"] [data-outlet] { opacity: 0; }
+
+[data-transit-ghost] { background: var(--stock); }
+
+/* One plate = a full copy of the page that paints only its own ink. Multiplied, three plates give the page. */
+.plate {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  mix-blend-mode: multiply;
+  --paint: transparent;
+}
+.plate[data-gen="new"] { opacity: 0; }
+.plate .k-y, .plate .k-p, .plate .k-b { --paint: transparent; }
+.plate[data-ink="y"] .k-y { --paint: var(--yellow); }
+.plate[data-ink="p"] .k-p { --paint: var(--pink); }
+.plate[data-ink="b"] .k-b { --paint: var(--blue); }
+
+html[data-transit] .plate { will-change: transform, opacity; }
+
+/* Registration pin at the origin of the transition. */
+.pin {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  border: 2px solid var(--blue);
+  border-radius: 50%;
+  opacity: 0;
+  background:
+    linear-gradient(var(--blue), var(--blue)) 50% 50% / 2px 100% no-repeat,
+    linear-gradient(var(--blue), var(--blue)) 50% 50% / 100% 2px no-repeat;
+}
+
+/* The masthead ring sends out one copy of itself at the lock. */
+.reg-ring .pulse {
+  position: absolute;
+  inset: -2px;
+  border: 2px solid var(--pink);
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reg-ring .pulse { display: none; }
+}

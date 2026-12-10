@@ -41,7 +41,7 @@ The status values are:
 | 03 | Valley Fold | built | Harrow & Vane map press; dom, 6 nested hinged leaves fold as an accordion, then pack and tuck left |
 | 04 | Gel-Git | built | Tarn & Tine marbling atelier; dom, 3 noisy dye rings bloom from the click, then a comb shears them into feathers |
 | 05 | Distribution | built | Crowfoot & Ledger foundry; dom, shared title letters slide as metal sorts, the other letters' page columns drop into the case |
-| 06 | Third Pull | approved | Sallow Street riso co-op; dom, 3 ink-separated plates per page swing in around the click pin and snap into register |
+| 06 | Third Pull | built | Sallow Street riso co-op; dom, 3 ink-separated plates per page swing in around the click pin and snap into register |
 | 07 | Came | approved | Tolley & Crane glaziers; dom, about 30 panes cut along the lead travel as rigid bodies on a clockwise gyre; new panes wheel in and seat. Redone after B11 (first draft flipped panes in place, too close to 02) |
 | 08 | Relock | approved | Tarnhill Signal Works; dom, 24 bands tear sideways in a beat order, collapse to decaying phosphor lines, new page relocks |
 | 09 | Selvedge | approved | Hollin Brae Loom House; dom, old page as 12 warp strips, new page shot through as 8 checker-masked weft rows |
