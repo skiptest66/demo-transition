@@ -108,6 +108,6 @@ window.THEMES = [
     axis: 'Physics: mass, gravity, collision, settling with weight',
     tagline: 'The toy-box floor drops open; the new page is stacked block by block.',
     palette: ['#d4a86a', '#3e281c', '#d3191f', '#226a98', '#1b1511'],
-    status: 'approved',
+    status: 'built',
   },
 ];

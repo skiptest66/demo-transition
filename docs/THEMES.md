@@ -45,4 +45,4 @@ The status values are:
 | 07 | Came | built | Tolley & Crane glaziers; dom, about 30 panes cut along the lead travel as rigid bodies on a clockwise gyre; new panes wheel in and seat. Redone after B11 (first draft flipped panes in place, too close to 02) |
 | 08 | Relock | built | Tarnhill Signal Works; dom, 24 bands (16 below 600 px) tear sideways in a beat order, collapse to decaying phosphor lines, new page fills in line by line and relocks |
 | 09 | Selvedge | built | Hollin Brae Loom House; dom, old page as 12 warp strips (6 at 640 px or less), new page shot through as 8 checker-masked weft rows, then the warp is drawn out; back turns the cloth a quarter |
-| 10 | Baukasten | approved | Lindner & Haas toy works; dom, 14 weighted blocks fall through a trapdoor, the new page is stacked bottom-first and settles by mass |
+| 10 | Baukasten | built | Lindner & Haas toy works; dom, 14 weighted blocks fall through a trapdoor, the new page is stacked bottom-first and settles by mass; back tips the box so gravity pulls left |

@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lindner &amp; Haas Tannwald Toy Works</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;600;800&family=Literata:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../shared/hud.css">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="transition.css">
+</head>
+<body>
+  <header class="masthead">
+    <a class="brand" href="#/baukasten">
+      <svg class="mark" viewBox="0 0 54 16" width="54" height="16" aria-hidden="true">
+        <rect x="1" y="1" width="14" height="14" fill="#d3191f"/>
+        <circle cx="27" cy="8" r="7" fill="#226a98"/>
+        <path d="M39 15 L46 1 L53 15 Z" fill="#f7f3ea"/>
+      </svg>
+      <span class="brand-name">Lindner &amp; Haas</span>
+      <span class="brand-sub">Tannwald Toy Works &middot; est. 1927</span>
+    </a>
+    <nav aria-label="Pages">
+      <a href="#/baukasten"><i class="f-sq"></i>Baukasten</a>
+      <a href="#/sets"><i class="f-ci"></i>Sets</a>
+      <a href="#/bench"><i class="f-tr"></i>Bench</a>
+      <a href="#/order"><i class="f-sq"></i>Order</a>
+    </nav>
+    <span class="bob" aria-hidden="true"></span>
+  </header>
+
+  <div class="stapel-floor" aria-hidden="true"><i class="flap flap--l"></i><i class="flap flap--r"></i><i class="rail"></i></div>
+
+  <main class="stage" data-outlet></main>
+
+  <!-- 1. Landing -->
+  <template data-page="baukasten" data-title="Baukasten">
+    <article class="page">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="kicker"><i class="f-tr"></i>Lindner &amp; Haas &middot; Tannwald Toy Works &middot; est. 1927</p>
+          <h1>Every block is dropped three times before it ships.</h1>
+          <p class="lede">Beech from the Tannwald, planed to a tenth of a millimetre, lacquered red, blue or left raw. Each block that leaves our bench has fallen 1.2 metres onto an oak floor, three times, and been picked up whole.</p>
+          <p class="actions"><a class="btn btn--red" href="#/sets">Browse the eight sets</a><a class="btn" href="#/bench">Read the bench note</a></p>
+        </div>
+        <figure class="tower-fig">
+          <div class="tower" role="img" aria-label="A tower of five blocks, heaviest at the bottom: a 212 gram plank, a 164 gram cube, a 96 gram square, a 58 gram circle and a 38 gram triangle.">
+            <span class="tb tb--tri"><b class="wt">38 g</b></span>
+            <span class="tb tb--circle"><b class="wt wt--mid">58 g</b></span>
+            <span class="tb tb--square"><b class="wt">96 g</b></span>
+            <span class="tb tb--cube"><b class="wt">164 g</b></span>
+            <span class="tb tb--plank"><b class="wt">212 g</b></span>
+          </div>
+          <figcaption>The first tower every child builds. Heaviest at the bottom, always.</figcaption>
+        </figure>
+      </section>
+
+      <section class="strip rot">
+        <div class="panel counter">
+          <p class="label">Dropped this week</p>
+          <p class="num">41,208</p>
+          <p class="note"><span class="tally" role="img" aria-label="Three drops per block"><b><i></i><i></i><i></i></b></span> about one block every 3.5 seconds of bench time, and 1 in 140 does not make it.</p>
+        </div>
+        <details class="panel disclosure">
+          <summary>What is a drop test?</summary>
+          <p>The foreman lifts a block to 1.2 metres, lets go, and lets it land on the oak boards by the stove. She picks it up, turns it over, runs a thumb along every edge and drops it again. Three times, then it may go to the lacquer room.</p>
+          <p>A block is rejected if a corner chips, a lacquer edge cracks or the grain opens along a line. Rejected blocks go in the kindling basket, and the tally goes on the wall.</p>
+        </details>
+      </section>
+
+      <section class="made">
+        <h2>Three benches, one rule</h2>
+        <ul class="marks rot">
+          <li class="panel"><h3>Cut</h3><p>Kiln-dried beech goes through the rip saw and the planer. Every blank is weighed before a single corner is rounded.</p></li>
+          <li class="panel"><h3>Lacquer</h3><p>Two coats of water-based lacquer in red, blue or ink. The faces stay raw, so you can still see the tree.</p></li>
+          <li class="panel"><h3>Drop</h3><p>Three falls from 1.2 metres. The ones that survive are stamped with their weight and packed by hand.</p></li>
+        </ul>
+      </section>
+    </article>
+  </template>
+
+  <!-- 2. Collection -->
+  <template data-page="sets" data-title="Sets">
+    <article class="page">
+      <section class="intro">
+        <p class="kicker"><i class="f-ci"></i>The catalogue</p>
+        <h1>Eight sets, from 24 to 240 blocks.</h1>
+        <p class="lede">Each set is a different weight of ambition. Hover or focus a card to see its heaviest block, the drop height and who it is for.</p>
+      </section>
+
+      <section class="shelf rot">
+        <article class="card s5">
+          <b class="wt">1.2 kg</b>
+          <span class="glyph" aria-hidden="true"><i class="g-sq"></i><i class="g-ci"></i></span>
+          <p class="no">No. 1</p>
+          <h2>Starter</h2>
+          <dl class="spec"><div><dt>Blocks</dt><dd>24</dd></div><div><dt>Price</dt><dd>&euro;38</dd></div></dl>
+          <div class="peek"><p><b>Heaviest block</b> 96 g cube<br><b>Drop height</b> 1.2 m<br><b>For</b> ages 2 to 4, first towers</p><a href="#/order">Order No. 1</a></div>
+        </article>
+        <article class="card s3">
+          <b class="wt">2.0 kg</b>
+          <span class="glyph" aria-hidden="true"><i class="g-ci"></i><i class="g-tr"></i></span>
+          <p class="no">No. 2</p>
+          <h2>Arch</h2>
+          <dl class="spec"><div><dt>Blocks</dt><dd>36</dd></div><div><dt>Price</dt><dd>&euro;54</dd></div></dl>
+          <div class="peek"><p><b>Heaviest block</b> 118 g keystone<br><b>Drop height</b> 1.2 m<br><b>For</b> ages 3 to 5</p><a href="#/order">Order No. 2</a></div>
+        </article>
+        <article class="card s4">
+          <b class="wt">3.4 kg</b>
+          <span class="glyph" aria-hidden="true"><i class="g-sq"></i><i class="g-tr"></i></span>
+          <p class="no">No. 3</p>
+          <h2>Bridge</h2>
+          <dl class="spec"><div><dt>Blocks</dt><dd>48</dd></div><div><dt>Price</dt><dd>&euro;89</dd></div></dl>
+          <div class="peek"><p><b>Heaviest block</b> 240 g deck slab<br><b>Drop height</b> 1.2 m<br><b>For</b> ages 4 to 7</p><a href="#/order">Order No. 3</a></div>
+        </article>
+        <article class="card s3">
+          <b class="wt">5.7 kg</b>
+          <span class="glyph" aria-hidden="true"><i class="g-tr"></i><i class="g-sq"></i></span>
+          <p class="no">No. 4</p>
+          <h2>Tower</h2>
+          <dl class="spec"><div><dt>Blocks</dt><dd>72</dd></div><div><dt>Price</dt><dd>&euro;136</dd></div></dl>
+          <div class="peek"><p><b>Heaviest block</b> 622 g slab<br><b>Drop height</b> 1.2 m<br><b>For</b> ages 5 and up</p><a href="#/order">Order No. 4</a></div>
+        </article>
+        <article class="card s4">
+          <b class="wt">7.0 kg</b>
+          <span class="glyph" aria-hidden="true"><i class="g-sq"></i><i class="g-sq"></i></span>
+          <p class="no">No. 5</p>
+          <h2>Plank</h2>
+          <dl class="spec"><div><dt>Blocks</dt><dd>120</dd></div><div><dt>Price</dt><dd>&euro;142</dd></div></dl>
+          <div class="peek"><p><b>Heaviest block</b> 58 g plank<br><b>Drop height</b> 1.2 m<br><b>For</b> builders who like flat floors</p><a href="#/order">Order No. 5</a></div>
+        </article>
+        <article class="card s5">
+          <b class="wt">4.4 kg</b>
+          <span class="glyph" aria-hidden="true"><i class="g-ci"></i><i class="g-ci"></i></span>
+          <p class="no">No. 6</p>
+          <h2>Rolling</h2>
+          <dl class="spec"><div><dt>Blocks</dt><dd>96</dd></div><div><dt>Price</dt><dd>&euro;118</dd></div></dl>
+          <div class="peek"><p><b>Heaviest block</b> 54 g cylinder<br><b>Drop height</b> 1.2 m<br><b>For</b> ages 3 and up, things that roll away</p><a href="#/order">Order No. 6</a></div>
+        </article>
+        <article class="card s7">
+          <b class="wt">9.8 kg</b>
+          <span class="glyph" aria-hidden="true"><i class="g-sq"></i><i class="g-ci"></i><i class="g-tr"></i></span>
+          <p class="no">No. 7</p>
+          <h2>Studio</h2>
+          <dl class="spec"><div><dt>Blocks</dt><dd>160</dd></div><div><dt>Price</dt><dd>&euro;214</dd></div></dl>
+          <div class="peek"><p><b>Heaviest block</b> 622 g slab<br><b>Drop height</b> 1.2 m<br><b>For</b> kindergarten rooms and a floor to share</p><a href="#/order">Order No. 7</a></div>
+        </article>
+        <article class="card s5">
+          <b class="wt">15.1 kg</b>
+          <span class="glyph" aria-hidden="true"><i class="g-tr"></i><i class="g-ci"></i><i class="g-sq"></i></span>
+          <p class="no">No. 8</p>
+          <h2>Atelier</h2>
+          <dl class="spec"><div><dt>Blocks</dt><dd>240</dd></div><div><dt>Price</dt><dd>&euro;329</dd></div></dl>
+          <div class="peek"><p><b>Heaviest block</b> 1.1 kg base<br><b>Drop height</b> 1.2 m<br><b>For</b> collectors and architects</p><a href="#/order">Order No. 8</a></div>
+        </article>
+      </section>
+    </article>
+  </template>
+
+  <!-- 3. Long-form -->
+  <template data-page="bench" data-title="Bench note">
+    <article class="page">
+      <section class="intro">
+        <p class="kicker"><i class="f-tr"></i>Bench note no. 31</p>
+        <h1>Why a block weighs what it weighs.</h1>
+      </section>
+
+      <section class="longform">
+        <aside class="meta panel" aria-label="About this note">
+          <dl>
+            <dt>Written by</dt><dd>Ottilie Brandt, foreman</dd>
+            <dt>Date</dt><dd>14 November 2026</dd>
+            <dt>Wood</dt><dd>European beech, 8% moisture</dd>
+            <dt>Reading time</dt><dd>6 min</dd>
+          </dl>
+        </aside>
+
+        <div class="prose">
+          <p class="lede">A child never asks what a block is made of. A child lifts it, and the arm knows at once whether it is telling the truth. This is how we make sure it is.</p>
+
+          <h2><span class="num">1</span>Density</h2>
+          <p>Pick up two blocks of the same size and you can feel the one cut from the slow-grown side of the log. Beech at 8% moisture runs between 0.68 and 0.76 grams per cubic centimetre. We reject any blank outside 0.70 to 0.74 before it reaches the saw.</p>
+          <p>A 60 mm cube should weigh 155 g, give or take 3. If it weighs 140 g it is hollow somewhere, and a child will find out where.</p>
+
+          <blockquote class="pull">
+            <p>A block that is light for its size is a block that lies about its size.</p>
+            <footer>Ottilie Brandt</footer>
+          </blockquote>
+
+          <h2><span class="num">2</span>Centre of mass</h2>
+          <p>The centre of mass is the point where a block would balance on a needle. In a cube it sits exactly in the middle. Cut an arch out of the bottom and it slides toward the side with more wood.</p>
+          <p>Every arch is checked on a knife edge before the lacquer goes on. It has to balance within a millimetre, because a tower is only as honest as its lowest block.</p>
+
+          <figure class="figure">
+            <svg viewBox="0 0 400 290" role="img" aria-label="A tower of three blocks on a table. Each block has a dot at its centre of mass. A dashed plumb line falls from the combined centre of mass to the table, 77 millimetres inside the right-hand edge of the base. An arc at that edge shows the 49 degree tip angle.">
+              <path class="ground" d="M20 260 H380"/>
+              <path class="hatch" d="M30 260 l-8 10 M60 260 l-8 10 M90 260 l-8 10 M120 260 l-8 10 M150 260 l-8 10 M180 260 l-8 10 M210 260 l-8 10 M240 260 l-8 10 M270 260 l-8 10 M300 260 l-8 10 M330 260 l-8 10 M360 260 l-8 10"/>
+              <rect class="b1" x="100" y="200" width="160" height="60"/>
+              <rect class="b2" x="120" y="140" width="110" height="60"/>
+              <rect class="b3" x="175" y="100" width="70" height="40"/>
+              <path class="tip" d="M260 260 L183 193"/>
+              <path class="plumb" d="M183 193 V260"/>
+              <path class="arc" d="M260 220 A40 40 0 0 0 229.800 233.800"/>
+              <path class="plumb" d="M260 260 V205"/>
+              <circle class="dot" cx="180" cy="230" r="4"/>
+              <circle class="dot" cx="175" cy="170" r="4"/>
+              <circle class="dot" cx="210" cy="120" r="4"/>
+              <circle class="dot all" cx="183" cy="193" r="6"/>
+              <text x="196" y="190">combined centre of mass</text>
+              <text x="274" y="228">49&deg; tip angle</text>
+              <text x="40" y="285">77 mm inside the edge, 67 mm above the table</text>
+            </svg>
+            <figcaption>Three blocks, three centres of mass, one plumb line. The tower stands as long as the line lands on the base.</figcaption>
+          </figure>
+
+          <details class="panel disclosure">
+            <summary>Worked figure: when does the tower tip?</summary>
+            <p>Weigh each block by its area: 9,600, 6,600 and 2,800 units. The combined centre of mass lands 183 mm from the left edge of the base and 67 mm above the table.</p>
+            <p>The base is 160 mm wide, so the plumb line falls 77 mm inside the right edge. Tilt the table until that line reaches the edge: tan(angle) = 77 &divide; 67, so the angle is 49 degrees. A tower that tips below 45 degrees ships with a wider base.</p>
+          </details>
+
+          <h2><span class="num">3</span>The drop</h2>
+          <p>From 1.2 metres a block meets the oak at about 4.9 metres per second. A 155 g cube arrives with 1.8 joules to give away, and the first thing it gives is a corner.</p>
+          <p>Round corners survive, square ones ask for it. So we round each corner by hand to 1.5 mm, drop the block and look. A block that has fallen three times without a mark has learned what it is for.</p>
+        </div>
+      </section>
+    </article>
+  </template>
+
+  <!-- 4. Table and form -->
+  <template data-page="order" data-title="Orders">
+    <article class="page">
+      <section class="intro">
+        <p class="kicker"><i class="f-sq"></i>Specification and orders</p>
+        <h1>Weights and orders.</h1>
+        <p class="lede">What is inside Set No. 4, block by block, and an order form that goes straight to the packing bench.</p>
+      </section>
+
+      <section class="panel tablebox">
+        <table class="spec-table">
+          <caption>Set No. 4 Tower: 72 blocks, 5,662 g in total</caption>
+          <thead><tr><th scope="col">Block type</th><th scope="col">Size (mm)</th><th scope="col">Weight (g)</th><th scope="col">Count in No. 4</th><th scope="col">Rejected last month</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Base slab</th><td data-label="Size (mm)">240 &times; 120 &times; 30</td><td data-label="Weight (g)">622</td><td data-label="Count in No. 4">2</td><td data-label="Rejected last month"><span class="tally" role="img" aria-label="1 rejected"><b><i></i></b></span></td></tr>
+            <tr><th scope="row">Cube</th><td data-label="Size (mm)">60 &times; 60 &times; 60</td><td data-label="Weight (g)">155</td><td data-label="Count in No. 4">6</td><td data-label="Rejected last month"><span class="tally" role="img" aria-label="3 rejected"><b><i></i><i></i><i></i></b></span></td></tr>
+            <tr><th scope="row">Plank</th><td data-label="Size (mm)">180 &times; 30 &times; 15</td><td data-label="Weight (g)">58</td><td data-label="Count in No. 4">26</td><td data-label="Rejected last month"><span class="tally" role="img" aria-label="8 rejected"><b class="five"><i></i><i></i><i></i><i></i></b><b><i></i><i></i><i></i></b></span></td></tr>
+            <tr><th scope="row">Cylinder</th><td data-label="Size (mm)">&Oslash;40 &times; 60</td><td data-label="Weight (g)">54</td><td data-label="Count in No. 4">16</td><td data-label="Rejected last month"><span class="tally" role="img" aria-label="4 rejected"><b><i></i><i></i><i></i><i></i></b></span></td></tr>
+            <tr><th scope="row">Arch</th><td data-label="Size (mm)">120 &times; 60 &times; 30</td><td data-label="Weight (g)">78</td><td data-label="Count in No. 4">6</td><td data-label="Rejected last month"><span class="tally" role="img" aria-label="6 rejected"><b class="five"><i></i><i></i><i></i><i></i></b><b><i></i></b></span></td></tr>
+            <tr><th scope="row">Prism</th><td data-label="Size (mm)">60 &times; 60 &times; 60</td><td data-label="Weight (g)">78</td><td data-label="Count in No. 4">6</td><td data-label="Rejected last month"><span class="tally" role="img" aria-label="2 rejected"><b><i></i><i></i></b></span></td></tr>
+            <tr><th scope="row">Cone</th><td data-label="Size (mm)">&Oslash;40 &times; 60</td><td data-label="Weight (g)">18</td><td data-label="Count in No. 4">10</td><td data-label="Rejected last month"><span class="tally" role="img" aria-label="5 rejected"><b class="five"><i></i><i></i><i></i><i></i></b></span></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="orderbox">
+        <form class="panel order" onsubmit="return false">
+          <h2>Place an order</h2>
+          <div class="field"><label for="f-set">Set</label>
+            <select id="f-set" name="set">
+              <option>No. 1 Starter, 24 blocks</option><option>No. 2 Arch, 36 blocks</option><option>No. 3 Bridge, 48 blocks</option>
+              <option selected>No. 4 Tower, 72 blocks</option><option>No. 5 Plank, 120 blocks</option><option>No. 6 Rolling, 96 blocks</option>
+              <option>No. 7 Studio, 160 blocks</option><option>No. 8 Atelier, 240 blocks</option>
+            </select></div>
+          <div class="field"><label for="f-qty">Quantity</label><input id="f-qty" name="qty" type="number" min="1" max="12" value="1"></div>
+          <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" type="text" autocomplete="name"></div>
+          <div class="field"><label for="f-addr">Delivery address</label><textarea id="f-addr" name="address" rows="3" autocomplete="street-address"></textarea></div>
+          <div class="field"><label for="f-note">Note for the packing bench</label><textarea id="f-note" name="note" rows="2"></textarea></div>
+          <button class="btn btn--red" type="submit">Place the order</button>
+        </form>
+
+        <details class="panel disclosure packing">
+          <summary>Packing and shipping</summary>
+          <ul class="crates">
+            <li><b>Small crate</b> Nos. 1 to 3, packed weight 4.1 kg</li>
+            <li><b>Medium crate</b> Nos. 4 to 6, packed weight 9.8 kg</li>
+            <li><b>Large crate</b> Nos. 7 and 8, packed weight 21.5 kg</li>
+          </ul>
+          <p>Crates leave the bench on Tuesdays and Fridays, packed in wood wool and sealed with a tally slip. Orders above &euro;150 travel free.</p>
+        </details>
+      </section>
+    </article>
+  </template>
+
+  <script src="../registry.js"></script>
+  <script src="../../shared/transit.js"></script>
+  <script src="transition.js"></script>
+</body>
+</html>
