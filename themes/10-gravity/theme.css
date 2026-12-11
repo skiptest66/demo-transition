@@ -268,7 +268,7 @@ p { margin: 0 0 1em; }
 .shelf { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 26px 22px; }
 .s3 { grid-column: span 3; } .s4 { grid-column: span 4; } .s5 { grid-column: span 5; } .s7 { grid-column: span 7; }
 
-.card { min-height: 270px; padding: 18px 20px 20px; overflow: hidden; background: var(--face); border: 3px solid var(--edge); box-shadow: 0 6px 0 color-mix(in srgb, var(--edge) 55%, #000); }
+.card { position: relative; min-height: 270px; padding: 18px 20px 20px; overflow: hidden; background: var(--face); border: 3px solid var(--edge); box-shadow: 0 6px 0 color-mix(in srgb, var(--edge) 55%, #000); }
 .card .wt { position: absolute; top: 16px; right: 16px; }
 .card .no { margin: 14px 0 0; font-weight: 600; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; }
 .card h2 { margin-bottom: 8px; }
