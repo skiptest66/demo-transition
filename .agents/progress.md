@@ -1,4 +1,4 @@
-# Progress (updated 2026-12-10)
+# Progress (updated 2026-12-11)
 Goal: a static gallery of page transitions in `demo-transition/`: theme 00 is the Scanner port, themes 01–10 are original, each built by its own fresh agent from an approved brief.
 Plan: sessions A–E. Summary: AGENTS.md → "Workflow for a theme".
 Done this session (branch `demo-transition`):
@@ -7,9 +7,10 @@ Done this session (branch `demo-transition`):
 - fff3e19, c425b44, 43fbab8, 1a4cf27, 1a97b51, 03bea2d: 02 Concourse, 03 Valley Fold, 04 Gel-Git, 05 Distribution, 06 Third Pull and 07 Came built.
 - For each theme, `npm run verify -- NN` passed and the orchestrator viewed `sheet.png`. No engine gaps were found in `dom` mode.
 - The owner chose to stop after 07; 08–10 come later.
-- Status: 00–07 `built`; 08–10 `approved`.
+- 2026-12-11: 08 Relock built (one implementer, ~129k tokens, 9 min); verify re-run by the orchestrator, sheet viewed.
+- Status: 00–08 `built`; 09–10 `approved`.
 In progress: none.
-Next step: build 08 Relock. Send `docs/prompts/build.md` to one fresh `implementer` (effort high) with the review notes below, view `sheet.png`, set `status: 'built'` in `themes/registry.js` and `docs/THEMES.md`, and commit. Then do 09 and 10 the same way, then Session E (hub and polish).
+Next step: build 09 Selvedge. Send `docs/prompts/build.md` to one fresh `implementer` (effort high) with the review notes below, view `sheet.png`, set `status: 'built'` in `themes/registry.js` and `docs/THEMES.md`, and commit. Then do 10 the same way, then Session E (hub and polish).
 Waiting on: nothing.
 Verify: `cd demo-transition && npm run verify -- NN` for one theme, or `npm run verify` for all of them. Briefs only: `npm run check`.
 Review notes to append to every build prompt (up to 5 lines):
@@ -23,6 +24,7 @@ Review notes to append to every build prompt (up to 5 lines):
 - 10: 28 block clones; drop ambient animations in the clones.
 Notes and nits for Session E:
 - 06: pink display text over yellow overprints at about 2.9:1, under 3:1.
+- 08: flash safety checked by design only (each band flashes once ~110 ms, never red); the 40% frame swings large areas dark→lime→dark once per transition. 16-band timing at 390 px seen only in the sheet frame.
 - 07: mid-transition the phone shows about 80% pale sky, one pulse per transition. 01 and 07 clones restart ambient loops.
 - A sheet frame can rarely land late after one slow screenshot (seen once on 04 mobile). Rerun verify before blaming the theme.
 - Google Fonts are sometimes offline during verify, so sheets show the fallback fonts.

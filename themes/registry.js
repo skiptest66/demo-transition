@@ -88,7 +88,7 @@ window.THEMES = [
     axis: 'Signal behaviour: sync loss, interference, phosphor decay',
     tagline: 'A picture loses hold, tears into phosphor hairlines, then relocks.',
     palette: ['#bfc9bd', '#0b100e', '#b9e24a', '#151b1a', '#d6322a'],
-    status: 'approved',
+    status: 'built',
   },
   {
     id: '09',

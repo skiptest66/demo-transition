@@ -1,0 +1,85 @@
+/* Relock transition. Needs a .sync-lamp (with an inner <i>) in the persistent header, above z-index 60.
+   Colours come from the theme: --crt, --p7, --flash, --panel (optionally --ground for the faceplate paint).
+   Z ladder: tube 0, outlet 1, gratings 30, ghost 40, masthead 60. The raster pitch (8px) must match PITCH in transition.js. */
+:root {
+  --t-total: 1000ms;
+}
+
+@property --lw {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 8px;
+}
+
+[data-outlet] {
+  position: relative;
+  z-index: 1;
+}
+
+html[data-transit] {
+  overflow-x: clip; /* the new picture rings sideways by up to 5vw */
+}
+
+/* Transparent: the gaps between torn bands must show the dark tube. */
+[data-transit-ghost] {
+  z-index: 40;
+  background: transparent;
+}
+
+.rig-band {
+  position: absolute;
+  inset: 0;
+  background: var(--ground, var(--panel));
+  pointer-events: none;
+}
+
+.rig-p7,
+.rig-flash {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+/* blue-white core inside yellow-green: the line is hottest at its centre */
+.rig-p7 { background: linear-gradient(180deg, var(--p7) 0, var(--flash) 50%, var(--p7) 100%); }
+.rig-flash { background: var(--flash); }
+
+.rig-tube {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: var(--crt);
+  pointer-events: none;
+}
+
+.rig-grating {
+  position: fixed;
+  inset: -20%;
+  z-index: 30;
+  opacity: 0;
+  pointer-events: none;
+}
+.rig-grating.a { background: repeating-linear-gradient(90deg, var(--p7) 0 1px, transparent 1px 5px); }
+.rig-grating.b { background: repeating-linear-gradient(90deg, var(--p7) 0 1px, transparent 1px 5.4px); }
+
+html[data-transit="run"] [data-outlet] {
+  will-change: opacity, transform;
+  -webkit-mask-image: repeating-linear-gradient(#000 0 var(--lw), transparent var(--lw) 8px);
+  mask-image: repeating-linear-gradient(#000 0 var(--lw), transparent var(--lw) 8px);
+}
+
+html[data-transit="run"] .rig-band,
+html[data-transit="run"] .rig-grating {
+  will-change: transform, opacity;
+}
+
+/* The lock lamp drops out as the hold slips and relights at 90-100%. */
+html[data-transit="run"] .sync-lamp i {
+  animation: lamp-drop var(--t-total) linear both;
+}
+
+@keyframes lamp-drop {
+  0% { opacity: 1; }
+  15%, 90% { opacity: 0.1; }
+  100% { opacity: 1; }
+}

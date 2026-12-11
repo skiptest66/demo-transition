@@ -43,6 +43,6 @@ The status values are:
 | 05 | Distribution | built | Crowfoot & Ledger foundry; dom, shared title letters slide as metal sorts, the other letters' page columns drop into the case |
 | 06 | Third Pull | built | Sallow Street riso co-op; dom, 3 ink-separated plates per page swing in around the click pin and snap into register |
 | 07 | Came | built | Tolley & Crane glaziers; dom, about 30 panes cut along the lead travel as rigid bodies on a clockwise gyre; new panes wheel in and seat. Redone after B11 (first draft flipped panes in place, too close to 02) |
-| 08 | Relock | approved | Tarnhill Signal Works; dom, 24 bands tear sideways in a beat order, collapse to decaying phosphor lines, new page relocks |
+| 08 | Relock | built | Tarnhill Signal Works; dom, 24 bands (16 below 600 px) tear sideways in a beat order, collapse to decaying phosphor lines, new page fills in line by line and relocks |
 | 09 | Selvedge | approved | Hollin Brae Loom House; dom, old page as 12 warp strips, new page shot through as 8 checker-masked weft rows |
 | 10 | Baukasten | approved | Lindner & Haas toy works; dom, 14 weighted blocks fall through a trapdoor, the new page is stacked bottom-first and settles by mass |

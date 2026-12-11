@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tarnhill Signal Works</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Michroma&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../shared/hud.css">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="transition.css">
+</head>
+<body>
+  <!-- Trace shapes shared by the cards; the paint comes from the .tr class on the using svg. -->
+  <svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <g id="t-sine"><path vector-effect="non-scaling-stroke" d="M0 50 q25 -42 50 0 t50 0 t50 0 t50 0"/></g>
+      <g id="t-pulse"><path vector-effect="non-scaling-stroke" d="M0 74 H26 V26 H44 V74 H100 V26 H118 V74 H200"/></g>
+      <g id="t-ramp"><path vector-effect="non-scaling-stroke" d="M0 82 L50 20 V82 L100 20 V82 L150 20 V82 L200 20"/></g>
+      <g id="t-stair"><path vector-effect="non-scaling-stroke" d="M0 86 H40 V69 H80 V52 H120 V35 H160 V18 H200"/></g>
+      <g id="t-sq"><path vector-effect="non-scaling-stroke" d="M0 76 H26 V24 H76 V76 H126 V24 H176 V76 H200"/></g>
+      <g id="t-ring"><circle vector-effect="non-scaling-stroke" cx="100" cy="50" r="38"/><path vector-effect="non-scaling-stroke" d="M100 8 V92 M58 50 H142 M100 50 L124 28 M100 50 L70 30 M100 50 L112 82"/></g>
+    </defs>
+  </svg>
+
+  <header class="masthead">
+    <a class="brand" href="#/carrier">
+      <svg viewBox="0 0 40 32" width="40" height="32" aria-hidden="true">
+        <rect x="2" y="2" width="36" height="24" rx="7" class="tube-body"/>
+        <path d="M7 14 q3.5 -9 7 0 t7 0 t7 0 t4 0" class="tube-trace"/>
+        <path d="M12 30 H28" class="tube-foot"/>
+      </svg>
+      <span class="brand-text">
+        <span class="brand-name">Tarnhill Signal Works</span>
+        <span class="brand-sub">Transmission and test lab, est. 1974</span>
+      </span>
+    </a>
+    <nav class="rotary" aria-label="Sections">
+      <a href="#/carrier" style="--rot:-62deg"><i></i>Carrier</a>
+      <a href="#/bench" style="--rot:-21deg"><i></i>Bench</a>
+      <a href="#/notes" style="--rot:21deg"><i></i>Notes</a>
+      <a href="#/booking" style="--rot:62deg"><i></i>Booking</a>
+    </nav>
+    <div class="lock">
+      <button class="lock-btn" type="button" aria-describedby="lock-tip"><span class="sync-lamp"><i></i></span>Lock</button>
+      <span class="lock-tip" id="lock-tip" role="tooltip">The lamp is lit while the picture holds. It drops out for about a second every time you turn a page, then relights when the new picture has relocked.</span>
+    </div>
+  </header>
+
+  <main class="stage" data-outlet></main>
+
+  <!-- 1. Landing -->
+  <template data-page="carrier" data-title="Carrier">
+    <div class="page">
+      <section class="wrap hero">
+        <div class="hero-copy">
+          <p class="kicker">Calibration, repair and hire for regional stations</p>
+          <h1>Keep the picture locked.</h1>
+          <svg class="sync tr" viewBox="0 0 120 14" aria-hidden="true"><path d="M0 11 H16 V3 H26 V11 H56 V3 H66 V11 H120"/></svg>
+          <p class="lede">From a stone workshop above the River Wend we calibrate studio monitors, waveform monitors, vectorscopes and sync generators, and hire them out by the week to stations that cannot afford a rolling picture on the evening bulletin.</p>
+          <p class="actions"><a class="btn" href="#/booking">Book a line-up slot</a><a class="textlink" href="#/bench">See what is on the bench</a></p>
+          <span class="stamp">Calibrated in-house<small>Bench 2 &middot; 04.11.2026</small></span>
+        </div>
+        <figure class="win hero-win">
+          <svg viewBox="0 0 400 320" role="img" aria-label="Oscilloscope window showing a steady sine wave that drifts slowly sideways while it stays locked to the reference.">
+            <g class="drift tr">
+              <path class="thin" d="M0 160 q25 -46 50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0"/>
+              <path d="M0 160 q50 -110 100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0"/>
+            </g>
+            <g class="read">
+              <text x="12" y="22">CH1 &middot; 0.5 V/div</text>
+              <text x="388" y="22" text-anchor="end">LOCKED</text>
+              <text x="12" y="310">10 &micro;s/div</text>
+              <text x="388" y="310" text-anchor="end">TRIG: LINE</text>
+            </g>
+          </svg>
+        </figure>
+      </section>
+
+      <section class="wrap">
+        <div class="bars" role="img" aria-label="Seven-bar test card: white, yellow, cyan, green, magenta, red and blue.">
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <p class="caption">Bench test card 3. Every instrument leaves with these bars on its screen, at 75 per cent, and a certificate that says it was true.</p>
+      </section>
+
+      <section class="wrap">
+        <h2 class="visually-lead">At a glance</h2>
+        <div class="plates">
+          <div class="plate"><b>52</b><span>years on the bench</span></div>
+          <div class="plate"><b>340</b><span>instruments in the hire pool</span></div>
+          <div class="plate"><b>61</b><span>regional stations served</span></div>
+        </div>
+      </section>
+
+      <section class="wrap">
+        <details class="disc">
+          <summary>What does locked mean on our bench?</summary>
+          <div class="disc-body">
+            <p>Locked means the instrument under test and our reference are running from the same sync and the picture does not move. We call a unit locked when line and field timing stay within 20 ns of the reference for a full hour at bench temperature, and the burst phase holds within one degree.</p>
+            <p>Until it has done that hour, it is not ready to leave the hill. The lamp in the masthead is our small joke about it: it goes dark whenever you turn a page here, and lights again when the new picture has settled.</p>
+          </div>
+        </details>
+      </section>
+    </div>
+  </template>
+
+  <!-- 2. Collection -->
+  <template data-page="bench" data-title="The bench">
+    <div class="page">
+      <section class="wrap page-head">
+        <p class="kicker">Hire pool &middot; weekly rates, collection from the hill</p>
+        <h1>The bench</h1>
+        <svg class="sync tr" viewBox="0 0 120 14" aria-hidden="true"><path d="M0 11 H16 V3 H26 V11 H56 V3 H66 V11 H120"/></svg>
+        <p class="lede">Eight instruments that never stay on the shelf for long. Each one is calibrated before it goes out and again when it comes back. Hover or focus a card to see its trace and its last calibration note.</p>
+      </section>
+
+      <section class="wrap">
+        <h2 class="visually-lead">Instruments for hire</h2>
+        <div class="units">
+          <article class="unit" tabindex="0">
+            <p class="model">WM-410</p>
+            <h3>Waveform monitor</h3>
+            <p class="role">Reads luma, sync and burst level on a single line at a time.</p>
+            <p class="rate">&pound;185 <small>/ week</small></p>
+            <p class="status"><span class="lamp on"></span>Available now</p>
+            <div class="unit-crt">
+              <svg class="tr" viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true"><use href="#t-pulse"/></svg>
+              <p>Gain trimmed to 0.3 per cent at 100 IRE. Graticule re-inked in October.</p>
+            </div>
+          </article>
+          <article class="unit" tabindex="0">
+            <p class="model">VS-12</p>
+            <h3>Vectorscope</h3>
+            <p class="role">Plots colour phase against burst, with 75 per cent target boxes.</p>
+            <p class="rate">&pound;160 <small>/ week</small></p>
+            <p class="status"><span class="lamp hire"></span>On hire until 12 Dec</p>
+            <div class="unit-crt">
+              <svg class="tr" viewBox="0 0 200 100" aria-hidden="true"><use href="#t-ring"/></svg>
+              <p>Phase error under half a degree since the March recalibration.</p>
+            </div>
+          </article>
+          <article class="unit" tabindex="0">
+            <p class="model">SPG-9</p>
+            <h3>Sync generator</h3>
+            <p class="role">Black burst and tri-level sync, genlock to any reference you bring.</p>
+            <p class="rate">&pound;210 <small>/ week</small></p>
+            <p class="status"><span class="lamp on"></span>Available now</p>
+            <div class="unit-crt">
+              <svg class="tr" viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true"><use href="#t-pulse"/></svg>
+              <p>Oven oscillator aged for 600 hours. Drift 0.1 ppm over a week.</p>
+            </div>
+          </article>
+          <article class="unit" tabindex="0">
+            <p class="model">LM-17</p>
+            <h3>17-inch line monitor</h3>
+            <p class="role">Studio line monitor with underscan, pulse-cross and blue-only mode.</p>
+            <p class="rate">&pound;120 <small>/ week</small></p>
+            <p class="status"><span class="lamp on"></span>Available now</p>
+            <div class="unit-crt">
+              <svg class="tr" viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true"><use href="#t-sq"/></svg>
+              <p>White point set to D65. New convergence pots fitted in June.</p>
+            </div>
+          </article>
+          <article class="unit" tabindex="0">
+            <p class="model">TSG-3</p>
+            <h3>Test signal generator</h3>
+            <p class="role">Bars, ramps, multiburst and one deliberately nasty pattern for stress tests.</p>
+            <p class="rate">&pound;95 <small>/ week</small></p>
+            <p class="status"><span class="lamp cal"></span>In calibration</p>
+            <div class="unit-crt">
+              <svg class="tr" viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true"><use href="#t-stair"/></svg>
+              <p>Staircase steps within 0.2 per cent. Back on the shelf on Monday.</p>
+            </div>
+          </article>
+          <article class="unit" tabindex="0">
+            <p class="model">DL-64</p>
+            <h3>Delay line</h3>
+            <p class="role">Adds a fixed delay to a feed so two sources meet at the switcher on the same line.</p>
+            <p class="rate">&pound;70 <small>/ week</small></p>
+            <p class="status"><span class="lamp on"></span>Available now</p>
+            <div class="unit-crt">
+              <svg class="tr" viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true"><use href="#t-sine"/></svg>
+              <p>Delay of 64.0 &micro;s checked against the reference, one full line.</p>
+            </div>
+          </article>
+          <article class="unit" tabindex="0">
+            <p class="model">DA-6</p>
+            <h3>Distribution amplifier</h3>
+            <p class="role">One input to six clean outputs, with cable equalisation up to 300 m.</p>
+            <p class="rate">&pound;60 <small>/ week</small></p>
+            <p class="status"><span class="lamp hire"></span>On hire until 19 Dec</p>
+            <div class="unit-crt">
+              <svg class="tr" viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true"><use href="#t-ramp"/></svg>
+              <p>All six outputs flat to 0.1 dB at 5 MHz. Electrolytics replaced in 2025.</p>
+            </div>
+          </article>
+          <article class="unit" tabindex="0">
+            <p class="model">TBC-2</p>
+            <h3>Time-base corrector</h3>
+            <p class="role">Steadies a tape machine's output and cures wobble, skew and dropout.</p>
+            <p class="rate">&pound;230 <small>/ week</small></p>
+            <p class="status"><span class="lamp on"></span>Available now</p>
+            <div class="unit-crt">
+              <svg class="tr" viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true"><use href="#t-sine"/></svg>
+              <p>Corrects a 12 &micro;s timing error. Memory board re-seated and tested.</p>
+            </div>
+          </article>
+        </div>
+        <p class="caption">Rates cover calibration before and after hire. Courier collection is arranged on the <a href="#/booking">booking page</a>.</p>
+      </section>
+    </div>
+  </template>
+
+  <!-- 3. Long-form -->
+  <template data-page="notes" data-title="Field notes">
+    <div class="page">
+      <section class="wrap page-head">
+        <p class="kicker">Field note FN-0314 &middot; Wend Valley Television, Studio B</p>
+        <h1>The night the picture rolled at Tarnhill</h1>
+        <svg class="sync tr" viewBox="0 0 120 14" aria-hidden="true"><path d="M0 11 H16 V3 H26 V11 H56 V3 H66 V11 H120"/></svg>
+        <p class="lede">A studio picture that rolled every few minutes, an engineer with a waveform monitor, and a regulator that was lying about its voltage.</p>
+      </section>
+
+      <section class="wrap note-grid">
+        <aside class="rail" aria-label="Note details">
+          <dl>
+            <dt>Filed</dt><dd>14 March 2026</dd>
+            <dt>Engineer</dt><dd>Idris Marchetti</dd>
+            <dt>Site</dt><dd>Wend Valley Television, Studio B</dd>
+            <dt>Instruments</dt><dd>WM-410, VS-12, SPG-9</dd>
+            <dt>Reading time</dt><dd>5 minutes</dd>
+          </dl>
+          <span class="stamp">Field copy<small>FN-0314</small></span>
+        </aside>
+
+        <article class="note-body">
+          <h2><span class="no">01</span>The call</h2>
+          <p>The station phoned at 21:40. Studio B was live at 22:00 with the evening bulletin, and for two evenings the picture had rolled upward, one clean frame at a time, every few minutes. It had never rolled during rehearsal. It only rolled when the bulletin was on air.</p>
+
+          <h2><span class="no">02</span>What the waveform showed</h2>
+          <p>We put the WM-410 on line 21 of the studio feed and watched sync. The tip should sit 300 mV below blanking. It sat there, and then, once a minute, it sagged to 262 mV and the receiving monitor lost hold. Something was moving the sync level in step with the studio.</p>
+          <blockquote class="pull">A picture rolls because two clocks have stopped agreeing. Everything else is symptoms.</blockquote>
+          <figure class="win fig-win">
+            <svg viewBox="0 0 640 300" role="img" aria-label="One line of composite video: the front porch, a sync tip dropping below blanking, the back porch carrying a short burst of colour reference, and the active picture rising as a staircase.">
+              <path class="blank" d="M0 190 H640"/>
+              <g class="tr">
+                <path d="M0 190 H40 V252 H92 V190 H150 M600 190 H640"/>
+                <path class="burst" d="M104 190 q4 -16 8 0 t8 0 t8 0 t8 0 t8 0"/>
+                <path d="M150 190 V150 H235 V125 H320 V100 H405 V75 H490 V50 H600 V190"/>
+              </g>
+              <g class="read">
+                <text x="66" y="276" text-anchor="middle">sync tip</text>
+                <text x="125" y="170" text-anchor="middle">burst</text>
+                <text x="20" y="176">front porch</text>
+                <text x="375" y="32" text-anchor="middle">active picture</text>
+                <text x="634" y="208" text-anchor="end">blanking level</text>
+                <text x="10" y="292">One line = 64 &micro;s</text>
+              </g>
+            </svg>
+            <figcaption>Fig. 1 &mdash; One line of composite video. The tip we watched sagging is the lowest step on the left.</figcaption>
+          </figure>
+
+          <h2><span class="no">03</span>The fix</h2>
+          <p>The sync generator's reference regulator shared a supply rail with the studio's lift motor. Each time the motor started, a worn electrolytic let the rail ripple, and the oscillator wandered. We swapped the capacitor, split the rail, left the SPG-9 on the bench as a temporary reference and let it soak for two hours.</p>
+          <p>At 01:15 the vectorscope showed burst phase holding to a third of a degree. The picture had relocked, and it stayed that way through the whole next bulletin.</p>
+
+          <details class="disc">
+            <summary>Measurements taken on site</summary>
+            <div class="disc-body">
+              <table class="spec">
+                <caption class="sr">Readings before and after the repair</caption>
+                <thead><tr><th scope="col">Reading</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Sync tip level</th><td>262 mV</td><td>300 mV</td></tr>
+                  <tr><th scope="row">Burst amplitude</th><td>284 mV</td><td>300 mV</td></tr>
+                  <tr><th scope="row">Reference drift</th><td>4.2 ppm</td><td>0.1 ppm</td></tr>
+                  <tr><th scope="row">Supply ripple</th><td>180 mV</td><td>4 mV</td></tr>
+                  <tr><th scope="row">Burst phase error</th><td>2.8&deg;</td><td>0.3&deg;</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+        </article>
+      </section>
+    </div>
+  </template>
+
+  <!-- 4. Table and form -->
+  <template data-page="booking" data-title="Book a slot">
+    <div class="page">
+      <section class="wrap page-head">
+        <p class="kicker">Line-up slots &middot; seventy-five minutes on the bench</p>
+        <h1>Book a line-up slot</h1>
+        <svg class="sync tr" viewBox="0 0 120 14" aria-hidden="true"><path d="M0 11 H16 V3 H26 V11 H56 V3 H66 V11 H120"/></svg>
+        <p class="lede">Bring a monitor, a generator or a fault. An engineer will align it against the reference and send you off with the numbers.</p>
+      </section>
+
+      <section class="wrap book-grid">
+        <div class="slot-block">
+          <h2>Thursday 17 December</h2>
+          <table class="slots">
+            <caption class="sr">Line-up slots for Thursday 17 December</caption>
+            <thead><tr><th scope="col">Time</th><th scope="col">Bench</th><th scope="col">Engineer</th><th scope="col">Status</th></tr></thead>
+            <tbody>
+              <tr><th scope="row" data-label="Time">08:30</th><td data-label="Bench">Bench 1</td><td data-label="Engineer">A. Halloran</td><td data-label="Status"><span class="chip booked">Booked</span></td></tr>
+              <tr><th scope="row" data-label="Time">09:45</th><td data-label="Bench">Bench 2</td><td data-label="Engineer">M. Sethi</td><td data-label="Status"><span class="chip free">Free</span></td></tr>
+              <tr><th scope="row" data-label="Time">11:00</th><td data-label="Bench">Bench 1</td><td data-label="Engineer">A. Halloran</td><td data-label="Status"><span class="chip free">Free</span></td></tr>
+              <tr><th scope="row" data-label="Time">12:15</th><td data-label="Bench">Bench 3</td><td data-label="Engineer">J. Brandt</td><td data-label="Status"><span class="chip held">Held</span></td></tr>
+              <tr><th scope="row" data-label="Time">13:30</th><td data-label="Bench">Bench 2</td><td data-label="Engineer">M. Sethi</td><td data-label="Status"><span class="chip booked">Booked</span></td></tr>
+              <tr><th scope="row" data-label="Time">14:45</th><td data-label="Bench">Bench 3</td><td data-label="Engineer">J. Brandt</td><td data-label="Status"><span class="chip free">Free</span></td></tr>
+              <tr><th scope="row" data-label="Time">16:00</th><td data-label="Bench">Bench 1</td><td data-label="Engineer">K. Ilves</td><td data-label="Status"><span class="chip free">Free</span></td></tr>
+              <tr><th scope="row" data-label="Time">17:15</th><td data-label="Bench">Bench 2</td><td data-label="Engineer">K. Ilves</td><td data-label="Status"><span class="chip booked">Booked</span></td></tr>
+            </tbody>
+          </table>
+          <span class="stamp">Held slots release after 24 h<small>No deposit</small></span>
+        </div>
+
+        <form class="slotform" onsubmit="event.preventDefault()">
+          <h2>Request a slot</h2>
+          <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" type="text" autocomplete="name"></div>
+          <div class="field"><label for="f-station">Station</label><input id="f-station" name="station" type="text" autocomplete="organization"></div>
+          <div class="field"><label for="f-inst">Instrument</label>
+            <select id="f-inst" name="instrument">
+              <option>Waveform monitor WM-410</option>
+              <option>Vectorscope VS-12</option>
+              <option>Sync generator SPG-9</option>
+              <option>17-inch line monitor LM-17</option>
+              <option>Test signal generator TSG-3</option>
+              <option>Delay line DL-64</option>
+              <option>Distribution amplifier DA-6</option>
+              <option>Time-base corrector TBC-2</option>
+              <option>Something of your own</option>
+            </select>
+          </div>
+          <div class="field"><label for="f-date">Preferred date</label><input id="f-date" name="date" type="date" value="2026-12-17"></div>
+          <div class="field wide"><label for="f-fault">Describe the fault</label><textarea id="f-fault" name="fault" rows="4"></textarea></div>
+          <div class="field wide check"><input id="f-courier" name="courier" type="checkbox"><label for="f-courier">Collect the instrument from our station by courier</label></div>
+          <button class="btn" type="submit">Request the slot</button>
+        </form>
+      </section>
+
+      <section class="wrap">
+        <details class="disc">
+          <summary>What to bring to the bench</summary>
+          <div class="disc-body">
+            <ul>
+              <li>The instrument, its power lead and any probes or cables you used with it.</li>
+              <li>Its last calibration certificate, if you still have one.</li>
+              <li>A note of when the fault shows up: at switch-on, when warm, or only on air.</li>
+              <li>A photo or a scope trace of the fault, which saves us twenty minutes.</li>
+            </ul>
+          </div>
+        </details>
+      </section>
+    </div>
+  </template>
+
+  <script src="../registry.js"></script>
+  <script src="../../shared/transit.js"></script>
+  <script src="transition.js"></script>
+</body>
+</html>

@@ -43,7 +43,7 @@ Motifs and what they mean:
 
 ## Mechanism
 `dom`, because the old page must be cut into many pieces that move independently, which a `vt` snapshot cannot do. `prepare(ctx)`: clone the ghost's inner element 24 times (16 below 600 px width), each in a wrapper with `clip-path: inset(top% 0 bottom% 0)` for its band and `transform-origin` on the band centre. Each wrapper also holds two glow children (`--flash`, `--p7`) that cover the band. Also append the tube layer and two grating layers to `body`. Animate in `animate(ctx)` with WAAPI, return `Promise.all(finished)`.
-- Per band wrapper (24): `transform` (translateX plus scaleY) and `opacity`, one animation of 760 ms with delay 0-240 ms. Offsets and delays come from a seeded list (fixed LCG seed) so every run and frame capture is identical.
+- Per band wrapper (24): `transform` (translateX plus scaleY) and `opacity`, one animation spanning the whole 1000 ms with its own keyframe offsets (hold, slide, collapse, decay); the delay 0-240 ms shifts the slide and collapse offsets. Offsets and delays come from a seeded list (fixed LCG seed) so every run and frame capture is identical.
 - Glow `--p7` (24): `opacity` 0 to 1 over the collapse. Glow `--flash` (24): `opacity` 0, 1, 0 across about 110 ms. 72 animations on the bands.
 - Outlet (1): `opacity`, `transform` (ringing) and `mask-image` through a registered `@property --lw` (length), with `repeating-linear-gradient(#000 0 var(--lw), transparent var(--lw) 8px)`.
 - Tube (1): `opacity`. Gratings (2): `transform` and `opacity`. Lamp (1): a CSS keyframe on `html[data-transit="run"]`.
