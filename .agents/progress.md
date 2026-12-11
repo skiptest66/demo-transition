@@ -8,9 +8,11 @@ Done this session (branch `demo-transition`):
 - For each theme, `npm run verify -- NN` passed and the orchestrator viewed `sheet.png`. No engine gaps were found in `dom` mode.
 - The owner chose to stop after 07; 08–10 come later.
 - 2026-12-11: 08 Relock built (one implementer, ~129k tokens, 9 min); verify re-run by the orchestrator, sheet viewed.
+- 2026-12-11 process review. Build agents 01–08 average 670 s: ~56% design + writing index.html before the first Write, ~13% writing the other files, ~31% test/fix/report. Waste: ad-hoc probe scripts (02 +9 min, 07 +2.5 min), reading `scripts/` (7 of 8 agents), the orchestrator rerunning verify. Changes: frames.mjs fails on 390 px horizontal overflow (first and target page); THEME_GUIDE lists "What verify fails on"; build.md forbids reading `scripts/` and writing probes; AGENTS.md Record step reruns verify only if code is newer than preview.png.
+- Full `npm run verify` 2026-12-11 (5 min 40 s): 01–08 PASS; 00 FAIL "mobile: first page 41 px wider than 390", a real transient: the `.stamp` entrance uses `scale(1.6)` (theme.css:238) for ~0.9 s. Fix in Session E (e.g. `overflow-x: clip` on `.stamps`).
 - Status: 00–08 `built`; 09–10 `approved`.
 In progress: none.
-Next step: build 09 Selvedge. Send `docs/prompts/build.md` to one fresh `implementer` (effort high) with the review notes below, view `sheet.png`, set `status: 'built'` in `themes/registry.js` and `docs/THEMES.md`, and commit. Then do 10 the same way, then Session E (hub and polish).
+Next step: build 09 Selvedge. Send `docs/prompts/build.md` to one fresh `implementer` (effort high) with the review notes below, view `sheet.png`, set `status: 'built'` in `themes/registry.js` and `docs/THEMES.md`, and commit. Compare its time and tokens with the review table. Then do 10 the same way, then Session E (hub and polish).
 Waiting on: nothing.
 Verify: `cd demo-transition && npm run verify -- NN` for one theme, or `npm run verify` for all of them. Briefs only: `npm run check`.
 Review notes to append to every build prompt (up to 5 lines):
@@ -28,5 +30,5 @@ Notes and nits for Session E:
 - 07: mid-transition the phone shows about 80% pale sky, one pulse per transition. 01 and 07 clones restart ambient loops.
 - A sheet frame can rarely land late after one slow screenshot (seen once on 04 mobile). Rerun verify before blaming the theme.
 - Google Fonts are sometimes offline during verify, so sheets show the fallback fonts.
-- Full `npm run verify` (all themes, including 00) has not been run since the frame-sampler change. Only Edge headless has been tried, not Chrome or a real GPU.
+- Only Edge headless has been tried, not Chrome or a real GPU.
 - Each build agent costs about 125–175k tokens and 8–18 min. Run one agent at a time (the owner's subscription limit).

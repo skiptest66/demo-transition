@@ -56,7 +56,7 @@ To look at a theme by hand, double-click `themes/NN-slug/index.html`. No server 
 1. **Brief.** A fresh agent receives [docs/prompts/brief.md](docs/prompts/brief.md) plus one seed and writes only `BRIEF.md`.
 2. **Review.** The orchestrator checks the 10 briefs for overlap. The owner approves.
 3. **Build.** A fresh agent receives [docs/prompts/build.md](docs/prompts/build.md). It implements the brief, runs `npm run verify -- NN`, and looks at `sheet.png` (at most 3 fix rounds).
-4. **Record.** The orchestrator views the sheet, sets `status: 'built'` in the registry and updates [docs/THEMES.md](docs/THEMES.md).
+4. **Record.** The orchestrator reruns `npm run verify -- NN` only if a theme file other than `BRIEF.md` is newer than `preview.png` (`find themes/NN-* -newer themes/NN-*/preview.png ! -name BRIEF.md ! -name preview.png`); otherwise it runs `npm run check -- NN`. Then it views the sheet, sets `status: 'built'` in the registry and updates [docs/THEMES.md](docs/THEMES.md).
 
 ## Done means
 

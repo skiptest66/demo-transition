@@ -159,7 +159,13 @@ for (const t of themes) {
       await step('mobile', async () => {
         const page = await open(url('rate=0.1'), fails, { viewport: { width: 390, height: 844 }, init: watch });
         await ready(page);
+        const overflow = async (label) => {
+          const extra = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+          if (extra > 0) fails.add(`mobile: ${label} page ${extra} px wider than 390`);
+        };
+        await overflow('first');
         const frames = await play(page, target, false);
+        await overflow('target');
         mobile = at(frames, 0.5);
         writeFileSync(join(out, 'm.png'), mobile);
       });

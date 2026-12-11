@@ -47,6 +47,8 @@ Do not touch `shared/`, `scripts/`, `themes/registry.js`, docs or other themes.
 - No `setTimeout` or `setInterval` in `transition.js`.
 - The only external resource is Google Fonts (at most 2 families).
 - Style page content with classes, not `[data-outlet]` descendant selectors.
+- Do not read `scripts/`. "What verify fails on" in `THEME_GUIDE.md` lists every check.
+- Do not write probe or benchmark scripts. If you suspect jank or overflow that verify and the sheet do not show, write it in NOTES.
 
 ## Verify
 

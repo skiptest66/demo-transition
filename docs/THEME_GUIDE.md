@@ -49,6 +49,13 @@ Use `animation-delay` in CSS, `delay` in WAAPI, or `await anim.finished` between
 - **Reduced motion:** in Chrome DevTools, open the *Rendering* panel and set *Emulate CSS prefers-reduced-motion*.
 - **Capture frames:** `npm run verify -- NN` writes `test-results/frames/<dir>/sheet.png`, a contact sheet of the transition from 0% to 100%, plus a phone frame and a mid-transition frame of the `?vt=0` fallback. Look at the sheet, not the single frames.
 
+### What verify fails on
+
+This list is the contract; you do not need to read `scripts/`.
+
+- **check:** a missing theme file or `preview.png`; a BRIEF.md without its template headings; fewer than 4 `<template data-page>` pages or duplicate slugs; a `#/slug` link that matches no page; `index.html` not loading `../../shared/hud.css`, `../registry.js`, `../../shared/transit.js` and the theme files; any external URL other than Google Fonts; more than 2 font families or a missing `display=swap`; code files over 100 KB in total; no `prefers-reduced-motion` rule; `setTimeout`/`setInterval` in `transition.js` or an inline script; a descendant selector after `[data-outlet]`; broken doc links.
+- **frames:** console or page errors (font loading errors are ignored); `html[data-transit]` not appearing within 1 s or the transition not ending; the ghost still present afterwards; the outlet not on the target page; leftover `<html>` attributes or style, `<body>` children or class, or outlet style; blank frames; `data-dir` never becoming `back`; at 390 px, the first or the target page being wider than the viewport.
+
 ## BRIEF template
 
 `check.mjs` requires these headings, spelled exactly like this. Keep the brief under 150 lines.
