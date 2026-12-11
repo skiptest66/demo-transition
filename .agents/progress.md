@@ -9,12 +9,12 @@ Done this session (branch `demo-transition`):
 - The owner chose to stop after 07; 08–10 come later.
 - 2026-12-11: 08 Relock built (one implementer, ~129k tokens, 9 min); verify re-run by the orchestrator, sheet viewed.
 - 2026-12-11 process review. Build agents 01–08 average 670 s: ~56% design + writing index.html before the first Write, ~13% writing the other files, ~31% test/fix/report. Waste: ad-hoc probe scripts (02 +9 min, 07 +2.5 min), reading `scripts/` (7 of 8 agents), the orchestrator rerunning verify. Changes: frames.mjs fails on 390 px horizontal overflow (first and target page); THEME_GUIDE lists "What verify fails on"; build.md forbids reading `scripts/` and writing probes; AGENTS.md Record step reruns verify only if code is newer than preview.png.
-- Full `npm run verify` 2026-12-11 (5 min 40 s): 01–08 PASS; 00 FAIL "mobile: first page 41 px wider than 390", a real transient: the `.stamp` entrance uses `scale(1.6)` (theme.css:238) for ~0.9 s. Fix in Session E (e.g. `overflow-x: clip` on `.stamps`).
+- Full `npm run verify` 2026-12-11 (5 min 40 s): 01–08 PASS; 00 FAIL "mobile: first page 41 px wider than 390", a real transient: the `.stamp` entrance uses `scale(1.6)` (theme.css:238) for ~0.9 s. Fixed 2026-12-11: `overflow-x: clip` on `.sheet`; `verify -- 00` PASS.
 - 09 Selvedge built under the new workflow: 515 s (vs 670 s average), 120k tokens, 17 tool calls, 1 verify run, no `scripts/` reads, no probes. Orchestrator skipped the verify rerun (no code newer than preview.png) and ran check only.
 - 10 Baukasten built: 695 s, 139k tokens, 14 tool calls, 2 verify runs (the 2nd after a BRIEF edit), no `scripts/` reads, no probes. Check only on record; sheet viewed.
 - Status: 00–10 all `built`.
 In progress: none.
-Next step: Session E (hub and polish, see the plan). Start with the Session E notes below, then run a full `npm run verify` (00 fails the 390 px overflow check until it is fixed).
+Next step: Session E (hub and polish, see the plan). Start with the Session E notes below, then run a full `npm run verify`.
 Waiting on: nothing.
 Verify: `cd demo-transition && npm run verify -- NN` for one theme, or `npm run verify` for all of them. Briefs only: `npm run check`.
 Review notes to append to every build prompt (up to 5 lines):

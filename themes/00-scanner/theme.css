@@ -136,6 +136,7 @@ svg .tx.mid { text-anchor: middle; }
   background-size: 40px 40px, 40px 40px, 8px 8px, 8px 8px;
   box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.7);
   isolation: isolate;
+  overflow-x: clip; /* the stamp-in scale(1.6) would widen a 390 px page for ~0.9 s */
 }
 
 .sheet-in { position: relative; padding: clamp(18px, 4.5vw, 60px); }
