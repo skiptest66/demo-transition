@@ -1,0 +1,63 @@
+/* Weave transition: the old page is cut into warp pieces, the new page into weft pieces (see transition.js).
+   Needs a persistent header with z-index above 50 and a full-width <main data-outlet> under it.
+   Custom properties: --weave-shade (thread-line colour), --weave-gap (colour behind the hairlines). */
+:root {
+  --weave-shade: rgba(42, 28, 22, 0.35);
+  --weave-gap: transparent;
+}
+
+/* The ghost stays see-through: the gaps between warp pieces show the real new page. */
+[data-transit-ghost] {
+  overflow: hidden;
+  background: var(--weave-gap);
+}
+
+.wv-warp,
+.wv-weft,
+.wv-shade {
+  position: absolute;
+  overflow: hidden;
+}
+
+/* Weft pieces are static windows; the page inside them moves. The mask decides over or under. */
+.wv-row {
+  -webkit-mask-image: linear-gradient(90deg, #000 50%, transparent 50%);
+  mask-image: linear-gradient(90deg, #000 50%, transparent 50%);
+  -webkit-mask-size: calc(var(--cw) * 2) 100%;
+  mask-size: calc(var(--cw) * 2) 100%;
+  -webkit-mask-position: var(--shift, 0px) 0;
+  mask-position: var(--shift, 0px) 0;
+}
+
+.wv-col {
+  -webkit-mask-image: linear-gradient(180deg, #000 50%, transparent 50%);
+  mask-image: linear-gradient(180deg, #000 50%, transparent 50%);
+  -webkit-mask-size: 100% calc(var(--rh) * 2);
+  mask-size: 100% calc(var(--rh) * 2);
+  -webkit-mask-position: 0 var(--shift, 0px);
+  mask-position: 0 var(--shift, 0px);
+}
+
+/* Thread lines and a soft shade over the whole cloth. */
+.wv-shade {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  opacity: 0;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(90deg, var(--weave-shade) 0 1px, transparent 1px 7px),
+    repeating-linear-gradient(0deg, var(--weave-shade) 0 1px, transparent 1px 7px),
+    rgba(42, 28, 22, 0.1);
+}
+
+html[data-transit] .wv-warp,
+html[data-transit] .wv-weft > * {
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-transit-ghost] {
+    display: none;
+  }
+}

@@ -98,7 +98,7 @@ window.THEMES = [
     axis: 'Interlaced strips, warp and weft: the new page is woven in',
     tagline: 'A loom house whose pages are woven through each other, over and under.',
     palette: ['#e6c4b6', '#2a1c16', '#e8613a', '#7d8a22', '#5d2744'],
-    status: 'approved',
+    status: 'built',
   },
   {
     id: '10',

@@ -10,9 +10,10 @@ Done this session (branch `demo-transition`):
 - 2026-12-11: 08 Relock built (one implementer, ~129k tokens, 9 min); verify re-run by the orchestrator, sheet viewed.
 - 2026-12-11 process review. Build agents 01–08 average 670 s: ~56% design + writing index.html before the first Write, ~13% writing the other files, ~31% test/fix/report. Waste: ad-hoc probe scripts (02 +9 min, 07 +2.5 min), reading `scripts/` (7 of 8 agents), the orchestrator rerunning verify. Changes: frames.mjs fails on 390 px horizontal overflow (first and target page); THEME_GUIDE lists "What verify fails on"; build.md forbids reading `scripts/` and writing probes; AGENTS.md Record step reruns verify only if code is newer than preview.png.
 - Full `npm run verify` 2026-12-11 (5 min 40 s): 01–08 PASS; 00 FAIL "mobile: first page 41 px wider than 390", a real transient: the `.stamp` entrance uses `scale(1.6)` (theme.css:238) for ~0.9 s. Fix in Session E (e.g. `overflow-x: clip` on `.stamps`).
-- Status: 00–08 `built`; 09–10 `approved`.
+- 09 Selvedge built under the new workflow: 515 s (vs 670 s average), 120k tokens, 17 tool calls, 1 verify run, no `scripts/` reads, no probes. Orchestrator skipped the verify rerun (no code newer than preview.png) and ran check only.
+- Status: 00–09 `built`; 10 `approved`.
 In progress: none.
-Next step: build 09 Selvedge. Send `docs/prompts/build.md` to one fresh `implementer` (effort high) with the review notes below, view `sheet.png`, set `status: 'built'` in `themes/registry.js` and `docs/THEMES.md`, and commit. Compare its time and tokens with the review table. Then do 10 the same way, then Session E (hub and polish).
+Next step: build 10. Send `docs/prompts/build.md` to one fresh `implementer` (effort high) with the review notes below, view `sheet.png`, set `status: 'built'` in `themes/registry.js` and `docs/THEMES.md`, and commit. Compare its time and tokens with the review table. Then do 10 the same way, then Session E (hub and polish).
 Waiting on: nothing.
 Verify: `cd demo-transition && npm run verify -- NN` for one theme, or `npm run verify` for all of them. Briefs only: `npm run check`.
 Review notes to append to every build prompt (up to 5 lines):
@@ -26,6 +27,7 @@ Review notes to append to every build prompt (up to 5 lines):
 - 10: 28 block clones; drop ambient animations in the clones.
 Notes and nits for Session E:
 - 06: pink display text over yellow overprints at about 2.9:1, under 3:1.
+- 09: the `.wv-shade` thread mesh is dense at the poster frame; lower the `--weave-shade` alpha if it looks busy.
 - 08: flash safety checked by design only (each band flashes once ~110 ms, never red); the 40% frame swings large areas dark→lime→dark once per transition. 16-band timing at 390 px seen only in the sheet frame.
 - 07: mid-transition the phone shows about 80% pale sky, one pulse per transition. 01 and 07 clones restart ambient loops.
 - A sheet frame can rarely land late after one slow screenshot (seen once on 04 mobile). Rerun verify before blaming the theme.

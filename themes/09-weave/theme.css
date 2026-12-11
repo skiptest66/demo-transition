@@ -1,0 +1,208 @@
+/* Hollin Brae Loom House: dye-pot palette, tartan and weaving-draft motifs. */
+:root {
+  --clay: #e6c4b6;
+  --linen: #f6efe4;
+  --cutch: #2a1c16;
+  --madder: #e8613a;
+  --fustic: #7d8a22;
+  --lac: #5d2744;
+  --serif: 'Young Serif', Georgia, Cambria, serif;
+  --sans: 'Karla', 'Segoe UI', Arial, sans-serif;
+  --mast: 66px;
+  /* Kell Burn half sett: one pixel per thread, mirrored at the madder pivot (92 ends). */
+  --stops: var(--lac) 0 18px, var(--linen) 18px 22px, var(--fustic) 22px 40px, var(--cutch) 40px 44px,
+    var(--madder) 44px 48px, var(--cutch) 48px 52px, var(--fustic) 52px 70px, var(--linen) 70px 74px, var(--lac) 74px 92px;
+  --hud-bg: var(--cutch);
+  --hud-fg: var(--linen);
+  --hud-accent: var(--madder);
+  --hud-font: var(--sans);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--clay);
+  color: var(--cutch);
+  font: 400 17px/1.6 var(--sans);
+  overflow-x: hidden;
+}
+
+a { color: var(--lac); text-underline-offset: 3px; }
+a:hover { color: var(--madder); }
+:focus-visible { outline: 3px solid var(--lac); outline-offset: 3px; }
+
+/* Masthead and selvedge: the one fixed edge of the cloth. */
+.masthead { position: sticky; top: 0; z-index: 200; background: var(--cutch); color: var(--linen); overflow: hidden; }
+.masthead :focus-visible { outline-color: var(--madder); }
+.bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 24px; padding: 10px 28px; }
+.brand { display: flex; align-items: center; gap: 12px; color: var(--linen); text-decoration: none; font: 400 1.3rem/1 var(--serif); }
+.brand em { display: block; margin-top: 5px; color: var(--madder); font: 600 0.72rem/1 var(--sans); letter-spacing: 0.16em; text-transform: uppercase; }
+.masthead nav { display: flex; flex-wrap: wrap; gap: 4px; }
+.masthead nav a { padding: 8px 12px; color: var(--linen); font-weight: 600; font-size: 0.95rem; text-decoration: none; border-bottom: 3px solid transparent; }
+.masthead nav a:hover { color: var(--madder); }
+.masthead nav a[aria-current="page"] { border-bottom-color: var(--madder); }
+.selvedge { height: 6px; background: repeating-linear-gradient(90deg, var(--cutch) 0 8px, var(--madder) 8px 14px, var(--linen) 14px 20px); }
+.shuttle { position: absolute; left: 0; bottom: 6px; animation: drift 16s linear infinite; }
+@keyframes drift { from { transform: translateX(-40px); } to { transform: translateX(100vw); } }
+
+/* The outlet is the cloth: a faint 12 x 8 plain-weave checker, the same grid the transition cuts. */
+.cloth {
+  min-height: calc(100vh - var(--mast));
+  background: conic-gradient(rgba(42, 28, 22, 0.05) 25%, transparent 0 50%, rgba(42, 28, 22, 0.05) 0 75%, transparent 0) 0 0 / calc(100vw / 6) calc((100vh - var(--mast)) / 4);
+  background-color: var(--clay);
+}
+
+.page { display: grid; gap: 46px; max-width: 1120px; margin: 0 auto; padding: 40px 28px 120px; }
+.blk { position: relative; }
+
+/* Tartan sett frames every h1; cross-stitch underlines it. */
+.title { margin: 0 0 18px; color: var(--lac); font: 400 clamp(2.1rem, 5.2vw, 3.8rem)/1.06 var(--serif); letter-spacing: -0.01em; }
+.title::before {
+  content: ''; display: block; height: 14px; margin-bottom: 18px;
+  background: repeating-linear-gradient(0deg, rgba(42, 28, 22, 0.28) 0 2px, transparent 2px 5px), repeating-linear-gradient(90deg, var(--stops));
+}
+.title::after, .xs li::before, .disc summary::before {
+  content: ''; display: block;
+  background:
+    linear-gradient(45deg, transparent 40%, var(--xc, var(--madder)) 40% 60%, transparent 60%) 0 0 / 12px 12px,
+    linear-gradient(-45deg, transparent 40%, var(--xc, var(--madder)) 40% 60%, transparent 60%) 0 0 / 12px 12px;
+}
+.title::after { width: min(264px, 70%); height: 12px; margin-top: 14px; transform-origin: left; animation: sew 400ms cubic-bezier(0.5, 0, 0.2, 1) both; }
+.blk::before {
+  content: ''; position: absolute; left: 0; right: 0; top: -24px; height: 3px; transform-origin: left;
+  background: repeating-linear-gradient(90deg, var(--lac) 0 8px, transparent 8px 13px);
+  animation: sew 400ms cubic-bezier(0.5, 0, 0.2, 1) both; animation-delay: calc(var(--n, 0) * 40ms);
+}
+.page > .blk:first-child::before { display: none; }
+.page > .blk:nth-child(2) { --n: 1; }
+.page > .blk:nth-child(3) { --n: 2; }
+.page > .blk:nth-child(4) { --n: 3; }
+@keyframes sew { from { transform: scaleX(0); } }
+/* While the weave runs, the real page and the weft clones wait unsewn; the warp clone keeps its stitches. */
+html[data-transit="run"] .title::after, html[data-transit="run"] .blk::before { animation: none; transform: scaleX(0); }
+html[data-transit="run"] .wv-warp .title::after, html[data-transit="run"] .wv-warp .blk::before { transform: none; }
+
+.eyebrow { margin: 0 0 8px; font-weight: 700; font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; }
+.lede { max-width: 58ch; margin: 0 0 20px; font-size: 1.15rem; }
+h2 { margin: 0 0 8px; color: var(--lac); font: 400 1.6rem/1.2 var(--serif); }
+
+.btn { display: inline-block; margin: 0 12px 10px 0; padding: 12px 20px; border: 2px solid var(--cutch); background: var(--cutch); color: var(--linen); font: 700 1rem var(--sans); text-decoration: none; cursor: pointer; box-shadow: 4px 4px 0 var(--madder); transition: transform 0.15s, box-shadow 0.15s; }
+.btn:hover { color: var(--linen); transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--madder); }
+.btn.alt { background: var(--linen); color: var(--cutch); }
+.btn.alt:hover { color: var(--cutch); }
+
+/* Tartan: warp stripes with the same sequence crossing as weft at 85%, multiplied. */
+.tt { position: relative; background: repeating-linear-gradient(90deg, var(--stops)); }
+.tt::after { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(0deg, var(--stops)); opacity: 0.85; mix-blend-mode: multiply; }
+.p-van { --stops: var(--cutch) 0 20px, var(--madder) 20px 26px, var(--cutch) 26px 30px, var(--linen) 30px 34px, var(--lac) 34px 56px, var(--cutch) 56px 60px; }
+
+/* Home */
+.hero { display: grid; grid-template-columns: 1.15fr 1fr; gap: 40px; align-items: center; }
+.swatch-fig { margin: 0; }
+.tartan { width: min(360px, 100%); aspect-ratio: 1; border: 3px solid var(--cutch); box-shadow: 6px 6px 0 var(--cutch); }
+.swatch-fig figcaption { max-width: 360px; margin-top: 14px; font-size: 0.9rem; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 8px 0 0; padding: 0; list-style: none; font-weight: 600; font-size: 0.88rem; }
+.legend i { display: inline-block; width: 12px; height: 12px; margin-right: 6px; background: var(--c); border: 1px solid var(--cutch); vertical-align: -1px; }
+.month { display: grid; grid-template-columns: 220px 1fr; gap: 28px; align-items: center; padding: 22px; background: var(--linen); border: 2px solid var(--cutch); box-shadow: 6px 6px 0 var(--lac); }
+.month p { margin: 0 0 10px; }
+.mini { aspect-ratio: 4 / 3; border: 2px solid var(--cutch); }
+
+/* Disclosure */
+.disc { background: var(--linen); border: 2px solid var(--cutch); box-shadow: 5px 5px 0 var(--cutch); }
+.disc summary { display: flex; align-items: center; gap: 12px; padding: 14px 18px; list-style: none; cursor: pointer; font-weight: 700; }
+.disc summary::-webkit-details-marker { display: none; }
+.disc summary::before { --xc: var(--lac); flex: none; width: 14px; height: 14px; background-size: 14px 14px; transition: transform 0.25s; }
+.disc[open] summary::before { transform: rotate(45deg); }
+.disc-body { display: flex; gap: 18px; align-items: flex-start; padding: 2px 18px 18px; }
+.disc-body p { margin: 0; max-width: 64ch; }
+/* Weaving draft: black and linen cells. */
+.draft4 { flex: none; width: 64px; height: 64px; border: 2px solid var(--cutch); background: conic-gradient(var(--cutch) 25%, var(--linen) 0 50%, var(--cutch) 0 75%, var(--linen) 0) 0 0 / 32px 32px; }
+
+/* Sett Book */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 26px 22px; }
+.card { padding: 14px 14px 18px; background: var(--linen); border: 2px solid var(--cutch); box-shadow: 5px 5px 0 var(--cutch); }
+.card:hover, .card:focus-within { box-shadow: 5px 5px 0 var(--madder); }
+.cs { position: relative; aspect-ratio: 4 / 3; margin-bottom: 12px; border: 2px solid var(--cutch); overflow: hidden; }
+.cs-face, .cs-draft { position: absolute; inset: 0; transition: opacity 0.3s; }
+.cs-draft { opacity: 0; }
+.card:hover .cs-draft, .card:focus-within .cs-draft { opacity: 1; }
+.card h2 { margin-bottom: 4px; font-size: 1.35rem; }
+.meta { margin: 0; font-weight: 600; font-size: 0.92rem; }
+.peek { margin: 8px 0 0; font-size: 0.9rem; opacity: 0; transition: opacity 0.3s; }
+.card:hover .peek, .card:focus-within .peek { opacity: 1; }
+.d-plain { background: conic-gradient(var(--cutch) 25%, var(--linen) 0 50%, var(--cutch) 0 75%, var(--linen) 0) 0 0 / 28px 28px; }
+.d-twill { background: repeating-linear-gradient(45deg, var(--cutch) 0 7px, var(--linen) 7px 21px); }
+.p-rav { background: linear-gradient(90deg, rgba(232, 97, 58, 0.6) 50%, transparent 0) 0 0 / 28px 28px, linear-gradient(rgba(232, 97, 58, 0.6) 50%, transparent 0) 0 0 / 28px 28px, var(--linen); }
+.p-mar, .mini { background: repeating-linear-gradient(0deg, transparent 0 22px, rgba(246, 239, 228, 0.5) 22px 27px), repeating-linear-gradient(90deg, var(--madder), var(--linen) 10px, var(--fustic) 19px, var(--linen) 29px, var(--madder) 38px); }
+.p-lar { background: repeating-linear-gradient(0deg, transparent 0 18px, rgba(246, 239, 228, 0.5) 18px 24px), repeating-linear-gradient(90deg, var(--lac), var(--linen) 12px, var(--fustic) 22px, var(--linen) 32px, var(--lac) 42px); }
+.p-dun { background: repeating-linear-gradient(45deg, var(--cutch) 0 3px, var(--clay) 3px 8px); }
+.p-her { background: repeating-radial-gradient(circle at 30% 130%, var(--lac) 0 3px, var(--linen) 3px 10px); }
+.p-cor { background: linear-gradient(45deg, var(--cutch) 25%, transparent 25% 75%, var(--cutch) 75%) 0 0 / 28px 28px, linear-gradient(45deg, var(--cutch) 25%, transparent 25% 75%, var(--cutch) 75%) 14px 14px / 28px 28px, var(--linen); }
+
+/* Article */
+.article { display: grid; grid-template-columns: 210px 1fr; gap: 40px; align-items: start; }
+.rail { position: sticky; top: calc(var(--mast) + 20px); padding: 16px; background: var(--linen); border: 2px solid var(--cutch); }
+.rail dl { margin: 0; }
+.rail dt { margin-top: 10px; color: var(--lac); font-weight: 700; font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; }
+.rail dt:first-child { margin-top: 0; }
+.rail dd { margin: 2px 0 0; font-size: 0.95rem; }
+.prose { max-width: 66ch; }
+.prose h2 { margin-top: 34px; }
+.prose h2:first-child { margin-top: 0; }
+.xs { margin: 0 0 8px; padding: 0; list-style: none; }
+.xs li { display: flex; gap: 12px; margin: 6px 0; }
+.xs li::before { --xc: var(--lac); flex: none; width: 12px; height: 12px; margin-top: 7px; }
+.fig { margin: 22px 0; padding: 18px; background: var(--linen); border: 2px solid var(--cutch); }
+.fig svg { display: block; width: min(100%, 360px); margin: 0 auto; }
+.fig figcaption { margin-top: 12px; font-size: 0.9rem; }
+.gf rect { fill: var(--linen); stroke: var(--cutch); stroke-width: 1.5; }
+.gc, .gd { fill: var(--cutch); }
+.gd { fill: var(--lac); }
+.pull { margin: 28px 0; padding: 4px 0 4px 22px; border-left: 10px solid; border-image: repeating-linear-gradient(180deg, var(--stops)) 1; color: var(--lac); font: 400 1.7rem/1.3 var(--serif); }
+.prose .disc { margin-top: 26px; }
+
+/* Commission */
+.split { display: grid; grid-template-columns: 1fr 1.25fr; gap: 36px; align-items: start; }
+.form { display: grid; gap: 14px; }
+.form label { display: grid; gap: 5px; font-weight: 700; font-size: 0.92rem; }
+.form input, .form select, .form textarea { width: 100%; padding: 10px 12px; border: 2px solid var(--cutch); border-radius: 0; background: var(--linen); color: var(--cutch); font: 400 1rem var(--sans); }
+.form .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.form .btn { justify-self: start; }
+.sched { width: 100%; border-collapse: collapse; background: var(--linen); border: 2px solid var(--cutch); }
+.sched caption { padding-bottom: 8px; text-align: left; font: 400 1.2rem var(--serif); color: var(--lac); }
+.sched th, .sched td { padding: 10px 12px; text-align: left; border-bottom: 1px solid rgba(42, 28, 22, 0.25); font-size: 0.95rem; }
+.sched thead th { background: var(--cutch); color: var(--linen); font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; }
+.sched tbody th { font-weight: 700; }
+
+@media (max-width: 900px) {
+  .hero, .article, .split { grid-template-columns: 1fr; }
+  .rail { position: static; }
+}
+@media (max-width: 640px) {
+  :root { --mast: 100px; }
+  body { font-size: 16px; }
+  .bar { padding: 8px 16px; }
+  .masthead nav { width: 100%; justify-content: space-between; }
+  .masthead nav a { padding: 6px 6px; font-size: 0.88rem; }
+  .page { padding: 28px 16px 120px; gap: 40px; }
+  .month { grid-template-columns: 1fr; padding: 16px; }
+  .disc-body { flex-direction: column; }
+  .pull { font-size: 1.35rem; }
+  .sched thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .sched tr { display: block; border-bottom: 3px solid var(--cutch); }
+  .sched th, .sched td { display: grid; grid-template-columns: 84px 1fr; gap: 8px; border-bottom: 0; }
+  .sched th::before, .sched td::before { content: attr(data-label); color: var(--lac); font-weight: 700; }
+}
+/* No hover on touch: the draft sits under each swatch. */
+@media (hover: none), (max-width: 640px) {
+  .cs { display: grid; gap: 8px; aspect-ratio: auto; border: 0; overflow: visible; }
+  .cs-face, .cs-draft { position: relative; height: 110px; opacity: 1; border: 2px solid var(--cutch); }
+  .peek { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shuttle { animation: none; transform: translateX(12vw); }
+  .title::after, .blk::before { animation: none; }
+  .btn, .disc summary::before, .cs-face, .cs-draft, .peek { transition: none; }
+}

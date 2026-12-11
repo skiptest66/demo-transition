@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hollin Brae Loom House</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Karla:wght@400;600;700&family=Young+Serif&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../shared/hud.css">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="transition.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="bar">
+      <a class="brand" href="#/home">
+        <svg viewBox="0 0 32 32" width="34" height="34" aria-hidden="true">
+          <path d="M6 3v26M12 3v26M18 3v26M24 3v26" stroke="#e6c4b6" stroke-width="2"/>
+          <path d="M2 9h28M2 21h28" stroke="#e8613a" stroke-width="3"/>
+          <path d="M12 9h6M6 21h6M18 21h6" stroke="#2a1c16" stroke-width="3"/>
+        </svg>
+        <span>Hollin Brae<em>Loom House</em></span>
+      </a>
+      <nav aria-label="Main">
+        <a href="#/home">Home</a>
+        <a href="#/setts">Sett Book</a>
+        <a href="#/draft">The Draft</a>
+        <a href="#/commission">Commission</a>
+      </nav>
+    </div>
+    <div class="selvedge" aria-hidden="true"></div>
+    <svg class="shuttle" viewBox="0 0 28 10" width="28" height="10" aria-hidden="true">
+      <path d="M1 5C6 0 22 0 27 5C22 10 6 10 1 5Z" fill="#e8613a"/>
+      <path d="M9 5h10" stroke="#f6efe4" stroke-width="2"/>
+    </svg>
+  </header>
+
+  <main class="cloth" data-outlet></main>
+
+  <!-- 1. Landing -->
+  <template data-page="home" data-title="Home">
+    <div class="page">
+      <section class="blk hero">
+        <div>
+          <p class="eyebrow">Hand-loom mill &middot; Ettrick Water, Scottish Borders</p>
+          <h1 class="title">Two threads, one argument.</h1>
+          <p class="lede">Every cloth begins as a quarrel between the warp, which hangs still, and the weft, which crosses it. We settle it one pick at a time on four hand looms, and we publish every pattern we have settled.</p>
+          <p class="actions">
+            <a class="btn" href="#/setts">Open the Sett Book</a>
+            <a class="btn alt" href="#/commission">Commission a length</a>
+          </p>
+        </div>
+        <figure class="swatch-fig">
+          <div class="tartan tt" role="img" aria-label="Swatch of Kell Burn tartan: wide plum bands, olive and linen lines, a thin madder pin-stripe at the pivot."></div>
+          <figcaption>Kell Burn, half sett mirrored at the madder pivot. One repeat is 92 ends.</figcaption>
+          <ul class="legend">
+            <li><i style="--c:var(--lac)"></i>Lac 18</li>
+            <li><i style="--c:var(--linen)"></i>Linen 4</li>
+            <li><i style="--c:var(--fustic)"></i>Fustic 18</li>
+            <li><i style="--c:var(--cutch)"></i>Cutch 4</li>
+            <li><i style="--c:var(--madder)"></i>Madder 4</li>
+          </ul>
+        </figure>
+      </section>
+
+      <section class="blk month">
+        <div class="mini p-mar" aria-hidden="true"></div>
+        <div>
+          <p class="eyebrow">Cloth of the month</p>
+          <h2>Marram Ikat, in madder and fustic</h2>
+          <p>The warp is tied and dyed before it ever reaches the loom, so the pattern drifts a few threads either way, like dune grass in a wind. No two metres of it match. Woven at 16 ends to the inch in 140 cm width.</p>
+          <p><a href="#/setts">See it in the Sett Book</a></p>
+        </div>
+      </section>
+
+      <details class="blk disc">
+        <summary>What is a sett?</summary>
+        <div class="disc-body">
+          <div class="draft4" aria-hidden="true"></div>
+          <p>The sett is the count and colour order of the warp: how many threads to the inch, and which colours in which run. A tartan is a sett repeated across the cloth and then crossed by the same sequence in the weft. Where two bands of one colour meet, the cloth turns dark. Where different colours meet, you get the third shade nobody dyed.</p>
+        </div>
+      </details>
+    </div>
+  </template>
+
+  <!-- 2. Collection -->
+  <template data-page="setts" data-title="Sett Book">
+    <div class="page">
+      <header class="blk">
+        <p class="eyebrow">Pattern library &middot; eight setts, all in production</p>
+        <h1 class="title">The Sett Book</h1>
+        <p class="lede">Every cloth we weave to order starts from one of these. Hover or focus a card to turn the swatch over and read its weaving draft.</p>
+      </header>
+
+      <div class="blk grid">
+        <article class="card" tabindex="0">
+          <div class="cs"><div class="cs-face tt"></div><div class="cs-draft d-plain"></div></div>
+          <h2>Kell Burn</h2>
+          <p class="meta">24 ends per inch &middot; plain weave</p>
+          <p class="peek">24 picks per inch. Over one, under one.</p>
+        </article>
+        <article class="card" tabindex="0">
+          <div class="cs"><div class="cs-face p-rav"></div><div class="cs-draft d-plain"></div></div>
+          <h2>Ravenscar Check</h2>
+          <p class="meta">20 ends per inch &middot; plain weave</p>
+          <p class="peek">20 picks per inch. Two threads dark, two light, both ways.</p>
+        </article>
+        <article class="card" tabindex="0">
+          <div class="cs"><div class="cs-face p-mar"></div><div class="cs-draft d-plain"></div></div>
+          <h2>Marram Ikat</h2>
+          <p class="meta">16 ends per inch &middot; plain weave, tied warp</p>
+          <p class="peek">14 picks per inch. Loose beat so the blur stays soft.</p>
+        </article>
+        <article class="card" tabindex="0">
+          <div class="cs"><div class="cs-face p-dun"></div><div class="cs-draft d-twill"></div></div>
+          <h2>Dunlin Twill</h2>
+          <p class="meta">28 ends per inch &middot; 2/2 twill</p>
+          <p class="peek">26 picks per inch. The diagonal steps one end each pick.</p>
+        </article>
+        <article class="card" tabindex="0">
+          <div class="cs"><div class="cs-face p-her"></div><div class="cs-draft d-twill"></div></div>
+          <h2>Heron Water</h2>
+          <p class="meta">22 ends per inch &middot; waved twill</p>
+          <p class="peek">22 picks per inch. The treadling reverses every 12 picks.</p>
+        </article>
+        <article class="card" tabindex="0">
+          <div class="cs"><div class="cs-face p-cor"></div><div class="cs-draft d-twill"></div></div>
+          <h2>Corbie Houndstooth</h2>
+          <p class="meta">26 ends per inch &middot; 2/2 twill</p>
+          <p class="peek">26 picks per inch. Four dark, four light, then the break.</p>
+        </article>
+        <article class="card" tabindex="0">
+          <div class="cs"><div class="cs-face p-lar"></div><div class="cs-draft d-plain"></div></div>
+          <h2>Larch Ikat</h2>
+          <p class="meta">16 ends per inch &middot; plain weave, tied warp</p>
+          <p class="peek">15 picks per inch. The same tie as Marram, in plum and olive.</p>
+        </article>
+        <article class="card" tabindex="0">
+          <div class="cs"><div class="cs-face tt p-van"></div><div class="cs-draft d-twill"></div></div>
+          <h2>Vane Tartan</h2>
+          <p class="meta">24 ends per inch &middot; 2/2 tartan twill</p>
+          <p class="peek">24 picks per inch. The twill makes the crossings glow.</p>
+        </article>
+      </div>
+    </div>
+  </template>
+
+  <!-- 3. Long-form -->
+  <template data-page="draft" data-title="The Draft">
+    <div class="page">
+      <header class="blk">
+        <p class="eyebrow">Field note &middot; from the pattern room</p>
+        <h1 class="title">How a pattern gets into a cloth</h1>
+        <p class="lede">A cloth is built twice: once on paper as a draft, and once on the loom as wool. The paper is cheaper to get wrong.</p>
+      </header>
+
+      <div class="blk article">
+        <aside class="rail">
+          <dl>
+            <dt>Author</dt><dd>Isla Renwick, pattern master</dd>
+            <dt>Loom</dt><dd>Dobby loom no. 3, called Greta</dd>
+            <dt>Hours</dt><dd>3 warping, 11 weaving</dd>
+          </dl>
+        </aside>
+        <div class="prose">
+          <h2>A sett is a rhythm of threads</h2>
+          <p>Before there is a pattern there is a count. We decide how many ends go in each inch of reed and in what colour order, because the sett fixes how hard the wool will be pressed against itself. Too open and the cloth slides on the body. Too tight and it stands up like a board.</p>
+          <ul class="xs">
+            <li>Pick the yarn and its natural spacing.</li>
+            <li>Choose the repeat: where the colours turn and where they pivot.</li>
+            <li>Count the repeats that fit the finished width, with a half on each edge.</li>
+          </ul>
+
+          <h2>The draft is the loom's score</h2>
+          <p>A draft has four parts. The threading says which shaft each warp end passes through. The tie-up says which shafts each treadle lifts. The treadling is the order in which the weaver steps. The drawdown, the big square, is what falls out of the other three: a dark cell wherever the warp ends up on top.</p>
+          <figure class="fig">
+            <svg viewBox="0 0 234 234" role="img" aria-label="Weaving draft for a 2/2 twill on four shafts and eight ends. Threading across the top, tie-up top right, treadling down the right, drawdown bottom left, showing a diagonal of dark cells.">
+              <g class="gf"><rect width="144" height="72"/><rect x="162" width="72" height="72"/><rect x="162" y="90" width="72" height="144"/><rect y="90" width="144" height="144"/></g>
+              <path class="gc" d="M1 55h16v16h-16zM19 37h16v16h-16zM37 19h16v16h-16zM55 1h16v16h-16zM73 55h16v16h-16zM91 37h16v16h-16zM109 19h16v16h-16zM127 1h16v16h-16z"/>
+              <path class="gc" d="M163 55h16v16h-16zM163 37h16v16h-16zM181 37h16v16h-16zM181 19h16v16h-16zM199 19h16v16h-16zM199 1h16v16h-16zM217 1h16v16h-16zM217 55h16v16h-16z"/>
+              <path class="gc" d="M163 91h16v16h-16zM181 109h16v16h-16zM199 127h16v16h-16zM217 145h16v16h-16zM163 163h16v16h-16zM181 181h16v16h-16zM199 199h16v16h-16zM217 217h16v16h-16z"/>
+              <path class="gd" d="M1 91h34v16h-34zM73 91h34v16h-34zM19 109h34v16h-34zM91 109h34v16h-34zM37 127h34v16h-34zM109 127h34v16h-34zM1 145h16v16h-16zM55 145h34v16h-34zM127 145h16v16h-16zM1 163h34v16h-34zM73 163h34v16h-34zM19 181h34v16h-34zM91 181h34v16h-34zM37 199h34v16h-34zM109 199h34v16h-34zM1 217h16v16h-16zM55 217h34v16h-34zM127 217h16v16h-16z"/>
+            </svg>
+            <figcaption>Figure 1. A 2/2 twill on four shafts. Threading runs straight 1-2-3-4; each treadle lifts two neighbouring shafts, so the drawdown steps one end to the right every pick.</figcaption>
+          </figure>
+          <blockquote class="pull">The cloth is only the drawdown, made out of wool.</blockquote>
+
+          <h2>Over, under, and the long wait</h2>
+          <p>Weaving itself is the quick part. Threading eight hundred ends through heddles and reed takes the better part of a day, and one wrong thread shows as a flaw the whole length. That is why we check the draft against a paper strip before a single end is tied on, and why a commission always begins with the draft, not the dye.</p>
+          <details class="disc">
+            <summary>Read the draft aloud</summary>
+            <div class="disc-body"><p>Threading, left to right: shaft 1, 2, 3, 4, 1, 2, 3, 4. Tie-up: treadle 1 lifts shafts 1 and 2; treadle 2 lifts shafts 2 and 3; treadle 3 lifts shafts 3 and 4; treadle 4 lifts shafts 4 and 1. Treadling, top to bottom: treadle 1, 2, 3, 4, 1, 2, 3, 4. Result: a diagonal of two dark cells and two light cells that moves one end to the right on every pick.</p></div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </template>
+
+  <!-- 4. Form and table -->
+  <template data-page="commission" data-title="Commission">
+    <div class="page">
+      <header class="blk">
+        <p class="eyebrow">Made to order &middot; minimum 3 m</p>
+        <h1 class="title">Commission a length</h1>
+        <p class="lede">Tell us the sett, the length and the width. We answer within two working days with a draft and a due date. This is a demonstration form: nothing is sent.</p>
+      </header>
+
+      <div class="blk split">
+        <form class="form" action="#/commission" onsubmit="return false">
+          <label>Name<input type="text" name="name" autocomplete="name"></label>
+          <label>Email<input type="email" name="email" autocomplete="email"></label>
+          <label>Sett
+            <select name="sett">
+              <option>Kell Burn</option><option>Ravenscar Check</option><option>Marram Ikat</option><option>Dunlin Twill</option>
+              <option>Heron Water</option><option>Corbie Houndstooth</option><option>Larch Ikat</option><option>Vane Tartan</option>
+            </select>
+          </label>
+          <div class="two">
+            <label>Length in metres<input type="number" name="length" min="3" max="60" value="6"></label>
+            <label>Width
+              <select name="width"><option>70 cm</option><option>90 cm</option><option>140 cm</option></select>
+            </label>
+          </div>
+          <label>Notes<textarea name="notes" rows="4"></textarea></label>
+          <button class="btn" type="button">Request a draft</button>
+        </form>
+
+        <div>
+          <table class="sched">
+            <caption>Warping schedule, this season</caption>
+            <thead><tr><th scope="col">Loom</th><th scope="col">Sett</th><th scope="col">Ends</th><th scope="col">Status</th><th scope="col">Due</th></tr></thead>
+            <tbody>
+              <tr><th scope="row" data-label="Loom">Greta, no. 3</th><td data-label="Sett">Dunlin Twill</td><td data-label="Ends">1,120</td><td data-label="Status">Weaving</td><td data-label="Due">14 Dec</td></tr>
+              <tr><th scope="row" data-label="Loom">Wren, no. 1</th><td data-label="Sett">Kell Burn</td><td data-label="Ends">960</td><td data-label="Status">Warped</td><td data-label="Due">18 Dec</td></tr>
+              <tr><th scope="row" data-label="Loom">Tam, no. 2</th><td data-label="Sett">Marram Ikat</td><td data-label="Ends">720</td><td data-label="Status">Dyeing warp</td><td data-label="Due">7 Jan</td></tr>
+              <tr><th scope="row" data-label="Loom">Greta, no. 3</th><td data-label="Sett">Vane Tartan</td><td data-label="Ends">1,008</td><td data-label="Status">On the beam</td><td data-label="Due">22 Jan</td></tr>
+              <tr><th scope="row" data-label="Loom">Pip, no. 4</th><td data-label="Sett">Heron Water</td><td data-label="Ends">880</td><td data-label="Status">Queued</td><td data-label="Due">5 Feb</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <details class="blk disc">
+        <summary>How we price a length</summary>
+        <div class="disc-body"><p>A length is priced from three things: the yarn, the warping and the weaving. Warping is a fixed day of work whether you order 3 m or 30 m, so short lengths cost more per metre. Tied-warp ikat adds a dyeing day. Plain, twill and tartan setts from the Sett Book carry no pattern fee; a new sett drawn for you costs one warping day extra.</p></div>
+      </details>
+    </div>
+  </template>
+
+  <script src="../registry.js"></script>
+  <script src="../../shared/transit.js"></script>
+  <script src="transition.js"></script>
+</body>
+</html>
