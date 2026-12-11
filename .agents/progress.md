@@ -14,7 +14,7 @@ Done this session (branch `demo-transition`):
 - 10 Baukasten built: 695 s, 139k tokens, 14 tool calls, 2 verify runs (the 2nd after a BRIEF edit), no `scripts/` reads, no probes. Check only on record; sheet viewed.
 - Status: 00–10 all `built`.
 In progress: none.
-Next step: Session E (hub and polish). Start with the Session E notes below, then a full `npm run verify`. Send `docs/prompts/build.md` to one fresh `implementer` (effort high) with the review notes below, view `sheet.png`, set `status: 'built'` in `themes/registry.js` and `docs/THEMES.md`, and commit. Compare its time and tokens with the review table. Then do 10 the same way, then Session E (hub and polish).
+Next step: Session E (hub and polish, see the plan). Start with the Session E notes below, then run a full `npm run verify` (00 fails the 390 px overflow check until it is fixed).
 Waiting on: nothing.
 Verify: `cd demo-transition && npm run verify -- NN` for one theme, or `npm run verify` for all of them. Briefs only: `npm run check`.
 Review notes to append to every build prompt (up to 5 lines):
